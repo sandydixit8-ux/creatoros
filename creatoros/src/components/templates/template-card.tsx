@@ -42,7 +42,7 @@ export function TemplateCard({ template, locked }: { template: TemplateCardData;
   }
 
   return (
-    <div className="card flex flex-col gap-3 p-5">
+    <div className="card flex flex-col gap-3 p-5" aria-busy={loading}>
       <div className="flex items-start justify-between gap-2">
         <div
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-bold text-white"
@@ -73,7 +73,11 @@ export function TemplateCard({ template, locked }: { template: TemplateCardData;
             {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />} Start from template
           </button>
         )}
-        {error && <span className="text-xs text-red-600">{error}</span>}
+        {error && (
+          <span role="alert" className="text-xs text-red-600">
+            {error}
+          </span>
+        )}
       </div>
     </div>
   );

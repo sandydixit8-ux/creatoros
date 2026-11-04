@@ -19,17 +19,26 @@ export function AuditLogPanel({ initial }: { initial: Entry[] }) {
   const [action, setAction] = useState("");
   const [org, setOrg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   async function load(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
+    setError("");
     try {
       const qs = new URLSearchParams();
       if (action.trim()) qs.set("action", action.trim());
       if (org.trim()) qs.set("tenantId", org.trim());
       const res = await fetch(`/api/admin/audit?${qs.toString()}`);
-      const json = await res.json();
-      if (json.ok) setEntries(json.data.entries);
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.ok) {
+        setError(json?.error?.message || "Could not load the audit log.");
+        return;
+      }
+      setEntries(json.data.entries);
+    } catch {
+      setError("Network error. Could not load the audit log.");
     } finally {
       setBusy(false);
     }
@@ -37,7 +46,7 @@ export function AuditLogPanel({ initial }: { initial: Entry[] }) {
 
   return (
     <div className="space-y-3">
-      <form onSubmit={load} className="flex flex-wrap items-end gap-3">
+      <form onSubmit={load} className="flex flex-wrap items-end gap-3" aria-busy={busy}>
         <label className="min-w-[14rem] flex-1">
           <span className="label">Action contains</span>
           <input
@@ -55,6 +64,12 @@ export function AuditLogPanel({ initial }: { initial: Entry[] }) {
           {busy ? "Loading…" : "Filter"}
         </button>
       </form>
+
+      {error && (
+        <div role="alert" className="card border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
 
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-left text-sm">

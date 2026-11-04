@@ -36,18 +36,33 @@ export function CreateCommunity() {
   }
 
   return (
-    <form onSubmit={submit} className="card flex flex-col gap-3 p-5">
+    <form onSubmit={submit} className="card flex flex-col gap-3 p-5" aria-busy={loading}>
       <h2 className="font-semibold text-navy-900">Create a community</h2>
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Community name" maxLength={80} className="input" />
+      <input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="Community name"
+        aria-label="Community name"
+        aria-invalid={Boolean(error)}
+        maxLength={80}
+        autoComplete="off"
+        required
+        className="input"
+      />
       <textarea
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         placeholder="What is this space about?"
+        aria-label="Community description"
         maxLength={500}
         rows={2}
         className="input resize-none"
       />
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && (
+        <span role="alert" className="text-xs text-red-600">
+          {error}
+        </span>
+      )}
       <button type="submit" disabled={loading || !name.trim()} className="btn-primary self-start">
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />} Create community
       </button>

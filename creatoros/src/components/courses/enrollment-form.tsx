@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
 import { openCashfreeCheckout } from "@/lib/payments/cashfree-checkout";
@@ -13,12 +13,16 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<{ enrollmentId?: string; url?: string; message?: string } | null>(null);
+  const inFlight = useRef(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (inFlight.current) return;
+    inFlight.current = true;
     setBusy(true);
     setError("");
     setResult(null);
+    let handed = false;
     try {
       const endpoint = props.isPaid ? `/api/courses/${props.courseId}/checkout` : `/api/courses/${props.courseId}/enroll`;
       const res = await fetch(endpoint, {
@@ -32,7 +36,9 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
         if (j.data.clientSessionId) {
           // Cashfree: the SDK opens checkout; there is no hosted URL to redirect to.
           await openCashfreeCheckout(j.data.clientSessionId, j.data.sdkMode === "sandbox" ? "sandbox" : "production");
+          handed = true;
         } else if (j.data.url) {
+          handed = true;
           window.location.href = j.data.url;
         }
       } else {
@@ -41,7 +47,10 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
     } catch {
       setError("Network error — please try again");
     } finally {
-      setBusy(false);
+      inFlight.current = false;
+      // Keep the button locked once checkout has been handed off; a second
+      // submit there would create a duplicate order.
+      if (!handed) setBusy(false);
     }
   }
 
@@ -59,12 +68,13 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-wrap items-center gap-2">
+    <form onSubmit={submit} className="flex flex-wrap items-center gap-2" aria-busy={busy}>
       <input
         type="email"
         required
         autoComplete="email"
         inputMode="email"
+        disabled={busy}
         className="input w-full !py-2 text-sm sm:w-52"
         placeholder="Your email"
         aria-label="Your email"
@@ -76,6 +86,7 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
         placeholder="Name (optional)"
         autoComplete="name"
         aria-label="Your name (optional)"
+        disabled={busy}
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
@@ -85,6 +96,7 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
           inputMode="tel"
           autoComplete="tel"
           required
+          disabled={busy}
           className="input w-full !py-2 text-sm sm:w-40"
           placeholder="Phone"
           aria-label="Phone"
@@ -101,7 +113,11 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Enroll free"}
         </button>
       )}
-      {error && <p className="w-full text-xs text-red-600">{error}</p>}
+      {error && (
+        <p role="alert" className="w-full text-xs text-red-600">
+          {error}
+        </p>
+      )}
     </form>
   );
 }

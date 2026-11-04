@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { SITE_URL } from "@/lib/constants";
 import { formatPrice } from "@/lib/money";
@@ -46,6 +46,8 @@ export function PublicBookingClient(props: {
   const [form, setForm] = useState({ name: "", email: "", notes: "" });
   const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [msg, setMsg] = useState("");
+  const inFlight = useRef(false);
+
 
   const slots = useMemo(
     () => (slotsData && selectedDate && slotsData.date === selectedDate ? slotsData.slots : []),
@@ -88,7 +90,8 @@ export function PublicBookingClient(props: {
 
   async function book(e: React.FormEvent) {
     e.preventDefault();
-    if (!activeSlot) return;
+    if (!activeSlot || inFlight.current) return;
+    inFlight.current = true;
     setState("loading");
     try {
       const res = await fetch(`${SITE_URL}/api/booking/slots/book`, {
@@ -115,6 +118,8 @@ export function PublicBookingClient(props: {
     } catch {
       setState("error");
       setMsg("Network error. Please try again.");
+    } finally {
+      inFlight.current = false;
     }
   }
 
@@ -201,14 +206,16 @@ export function PublicBookingClient(props: {
             </div>
 
             {activeSlot && (
-              <form onSubmit={book} className="card p-4 sm:p-5">
+              <form onSubmit={book} className="card p-4 sm:p-5" aria-busy={state === "loading"}>
                 <h2 className="mb-3 text-sm font-semibold text-navy-800">3. Your details</h2>
                 <div className="space-y-3">
                   <input
                     className="input"
                     placeholder="Your name"
                     aria-label="Your name"
+                    autoComplete="name"
                     required
+                    disabled={state === "loading"}
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   />
@@ -217,7 +224,10 @@ export function PublicBookingClient(props: {
                     placeholder="Email for confirmation"
                     aria-label="Email for confirmation"
                     type="email"
+                    inputMode="email"
+                    autoComplete="email"
                     required
+                    disabled={state === "loading"}
                     value={form.email}
                     onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   />
@@ -225,10 +235,15 @@ export function PublicBookingClient(props: {
                     className="input min-h-[64px]"
                     placeholder="Anything to prep for the call? (optional)"
                     aria-label="Notes for the call (optional)"
+                    disabled={state === "loading"}
                     value={form.notes}
                     onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
                   />
-                  {state === "error" && <p className="text-xs text-red-600">{msg}</p>}
+                  {state === "error" && (
+                    <p role="alert" className="text-xs text-red-600">
+                      {msg}
+                    </p>
+                  )}
                   <button type="submit" disabled={state === "loading"} className="btn-primary w-full py-2.5">
                     {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                     {state === "loading" ? "Booking…" : `Confirm booking${service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : ""}`}

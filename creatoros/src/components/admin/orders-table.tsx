@@ -59,7 +59,11 @@ export function OrdersTable({ initial }: { initial: AdminOrder[] }) {
 
   return (
     <div className="space-y-2">
-      {error && <div className="card border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</div>}
+      {error && (
+        <div role="alert" className="card border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
       <div className="card overflow-x-auto p-0">
         <table className="w-full text-left text-sm">
           <caption className="sr-only">Orders</caption>

@@ -229,13 +229,13 @@ function BuyProductCard(props: {
   const [phone, setPhone] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [handedOff, setHandedOff] = useState(false);
 
   async function startCheckout(e: React.FormEvent) {
     e.preventDefault();
     if (!email.trim() || busy) return;
     setBusy(true);
     setError("");
+    let handed = false;
     try {
       const res = await fetch("/api/store/checkout", {
         method: "POST",
@@ -249,11 +249,11 @@ function BuyProductCard(props: {
         // the button disabled — otherwise a slow load invites a second click and
         // a duplicate live order.
         await openCashfreeCheckout(j.data.clientSessionId, j.data.sdkMode === "sandbox" ? "sandbox" : "production");
-        setHandedOff(true);
+        handed = true;
         return;
       }
       if (j.ok && j.data?.url) {
-        setHandedOff(true);
+        handed = true;
         window.location.href = j.data.url;
         return;
       }
@@ -262,7 +262,7 @@ function BuyProductCard(props: {
       setError(e instanceof Error && e.message ? e.message : "Checkout could not start. Please try again.");
     } finally {
       // A handed-off checkout must stay locked until the page navigates away.
-      if (!handedOff) setBusy(false);
+      if (!handed) setBusy(false);
     }
   }
 
@@ -290,7 +290,7 @@ function BuyProductCard(props: {
           Buy now
         </button>
       ) : (
-        <form onSubmit={startCheckout} className="mt-3 space-y-2">
+        <form onSubmit={startCheckout} className="mt-3 space-y-2" aria-busy={busy}>
           <input
             type="email"
             required
@@ -300,6 +300,7 @@ function BuyProductCard(props: {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@email.com"
             aria-label="Email for your receipt"
+            disabled={busy}
             className="input"
           />
           <input
@@ -311,9 +312,14 @@ function BuyProductCard(props: {
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone number"
             aria-label="Phone number"
+            disabled={busy}
             className="input"
           />
-          {error ? <p className="text-xs text-red-600">{error}</p> : null}
+          {error ? (
+            <p role="alert" className="text-xs text-red-600">
+              {error}
+            </p>
+          ) : null}
           <div className="flex gap-2">
             <button
               type="submit"
@@ -323,7 +329,7 @@ function BuyProductCard(props: {
             >
               {busy ? "Redirecting…" : `Pay ${formatPrice(product.price_cents, product.currency)}`}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-700 hover:text-navy-900">
+            <button type="button" onClick={() => setOpen(false)} disabled={busy} className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-700 hover:text-navy-900 disabled:opacity-60">
               Cancel
             </button>
           </div>
@@ -489,7 +495,7 @@ function EmailCaptureBlock(props: {
   }
 
   return (
-    <form onSubmit={submit} className={`${roundedCls} bg-white px-5 py-5 shadow-soft`}>
+    <form onSubmit={submit} className={`${roundedCls} bg-white px-5 py-5 shadow-soft`} aria-busy={state === "loading"}>
       <div className="text-sm font-semibold text-navy-900">{p.title || "Get updates"}</div>
       <div className="mt-3 space-y-2">
         <input
@@ -499,6 +505,7 @@ function EmailCaptureBlock(props: {
           aria-label="Your name (optional)"
           value={name}
           onChange={(e) => setName(e.target.value)}
+          disabled={state === "loading"}
         />
         <input
           className="input"
@@ -510,12 +517,17 @@ function EmailCaptureBlock(props: {
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
+          disabled={state === "loading"}
         />
         <label className="flex min-h-11 items-start gap-2 py-2 text-xs text-navy-600">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4" />
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} disabled={state === "loading"} className="mt-0.5 h-4 w-4" />
           <span>I agree to receive email updates and to my contact details being stored by the creator.</span>
         </label>
-        {state === "error" && <p className="text-xs text-red-600">{msg}</p>}
+        {state === "error" && (
+          <p role="alert" className="text-xs text-red-600">
+            {msg}
+          </p>
+        )}
         <button
           type="submit"
           disabled={state === "loading"}

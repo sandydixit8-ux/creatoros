@@ -270,7 +270,24 @@ test.describe("dashboard editors on a 320px phone", () => {
 /** Dismiss the cookie banner so it cannot sit on top of the control under test. */
 async function dismissConsent(page: import("@playwright/test").Page) {
   const reject = page.getByRole("button", { name: "Reject analytics" });
-  if (await reject.isVisible().catch(() => false)) await reject.click();
+  // The banner mounts after hydration, so an immediate isVisible() check can
+  // miss it and leave the fixed section covering the next click.
+  await reject.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
+  if (!(await reject.isVisible().catch(() => false))) return;
+
+  await reject.click();
+  await expect(reject).toBeHidden();
+  // save() persists asynchronously (POST, then localStorage). Navigating before
+  // it lands drops the decision and the banner reappears on the next page.
+  await page
+    .waitForFunction(() => {
+      try {
+        return Boolean(window.localStorage.getItem("creatoros_consent_v1"));
+      } catch {
+        return false;
+      }
+    }, { timeout: 5000 })
+    .catch(() => {});
 }
 
 /** Buttons and button-styled links a thumb has to hit; inline text links are exempt. */

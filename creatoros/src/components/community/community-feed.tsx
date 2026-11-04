@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { MessageCircle, Send, ThumbsUp, Trash2 } from "lucide-react";
+import { MessageCircle, Send, ThumbsUp } from "lucide-react";
+import { ConfirmAction } from "@/components/ui/confirm-action";
 
 interface FeedPost {
   id: string;
@@ -30,15 +31,23 @@ export function CommunityFeed({
   const [commentDrafts, setCommentDrafts] = useState<Record<string, string>>({});
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
 
   const reload = useCallback(async () => {
-    const res = await fetch(`/api/community/${communityId}`);
-    const json = await res.json();
-    if (json.ok) setPosts(json.data.posts);
+    // Best-effort refresh: the write itself already succeeded or failed above,
+    // so a failed reload must not be reported as a failed post/comment.
+    try {
+      const res = await fetch(`/api/community/${communityId}`);
+      const json = await res.json().catch(() => null);
+      if (json?.ok) setPosts(json.data.posts);
+    } catch {
+      // keep the list we already have
+    }
   }, [communityId]);
 
   async function post() {
-    if (!draft.trim()) return;
+    if (busy || !draft.trim()) return;
+    setError("");
     setBusy(true);
     try {
       const res = await fetch(`/api/community/${communityId}/posts`, {
@@ -46,48 +55,87 @@ export function CommunityFeed({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ body: draft }),
       });
-      const json = await res.json();
-      if (json.ok) setDraft("");
+      const json = await res.json().catch(() => null);
+      if (!json?.ok) {
+        setError(json?.error?.message || "Could not publish your post. Your draft is still here.");
+        return;
+      }
+      setDraft("");
       await reload();
+    } catch {
+      setError("Network error. Your draft is still here — check your connection and try again.");
     } finally {
       setBusy(false);
     }
   }
 
   async function react(postId: string) {
-    await fetch(`/api/community/${communityId}/posts/${postId}/react`, { method: "POST" });
-    await reload();
+    try {
+      const res = await fetch(`/api/community/${communityId}/posts/${postId}/react`, { method: "POST" });
+      const json = await res.json().catch(() => null);
+      if (!json?.ok) {
+        setError(json?.error?.message || "Could not save your reaction.");
+        return;
+      }
+      await reload();
+    } catch {
+      setError("Network error. Could not save your reaction.");
+    }
   }
 
   async function comment(postId: string) {
     const body = commentDrafts[postId] ?? "";
-    if (!body.trim()) return;
+    if (busy || !body.trim()) return;
+    setError("");
     setBusy(true);
     try {
-      await fetch(`/api/community/${communityId}/posts/${postId}/comments`, {
+      const res = await fetch(`/api/community/${communityId}/posts/${postId}/comments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ body }),
       });
+      const json = await res.json().catch(() => null);
+      if (!json?.ok) {
+        setError(json?.error?.message || "Could not post your comment. Your text is still here.");
+        return;
+      }
       setCommentDrafts((d) => ({ ...d, [postId]: "" }));
       await reload();
+    } catch {
+      setError("Network error. Your comment is still here — try again.");
     } finally {
       setBusy(false);
     }
   }
 
   async function removePost(postId: string) {
-    await fetch(`/api/community/${communityId}/posts/${postId}`, { method: "DELETE" });
-    await reload();
+    setError("");
+    try {
+      const res = await fetch(`/api/community/${communityId}/posts/${postId}`, { method: "DELETE" });
+      const json = await res.json().catch(() => null);
+      if (!json?.ok) {
+        setError(json?.error?.message || "Could not delete the post.");
+        return;
+      }
+      await reload();
+    } catch {
+      setError("Network error. The post was not deleted.");
+    }
   }
 
   return (
     <div className="space-y-4">
+      {error && (
+        <div role="alert" className="card border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          {error}
+        </div>
+      )}
       <div className="card p-4">
         <textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Share an update with your community…"
+          aria-label="Write a post"
           maxLength={2000}
           rows={2}
           className="input resize-none"
@@ -116,9 +164,12 @@ export function CommunityFeed({
               </div>
             </div>
             {(manager || p.author_id === currentUserId) && (
-              <button type="button" onClick={() => removePost(p.id)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-300 hover:text-red-600 sm:min-h-0 sm:min-w-0" aria-label={`Delete post by ${p.author_name}`}>
-                <Trash2 className="h-4 w-4" />
-              </button>
+              <ConfirmAction
+                message="Delete this post?"
+                ariaLabel={`Delete post by ${p.author_name}`}
+                triggerClassName="text-navy-300 hover:text-red-600"
+                onConfirm={() => removePost(p.id)}
+              />
             )}
           </div>
           <p className="mt-3 whitespace-pre-wrap break-words text-sm text-navy-800">{p.body}</p>
@@ -151,13 +202,23 @@ export function CommunityFeed({
                   value={commentDrafts[p.id] ?? ""}
                   onChange={(e) => setCommentDrafts((d) => ({ ...d, [p.id]: e.target.value }))}
                   placeholder="Write a comment…"
+                  aria-label="Write a comment"
                   maxLength={1000}
                   className="input"
                   onKeyDown={(e) => {
-                    if (e.key === "Enter") void comment(p.id);
+                    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                      e.preventDefault();
+                      void comment(p.id);
+                    }
                   }}
                 />
-                <button type="button" onClick={() => comment(p.id)} disabled={busy} className="btn-secondary">
+                <button
+                  type="button"
+                  onClick={() => comment(p.id)}
+                  disabled={busy}
+                  aria-label="Post comment"
+                  className="btn-secondary"
+                >
                   <Send className="h-4 w-4" />
                 </button>
               </div>
@@ -179,8 +240,8 @@ function CommentsFor({ communityId, postId }: { communityId: string; postId: str
   useEffect(() => {
     void (async () => {
       const res = await fetch(`/api/community/${communityId}/posts/${postId}/comments`);
-      const json = await res.json();
-      if (json.ok) setComments(json.data.comments);
+      const json = await res.json().catch(() => null);
+      if (json?.ok) setComments(json.data.comments);
     })();
   }, [communityId, postId]);
 

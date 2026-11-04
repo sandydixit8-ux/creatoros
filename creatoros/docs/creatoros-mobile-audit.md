@@ -133,7 +133,30 @@ app, and it is already focus-trapped with Escape-to-close (§2.2).
 | E-12 | The admin feature-flag switch was a 44 × 24 px button whose hit area relied on a `::before` overlay; the painted control and the measurable box disagreed. | Low | The button is now a transparent 44 × 44 px hit area (24 × 44 on desktop) with the 44 × 24 track drawn inside it. | Implemented + verified |
 | E-13 | The course certificate printed date, credential ID and recipient email in one non-wrapping three-column row inside `p-10`; a UUID credential and an email cannot fit 240 px of content. | Medium | Padding drops to 20 px on phones, the footer becomes a column and stacks at `sm`, and the ID/email use `break-all`. | Implemented, not covered by E2E (needs a completed enrolment) |
 
-### 2.9 PWA
+### 2.10 Form behaviour (community, coach, templates, admin, checkout)
+
+Layout and touch targets were already covered. This pass checked what happens when a
+request fails, when a button is pressed twice, and whether a screen reader is told.
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| F-1 | **Bio checkout could be submitted twice after Cashfree handed off.** `finally` read the `handedOff` state variable captured by the render closure, which was still `false` at that point, so `setBusy(false)` ran even after the SDK had opened the hosted page. The comment said the button stayed locked; it did not. A second click could create a duplicate live order. | High (duplicate charge risk) | A local `handed` flag is set before every successful return and read in `finally`; the state is gone. Submit/cancel are disabled while the request is in flight. | Implemented — not E2E-covered (needs the live Cashfree SDK) |
+| F-2 | **Course checkout had the same re-enable-after-handoff bug**, and no re-entry guard at all, so a double click before React re-rendered could start two checkouts. | High (duplicate order risk) | `useRef` in-flight guard plus the `handed` flag; fields and button stay disabled through handoff. | Implemented — not E2E-covered |
+| F-3 | Community post and comment failures were silent: the draft stayed, but nothing told the member what went wrong. Pressing Enter called `comment()` without checking `busy`, so two quick Enters posted twice. Delete had no confirmation and deleted on a single mis-tap. | Medium | Per-action `role="alert"` errors that state the draft was kept, a `busy` guard on the Enter path, IME composition respected, and `ConfirmAction` for delete. | Implemented + verified |
+| F-4 | Create-community inputs had no accessible name (placeholder only), the error was a plain span, and the submit button was disabled for an empty name with no explanation. | Medium (WCAG 3.3.1/3.3.2) | `aria-label` on both fields, `required` on the name, `aria-invalid`, `role="alert"` error, `aria-busy`, `autoComplete="off"`. | Implemented + verified |
+| F-5 | Admin feature flags updated optimistically, then `return`ed silently on any failure. The switch stayed in the new position while the server still had the old value — the UI lied about a global kill switch. Rapid clicks could also race. | High (admin sees wrong platform state) | Previous state captured, rolled back on non-2xx/`ok:false`/network error, `role="alert"` message, an in-flight ref and disabled switches. | Implemented + verified |
+| F-6 | Ticket status select had no accessible name; changing a ticket from `open` to `pending` removed it from the panel even though the panel lists `open` **and** `pending`; failures were silent. | Medium | Per-ticket `aria-label`, optimistic status with rollback, `role="alert"`, in-flight lock; only `resolved`/`closed` leave the list. | Implemented + verified |
+| F-7 | Organization plan select had no accessible name; on failure the select kept showing the unsaved plan because the state never changed. | Medium | `aria-label={`Plan for ${name}`}`, optimistic update + rollback, alert, disabled while saving. | Implemented + verified |
+| F-8 | Audit-log filter swallowed errors (old rows stayed, no message) and an unhandled rejection could escape on a network failure. | Low | `role="alert"`, `aria-busy`, non-2xx handling, guarded `json()`. | Implemented + verified |
+| F-9 | Template apply error was not announced. Coach "Analyze" had no re-entry ref, so a fast double click could spend two metered AI credits and two paid provider calls. | Low–Medium (cost) | `role="alert"` on the template error; `useRef` in-flight guard around the coach request. | Implemented + verified |
+| F-10 | Public booking, course enrolment and email capture lacked `autoComplete`/`inputMode` hints, left fields editable while submitting, and announced errors visually only. | Low | Added `autoComplete`, `inputMode`, `disabled` while busy, `aria-busy` and `role="alert"`; booking already had `type="email"` + `inputMode`. | Implemented + verified |
+| F-11 | Coach has no text input; its loading, 402 quota, 503/unavailable and network paths were checked and were already correct. | — | No change beyond the double-spend guard (F-9). | Verified |
+
+No numeric-keyboard fields exist in this scope that lacked `inputMode`; email and phone
+fields already used `type="email"` / `type="tel"`. No form in this scope is a modal, so
+focus trapping is unchanged.
+
+### 2.11 PWA
 
 | # | Item | Result | Status |
 | --- | --- | --- | --- |
@@ -176,7 +199,7 @@ Two naive signals were deliberately rejected after they produced false results:
 | `npm run lint` | 0 errors, 6 pre-existing warnings in `marketing/publisher/*` and `src/lib/auth/totp.ts` |
 | `npm test` (Vitest) | 513 passed (53 files) |
 | `npm run build` | success |
-| Full Playwright suite (`PORT=3100`) | **72 passed**, including all 22 responsive tests |
+| Full Playwright suite (`PORT=3100`) | **76 passed** (72 previous + 4 new form-behaviour tests), including all 22 responsive tests |
 
 One test defect was fixed along the way: `marketing.spec.ts` asserted the canonical URL against a hardcoded `localhost:3000`, so it failed whenever the suite ran on another port. It now compares against the page's own origin.
 
@@ -207,6 +230,20 @@ Homepage opportunities listed: unused JavaScript 54 KiB, legacy JavaScript 24 Ki
 
 Production numbers for the fixed build require a deploy, which has not been authorised.
 
+### 3.4 Form-behaviour regression tests — `e2e/forms.spec.ts`
+
+4 tests, all passing:
+
+1. A rejected community create shows the server message, keeps the typed name, and succeeds after the failure clears.
+2. A rejected post shows the error and keeps the draft text.
+3. A rejected feature-flag change rolls the switch back to its original `aria-checked` value and shows the error.
+4. A ticket set to `pending` stays in the admin panel; setting it to `resolved` removes it.
+
+Two test-only issues were fixed while getting these green:
+
+- `getByRole("alert")` also matched Next's route announcer, so the assertions now filter by the error text.
+- `dismissConsent()` checked `isVisible()` immediately after login, before the banner had hydrated, and navigated away before the async consent POST had written localStorage. The banner then reappeared and intercepted the next click at 320 px. It now waits for the banner, clicks reject, waits for it to hide, and waits for `creatoros_consent_v1` before continuing. This was a flaky test helper, not a product defect.
+
 ---
 
 ## 4. Modules audited so far
@@ -218,7 +255,7 @@ Production numbers for the fixed build require a deploy, which has not been auth
 | Dashboard | `/app` | Audited, fixed |
 | Leads | `/app/leads` | Audited, fixed (cards on phone) |
 | Analytics | `/app/analytics` | Audited — header/chart fit, hydration error fixed, range/metric chips 44 px on touch |
-| Admin | `/app/admin` | Audited — tables scroll inside cards instead of clipping; flag switch is a real 44 × 44 target |
+| Admin | `/app/admin` | Audited — tables scroll inside cards; flag switch is a real 44 × 44 target; flag/plan/ticket failures roll back with an announced error |
 | Billing | `/app/billing` | Fits at 320 px; plans stack |
 | Settings | `/app/settings` | Fits at 320 px; 2FA buttons no longer rely on custom 38 px styling |
 | Store | `/app/store` | Audited — currency display, 44 px row actions, product form at 320 px |
@@ -226,9 +263,9 @@ Production numbers for the fixed build require a deploy, which has not been auth
 | Email | `/app/email` | Tabs + all three create forms audited at 320 px; clipped status badge fixed |
 | Booking | `/app/booking` | Service form audited at 320 px; currency + long-name wrapping fixed |
 | Bio editor | `/app/bio/[pageId]` | Action rows wrap; every block control is 44 px |
-| Community | `/app/community` | Route fits; post actions raised to 44 px, long post text wraps |
-| Templates | `/app/templates` | Route fits; cards use full-width primary actions |
-| Coach | `/app/coach` | Route fits; single primary action |
+| Community | `/app/community` | Route fits; post actions raised to 44 px, long post text wraps; failures keep the draft and announce |
+| Templates | `/app/templates` | Route fits; cards use full-width primary actions; apply failure is announced |
+| Coach | `/app/coach` | Route fits; single primary action, double-click cannot spend two AI credits |
 | Public creator pages | `/u/[username]`, `/u/[username]/[slug]`, store, course, booking | **Audited** — see §2.7; no overflow at 320–768 px |
 | Admin sub-panels | orgs, orders, flags, tickets, audit | Tables scroll inside cards; `ConfirmAction` is 44 px; flag switch is 44 × 44 |
 
@@ -248,7 +285,7 @@ Production numbers for the fixed build require a deploy, which has not been auth
 ## 6. Next actions
 
 1. ~~Deep-audit public creator pages (`/u/*`)~~ — done, §2.7.
-2. Deep-audit form behaviour in community, coach, templates and admin: keyboard types, inline errors, double-submit protection, preserved input on validation failure. (Layout and touch targets are covered; behaviour is not.)
+2. ~~Deep-audit form behaviour in community, coach, templates and admin~~ — done, §2.10; two duplicate-charge paths fixed.
 3. ~~Test modals/dialogs~~ — there are none; the editors are inline cards and the drawer is focus-trapped (§2.2).
 4. ~~Extend the 44 px assertion to the remaining app routes~~ — done; all 15 dashboard routes at 320 px are asserted.
 5. ~~Run Lighthouse mobile~~ — done, §3.3: production `/` 75/100/100/100, creator page 89/95/100/100; contrast fixed and a11y now 100 locally.

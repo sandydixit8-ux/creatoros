@@ -1,7 +1,7 @@
 "use client";
 
 import { AlertTriangle, ArrowUpRight, CheckCircle2, Lightbulb, Loader2, Sparkles, Target, TrendingUp, Wand2 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 interface Insights {
   score: number;
@@ -18,8 +18,13 @@ export function CoachPanel({ initialCredits = null }: { initialCredits?: number 
   const [message, setMessage] = useState("");
   const [unavailable, setUnavailable] = useState(false);
   const [creditsLeft, setCreditsLeft] = useState<number | null>(initialCredits);
+  const inFlight = useRef(false);
 
   async function run() {
+    // Each run spends a metered AI credit and a paid provider call, so a
+    // double-click must not start two analyses.
+    if (inFlight.current) return;
+    inFlight.current = true;
     setLoading(true);
     setMessage("");
     try {
@@ -59,6 +64,7 @@ export function CoachPanel({ initialCredits = null }: { initialCredits?: number 
       setInsights(null);
       setMessage("Network error. Please check your connection and try again.");
     } finally {
+      inFlight.current = false;
       setLoading(false);
     }
   }
