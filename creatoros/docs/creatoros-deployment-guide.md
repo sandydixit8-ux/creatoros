@@ -91,8 +91,11 @@ npx vitest run
 npm run build
 ```
 
-Stage `.next/standalone`, `.next/static`, `src`, `data/emails`, tar, `scp`, then run
+Stage `.next/standalone`, `.next/static`, `src`, `data/emails`, and **`public`**, tar, `scp`, then run
 `sudo /home/ubuntu/deploy.sh <absolute tar path>` on the host.
+
+`public/` is required from the PWA batch onward: it carries `sw.js`. If it is left out of the archive the
+service worker 404s, registration fails silently, and offline support disappears without any visible error.
 
 Before deploying, take a database snapshot:
 

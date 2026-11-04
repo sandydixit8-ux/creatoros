@@ -161,7 +161,7 @@ focus trapping is unchanged.
 | # | Item | Result | Status |
 | --- | --- | --- | --- |
 | P-1 | Manifest existed but had no `id` or `lang`; only one 512 px icon. | Added `id: "/"`, `lang: "en"`. The 180 px `apple-icon.png` entry was **not** added to the manifest because Next serves it at a hashed static path, not `/apple-icon.png`; a manifest entry pointing at a non-existent URL is worse than none. | Implemented + verified |
-| P-2 | Service worker / offline fallback | Not implemented. The app is authenticated and data-sensitive; an offline cache that serves stale balances or a stale dashboard would be a correctness risk. No service worker was added. | Not implemented (deliberate) |
+| P-2 | Service worker / offline fallback | Implemented as an **offline-only** worker (`public/sw.js`). It caches exactly two static resources — `/offline` and `/icon.png` — and nothing else. Navigations are network-first; only a genuine network failure falls back to the static `/offline` page (`noindex`). It never caches `/app/*`, `/api/*`, balances, dashboard state or any response containing user data, so a stale or shared device cannot replay another session. Registered in production, and in development only when `NEXT_PUBLIC_SW=1` (the E2E server sets it). `/sw.js` is served as `application/javascript` with `no-store` and `Service-Worker-Allowed: /`. | Implemented + verified (`e2e/pwa.spec.ts`) |
 
 ---
 
@@ -169,7 +169,7 @@ focus trapping is unchanged.
 
 ### 3.1 Automated responsive suite — `e2e/responsive.spec.ts`
 
-22 tests, all passing.
+23 tests, all passing.
 
 - 9 viewports: 320, 360, 375, 393, 430, 768, 1024, 1366, 1920 (9 public-route tests, one per viewport).
 - Public routes: `/`, `/pricing`, `/auth/login`, `/auth/register`, `/etsy-fee-calculator`, `/blog`.
@@ -182,7 +182,8 @@ focus trapping is unchanged.
   - content clipped by a `hidden`/`clip` ancestor is reported as a failure, unless it carries no text and is `aria-hidden` (decorative glow blobs);
   - the bottom tab bar exists, its targets are ≥ 44 px, and it routes to a real page;
   - the dashboard drawer traps focus and returns it to the trigger;
-  - `/app/analytics` renders with no hydration or console error.
+  - `/app/analytics` renders with no hydration or console error;
+  - the certificate at 320 px: the test completes the whole course (enrol, both lessons, quiz), opens the certificate, and asserts the credential UUID and email wrap inside their columns instead of being clipped.
 
 Two naive signals were deliberately rejected after they produced false results:
 
@@ -199,7 +200,7 @@ Two naive signals were deliberately rejected after they produced false results:
 | `npm run lint` | 0 errors, 6 pre-existing warnings in `marketing/publisher/*` and `src/lib/auth/totp.ts` |
 | `npm test` (Vitest) | 513 passed (53 files) |
 | `npm run build` | success |
-| Full Playwright suite (`PORT=3100`) | **76 passed** (72 previous + 4 new form-behaviour tests), including all 22 responsive tests |
+| Full Playwright suite (`PORT=3100`) | **81 passed** (76 previous + 2 PWA + 2 device-profile + 1 certificate), including all 23 responsive tests |
 
 One test defect was fixed along the way: `marketing.spec.ts` asserted the canonical URL against a hardcoded `localhost:3000`, so it failed whenever the suite ran on another port. It now compares against the page's own origin.
 
@@ -209,18 +210,32 @@ One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route d
 
 ### 3.3 Lighthouse mobile — 4 Nov 2026
 
-Run with Lighthouse 12, `--form-factor=mobile`, simulated throttling, headless Chromium 1243.
+Lighthouse 12, `--form-factor=mobile`, simulated throttling, headless Playwright Chromium 1243
+(`CHROME_PATH`), run from the owner's machine against the live origin.
 
-**Production** (the build deployed 31 Oct, i.e. *without* this batch):
+**Production after the `e3f5864` deploy** (the fixed build, including the contrast fixes):
 
-| URL | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-| --- | --- | --- | --- | --- | --- | --- |
-| `/` | 75 | 100 | 100 | 100 | 4.4 s | 0 |
-| `/u/democreator` | 89 | 95 | 100 | 100 | 3.5 s | 0 |
+| URL | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `/` (run 1) | 53 | 100 | 100 | 100 | 3.3 s | 6.3 s | 470 ms | 0 |
+| `/` (run 2) | 57 | 100 | 100 | 100 | 2.8 s | 5.8 s | 490 ms | 0 |
+| `/u/democreator` | 80 | 100 | 100 | 100 | 2.2 s | 4.3 s | 120 ms | 0 |
 
-Homepage opportunities listed: unused JavaScript 54 KiB, legacy JavaScript 24 KiB, responsive images 5 KiB. The only console/best-practice failure was none (`errors-in-console` score 1); the creator page's 5 missing points were the contrast failures in C-10.
+The creator page moved from 95 to **100** accessibility, which confirms the C-10 contrast fix is live.
 
-**After the fixes, local dev server** (accessibility only — a dev build is unminified, so its performance score is not comparable):
+The homepage remains the weak page on mobile. Measured causes: `server-response-time` 0.77–1.09 s under the
+mobile profile (direct `curl` shows connect+TLS of 0.16–0.70 s and about 0.3–0.5 s of origin response, so
+most of it is distance to the origin, not rendering), and two JS chunks carrying framer-motion for the hero
+and brand animations. Remaining opportunities: 52 KiB unused JavaScript and 24 KiB legacy JavaScript.
+Reducing this means either cutting motion from the hero or moving the origin closer, both product/design
+decisions that this batch does not make. Logged as a finding, not silently fixed.
+
+An **earlier** run against the 31 Oct build recorded `/` 75 and `/u/democreator` 89/95/100/100. That was a
+single run whose raw report was not kept, so the gap to today's 53–57 cannot be attributed cleanly between
+run variance and a real change; today's number is the one to quote.
+
+**Accessibility-only checks from the fixes, on a local dev server** (dev builds are unminified, so their
+performance scores are not comparable):
 
 | URL | Accessibility before | Accessibility after |
 | --- | --- | --- |
@@ -228,9 +243,28 @@ Homepage opportunities listed: unused JavaScript 54 KiB, legacy JavaScript 24 Ki
 | `/u/democreator` | 95 (prod) | **100** |
 | `/u/democreator/book/strategy-call` | 95 (local, mid-fix) | **100** |
 
-Production numbers for the fixed build require a deploy, which has not been authorised.
+### 3.4 Device profiles — `e2e/device-iphone.spec.ts`, `e2e/device-android.spec.ts`
 
-### 3.4 Form-behaviour regression tests — `e2e/forms.spec.ts`
+Two tests, both passing, 48.8 s combined. These run Playwright **device descriptors**, not just a width:
+
+- **iPhone 13 on WebKit** — the engine iOS uses (iOS cannot run Chromium).
+- **Pixel 5 on Chromium** — touch, mobile user agent, DPR 2.75.
+
+Each run checks the six public routes and the three public creator routes for layout overflow, checks
+44 × 44 px targets on the public routes, and re-checks that a rejected consent banner stays dismissed after
+a reload. `e2e/mobile-helpers.ts` holds the shared assertions so the two engines cannot drift.
+
+What this is and is not:
+
+- It is **emulation, not physical hardware**. No real iPhone or Android device was tested.
+- Playwright's WebKit build on Windows reports `navigator.maxTouchPoints` as 0 even under a touch
+  descriptor, and on `about:blank` it reports the host window size rather than the emulated viewport. The
+  WebKit run therefore asserts the iPhone user agent, a 390 px viewport and DPR ≥ 2 *after* a real document
+  loads, and tap behaviour is covered by the Pixel 5 run. Claiming touch coverage on WebKit would be false.
+- `browserName` forces a new worker, so each engine lives in its own file; it cannot be set inside
+  `test.describe`.
+
+### 3.5 Form-behaviour regression tests — `e2e/forms.spec.ts`
 
 4 tests, all passing:
 
@@ -259,7 +293,7 @@ Two test-only issues were fixed while getting these green:
 | Billing | `/app/billing` | Fits at 320 px; plans stack |
 | Settings | `/app/settings` | Fits at 320 px; 2FA buttons no longer rely on custom 38 px styling |
 | Store | `/app/store` | Audited — currency display, 44 px row actions, product form at 320 px |
-| Courses | `/app/courses`, `/app/courses/[id]`, `/app/learn`, certificate | Builder audited at 320 px; list currency fixed; certificate stacks (not E2E-covered) |
+| Courses | `/app/courses`, `/app/courses/[id]`, `/app/learn`, certificate | Builder audited at 320 px; list currency fixed; certificate stacks and is E2E-covered at 320 px |
 | Email | `/app/email` | Tabs + all three create forms audited at 320 px; clipped status badge fixed |
 | Booking | `/app/booking` | Service form audited at 320 px; currency + long-name wrapping fixed |
 | Bio editor | `/app/bio/[pageId]` | Action rows wrap; every block control is 44 px |
@@ -273,12 +307,13 @@ Two test-only issues were fixed while getting these green:
 
 ## 5. Not done, and why
 
-- **No service worker / offline mode.** Authenticated pages and payment data should not be cached for offline replay.
+- **No offline cache of app data.** The service worker caches only the static `/offline` page and `/icon.png`; authenticated pages, API responses and balances are never stored (§2.11).
 - **No visual restyle.** Colours, typography, spacing scale and component shapes were left as they were; only layout, sizing and interaction behaviour changed.
 - **No desktop redesign.** Every change is either mobile-only (`sm:` prefix) or a container that keeps the previous appearance at desktop widths.
 - **No native app shell.** The PWA manifest allows install; nothing else pretends to be native.
-- **No post-fix production Lighthouse.** Lighthouse was run against the current production deploy and against the fixed build on a local dev server (§3.3). Dev-mode performance scores are not meaningful, so the fixed build's production performance cannot be quoted until it is deployed.
-- **No deployment.** Production still runs the previous build. Deploying these changes requires explicit authorisation.
+- **No physical-device test.** iPhone 13/WebKit and Pixel 5/Chromium descriptors are emulation, not hardware; Playwright's WebKit on Windows cannot report touch points (§3.4).
+- **Mobile performance on `/` is not fixed.** It scores 53–57 with LCP 5.8–6.3 s under simulated mobile throttling. The measured causes are origin latency (TTFB 0.77–1.09 s) and the hero's framer-motion bundle. Both are design/hosting decisions, so they are recorded rather than changed here (§3.3).
+- **No deployment yet.** Production still runs `e3f5864`, without the PWA, device-profile tests or certificate test. Deploying requires explicit authorisation.
 
 ---
 
@@ -288,5 +323,6 @@ Two test-only issues were fixed while getting these green:
 2. ~~Deep-audit form behaviour in community, coach, templates and admin~~ — done, §2.10; two duplicate-charge paths fixed.
 3. ~~Test modals/dialogs~~ — there are none; the editors are inline cards and the drawer is focus-trapped (§2.2).
 4. ~~Extend the 44 px assertion to the remaining app routes~~ — done; all 15 dashboard routes at 320 px are asserted.
-5. ~~Run Lighthouse mobile~~ — done, §3.3: production `/` 75/100/100/100, creator page 89/95/100/100; contrast fixed and a11y now 100 locally.
-6. Only after the above: request deployment authorisation.
+5. ~~Run Lighthouse mobile~~ — done, §3.3: post-deploy `/` 53–57/100/100/100, creator page 80/100/100/100. Homepage performance is logged as a finding.
+6. ~~Add device-profile and certificate coverage~~ — done, §3.4 and §3.1.
+7. Request deployment authorisation for the PWA, device tests and certificate test.

@@ -9,6 +9,7 @@ import { ConsentBanner } from "@/components/consent/consent-banner";
 import { SiteViewBeacon } from "@/components/site/site-view-beacon";
 import { UtmCapture } from "@/components/site/utm-capture";
 import { ThirdPartyTags } from "@/components/analytics/third-party-tags";
+import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
 
@@ -139,6 +140,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Consent-gated ad tags (Google Ads / Meta pixel). No-ops until the
             visitor opts in to analytics and the IDs are configured. */}
         <ThirdPartyTags />
+        {/* Offline-only service worker: caches the static /offline page, never app data. */}
+        <ServiceWorkerRegistrar />
         {children}
       </body>
     </html>

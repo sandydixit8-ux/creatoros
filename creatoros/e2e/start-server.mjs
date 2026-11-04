@@ -24,6 +24,9 @@ process.env.BREVO_API_KEY = "";
 process.env.CASHFREE_CLIENT_ID = "";
 process.env.CASHFREE_SECRET_KEY = "";
 process.env.STRIPE_SECRET_KEY = "";
+// The product registers its offline-only service worker in production. E2E runs
+// the dev server, so opt in here to cover registration and the offline fallback.
+process.env.NEXT_PUBLIC_SW = "1";
 
 for (const suffix of ["", "-wal", "-shm"]) {
   rmSync(dbPath + suffix, { force: true });

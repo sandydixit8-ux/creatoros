@@ -1,5 +1,13 @@
 import { test, expect } from "@playwright/test";
-import { login } from "./helpers";
+import { DEMO_EMAIL, login } from "./helpers";
+import {
+  CREATOR_ROUTES,
+  PUBLIC_ROUTES,
+  dismissConsent,
+  expectNoOverflow,
+  horizontalOverflow,
+  smallButtons,
+} from "./mobile-helpers";
 
 /**
  * Mobile-first regression guard.
@@ -22,8 +30,6 @@ const VIEWPORTS = [
   { name: "Desktop", width: 1920, height: 1080 },
 ];
 
-const PUBLIC_ROUTES = ["/", "/pricing", "/auth/login", "/auth/register", "/etsy-fee-calculator", "/blog"];
-
 const APP_ROUTES = [
   "/app",
   "/app/bio",
@@ -42,60 +48,6 @@ const APP_ROUTES = [
   "/app/admin",
 ];
 
-/**
- * Reports content that genuinely breaks the mobile layout.
- *
- * Neither `documentElement.scrollWidth` nor `window.scrollX` is a usable signal
- * here: `overflow-x: clip` on the root stops touch panning but still allows
- * programmatic scrolling, and Chrome counts the contents of nested horizontal
- * scrollers in the root's scrollWidth. Instead this walks the rendered tree and
- * classifies every element that extends past the viewport:
- *
- * - contained by an `auto`/`scroll` ancestor → fine, a swipe on that card reaches it;
- * - contained by an `hidden`/`clip` non-root ancestor → the content is cut off, which is a bug;
- * - not contained at all → the page itself is wider than the screen.
- */
-async function horizontalOverflow(page: import("@playwright/test").Page) {
-  return page.evaluate(() => {
-    const vw = document.documentElement.clientWidth;
-    const offenders: string[] = [];
-
-    const describe = (el: HTMLElement) => {
-      const id = `${el.tagName.toLowerCase()}${el.id ? `#${el.id}` : ""}`;
-      const cls = typeof el.className === "string" ? el.className.split(/\s+/).slice(0, 4).join(".") : "";
-      return `${id}${cls ? `.${cls}` : ""} @ ${Math.round(el.getBoundingClientRect().right)}px: "${(el.textContent || "").trim().slice(0, 40)}"`;
-    };
-
-    document.querySelectorAll<HTMLElement>("body *").forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width === 0 || rect.right <= vw + 1) return;
-
-      let parent = el.parentElement;
-      while (parent && parent !== document.body && parent !== document.documentElement) {
-        const overflowX = getComputedStyle(parent).overflowX;
-        if (overflowX === "auto" || overflowX === "scroll") return; // reachable by swiping the card
-        if (overflowX === "hidden" || overflowX === "clip") {
-          // Decorative shapes are deliberately clipped and carry no text. Only
-          // flag clipping that actually hides words a visitor needs.
-          const text = (el.textContent || "").trim();
-          if (text.length === 0 || el.closest('[aria-hidden="true"]')) return;
-          offenders.push(`clipped by ${parent.tagName.toLowerCase()}: ${describe(el)}`);
-          return;
-        }
-        parent = parent.parentElement;
-      }
-
-      offenders.push(`outside the page: ${describe(el)}`);
-    });
-
-    return { offenders: offenders.slice(0, 8), viewportWidth: vw };
-  });
-}
-
-function expectNoOverflow(m: { offenders: string[]; viewportWidth: number }, label: string) {
-  expect(m.offenders, `${label} (viewport ${m.viewportWidth}px)`).toEqual([]);
-}
-
 test.describe("public pages are fluid at every breakpoint", () => {
   for (const vp of VIEWPORTS) {
     test(`${vp.name} (${vp.width}px) has no page-level horizontal scroll`, async ({ page }) => {
@@ -113,12 +65,6 @@ test.describe("public pages are fluid at every breakpoint", () => {
  * Creator storefronts are where a customer actually pays, so they get the same
  * overflow guard as the marketing site. Data comes from `scripts/seed.ts`.
  */
-const CREATOR_ROUTES = [
-  "/u/democreator",
-  "/u/democreator/book/strategy-call",
-  "/u/democreator/courses/e2e-course",
-];
-
 test.describe("public creator pages fit a phone", () => {
   for (const vp of VIEWPORTS.filter((v) => v.width < 1024)) {
     test(`${vp.name} (${vp.width}px) has no page-level horizontal scroll`, async ({ page }) => {
@@ -267,42 +213,60 @@ test.describe("dashboard editors on a 320px phone", () => {
   });
 });
 
-/** Dismiss the cookie banner so it cannot sit on top of the control under test. */
-async function dismissConsent(page: import("@playwright/test").Page) {
-  const reject = page.getByRole("button", { name: "Reject analytics" });
-  // The banner mounts after hydration, so an immediate isVisible() check can
-  // miss it and leave the fixed section covering the next click.
-  await reject.waitFor({ state: "visible", timeout: 3000 }).catch(() => {});
-  if (!(await reject.isVisible().catch(() => false))) return;
+/**
+ * The certificate is the one page the responsive suite could not reach: it
+ * needs a completed enrolment, which only exists after the whole course flow.
+ * It prints a UUID credential and an email inside a narrow card, so 320 px is
+ * the constraint that matters.
+ */
+test.describe("course certificate on a 320px phone", () => {
+  test.use({ viewport: { width: 320, height: 568 } });
 
-  await reject.click();
-  await expect(reject).toBeHidden();
-  // save() persists asynchronously (POST, then localStorage). Navigating before
-  // it lands drops the decision and the banner reappears on the next page.
-  await page
-    .waitForFunction(() => {
-      try {
-        return Boolean(window.localStorage.getItem("creatoros_consent_v1"));
-      } catch {
-        return false;
+  test("completes the course and the certificate fits without clipping", async ({ page }) => {
+    await page.goto("/u/democreator/courses/e2e-course");
+    const enroll = page.getByRole("button", { name: "Enroll free" });
+    if (await enroll.isVisible().catch(() => false)) {
+      await page.getByPlaceholder("Your email").fill(DEMO_EMAIL);
+      await enroll.click();
+      await expect(page.getByText("You're enrolled!")).toBeVisible();
+    }
+
+    await login(page);
+    await dismissConsent(page);
+    await page.goto("/app/learn");
+    await page.getByText("E2E Course").click();
+    await page.waitForURL(/\/app\/learn\/enr_/);
+
+    const completed = page.getByText("Course completed!");
+    if (!(await completed.isVisible().catch(() => false))) {
+      const mark = page.getByRole("button", { name: "Mark as complete" });
+      if (await mark.isVisible().catch(() => false)) {
+        await mark.click();
+        await expect(page.getByRole("button", { name: "Completed" })).toBeVisible({ timeout: 15_000 });
       }
-    }, { timeout: 5000 })
-    .catch(() => {});
-}
+      const next = page.getByRole("link", { name: "Next" });
+      if (await next.isVisible().catch(() => false)) await next.click();
+      await page.getByRole("button", { name: /4/ }).click();
+      await page.getByRole("button", { name: "Submit answer" }).click();
+      await expect(completed).toBeVisible({ timeout: 15_000 });
+    }
 
-/** Buttons and button-styled links a thumb has to hit; inline text links are exempt. */
-async function smallButtons(page: import("@playwright/test").Page) {
-  return page.evaluate(() => {
-    const out: string[] = [];
-    document
-      .querySelectorAll<HTMLElement>("main button, main a.btn, main a.btn-secondary, main a.btn-primary")
-      .forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        if (rect.height >= 44 && rect.width >= 44) return;
-        const label = (el.getAttribute("aria-label") || el.textContent || "button").trim().slice(0, 40);
-        out.push(`${Math.round(rect.width)}x${Math.round(rect.height)} ${label}`);
-      });
-    return out;
+    await page.getByRole("link", { name: "View certificate" }).click();
+    await page.waitForURL(/\/app\/learn\/enr_.*\/certificate$/);
+    await expect(page.getByRole("heading", { name: "E2E Course" })).toBeVisible();
+    await expect(page.getByText("Certificate of Completion")).toBeVisible();
+
+    const enrollmentId = page.url().match(/enr_[^/]+/)?.[0] ?? "";
+    expect(enrollmentId).not.toBe("");
+
+    expectNoOverflow(await horizontalOverflow(page), "certificate at 320px");
+
+    // A UUID and an email must wrap inside their columns, not be clipped.
+    const clipped = await page.evaluate(() =>
+      Array.from(document.querySelectorAll<HTMLElement>(".break-all"))
+        .filter((el) => el.scrollWidth > el.clientWidth + 1)
+        .map((el) => (el.textContent ?? "").slice(0, 24))
+    );
+    expect(clipped).toEqual([]);
   });
-}
+});
