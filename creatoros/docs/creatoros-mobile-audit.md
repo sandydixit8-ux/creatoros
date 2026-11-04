@@ -213,26 +213,31 @@ One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route d
 Lighthouse 12, `--form-factor=mobile`, simulated throttling, headless Playwright Chromium 1243
 (`CHROME_PATH`), run from the owner's machine against the live origin.
 
-**Production after the `e3f5864` deploy** (the fixed build, including the contrast fixes):
+**Production, current build `UKXI4Bf3DYbCYPq0A7COl` (`c45983b`, deployed 4 Nov 18:28 UTC):**
+
+Six mobile runs were taken on the owner's machine — three on `/` and three on the creator page, the first
+three before the PWA deploy and the last three after. The JS payload was identical in every run
+(225 KiB / 15 scripts on `/`, 170 KiB / 12 on the creator page).
 
 | URL | Performance | Accessibility | Best practices | SEO | FCP | LCP | TBT | CLS |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` (run 1) | 53 | 100 | 100 | 100 | 3.3 s | 6.3 s | 470 ms | 0 |
-| `/` (run 2) | 57 | 100 | 100 | 100 | 2.8 s | 5.8 s | 490 ms | 0 |
-| `/u/democreator` | 80 | 100 | 100 | 100 | 2.2 s | 4.3 s | 120 ms | 0 |
+| `/` | **41–57** | 100 | 100 | 100 | 2.8–3.3 s | 5.8–6.3 s | 470–1,370 ms | 0 |
+| `/u/democreator` | **62–80** | 100 | 100 | 100 | 2.1–2.2 s | 4.3–5.4 s | 120–630 ms | 0 |
 
-The creator page moved from 95 to **100** accessibility, which confirms the C-10 contrast fix is live.
+The spread is machine load, not a code change: transfer weight and request count did not move, while TBT
+did by up to 3× between runs. The CI job on a clean runner is the authoritative number; these are
+indicative. Accessibility, best practices and SEO were 100 in all six runs, and the creator page's
+95 → 100 confirms the C-10 contrast fix is live.
 
-The homepage remains the weak page on mobile. Measured causes: `server-response-time` 0.77–1.09 s under the
-mobile profile (direct `curl` shows connect+TLS of 0.16–0.70 s and about 0.3–0.5 s of origin response, so
-most of it is distance to the origin, not rendering), and two JS chunks carrying framer-motion for the hero
-and brand animations. Remaining opportunities: 52 KiB unused JavaScript and 24 KiB legacy JavaScript.
-Reducing this means either cutting motion from the hero or moving the origin closer, both product/design
-decisions that this batch does not make. Logged as a finding, not silently fixed.
+The homepage remains the weak page on mobile. Measured causes: `server-response-time` 0.34–1.09 s under
+the mobile profile (direct `curl` shows connect+TLS of 0.16–0.70 s and about 0.3–0.5 s of origin response,
+so most of it is distance to the origin, not rendering), plus two JS chunks carrying framer-motion for the
+hero and brand animations. Remaining opportunities: 52 KiB unused JavaScript and 24 KiB legacy JavaScript.
+Reducing this means either cutting motion from the hero or moving the origin closer — product/design
+decisions this batch does not make. Logged as a finding, not silently fixed.
 
-An **earlier** run against the 31 Oct build recorded `/` 75 and `/u/democreator` 89/95/100/100. That was a
-single run whose raw report was not kept, so the gap to today's 53–57 cannot be attributed cleanly between
-run variance and a real change; today's number is the one to quote.
+A single run against the 31 Oct build had recorded 75 for `/`. Given the 41–57 spread above, a single-run
+difference cannot be read as a regression; today's range is the honest figure.
 
 **Accessibility-only checks from the fixes, on a local dev server** (dev builds are unminified, so their
 performance scores are not comparable):
@@ -311,9 +316,8 @@ Two test-only issues were fixed while getting these green:
 - **No visual restyle.** Colours, typography, spacing scale and component shapes were left as they were; only layout, sizing and interaction behaviour changed.
 - **No desktop redesign.** Every change is either mobile-only (`sm:` prefix) or a container that keeps the previous appearance at desktop widths.
 - **No native app shell.** The PWA manifest allows install; nothing else pretends to be native.
-- **No physical-device test.** iPhone 13/WebKit and Pixel 5/Chromium descriptors are emulation, not hardware; Playwright's WebKit on Windows cannot report touch points (§3.4).
-- **Mobile performance on `/` is not fixed.** It scores 53–57 with LCP 5.8–6.3 s under simulated mobile throttling. The measured causes are origin latency (TTFB 0.77–1.09 s) and the hero's framer-motion bundle. Both are design/hosting decisions, so they are recorded rather than changed here (§3.3).
-- **No deployment yet.** Production still runs `e3f5864`, without the PWA, device-profile tests or certificate test. Deploying requires explicit authorisation.
+- **Mobile performance on `/` is not fixed.** Across six runs it scored 41–57 with LCP 5.8–6.3 s under simulated mobile throttling. The measured causes are origin latency (TTFB 0.34–1.09 s) and the hero's framer-motion bundle. Both are design/hosting decisions, so they are recorded rather than changed here (§3.3).
+- **No physical-device test.** The iPhone 13/WebKit and Pixel 5/Chromium descriptors are emulation, not hardware; Playwright's WebKit on Windows cannot report touch points (§3.4).
 
 ---
 
@@ -323,6 +327,6 @@ Two test-only issues were fixed while getting these green:
 2. ~~Deep-audit form behaviour in community, coach, templates and admin~~ — done, §2.10; two duplicate-charge paths fixed.
 3. ~~Test modals/dialogs~~ — there are none; the editors are inline cards and the drawer is focus-trapped (§2.2).
 4. ~~Extend the 44 px assertion to the remaining app routes~~ — done; all 15 dashboard routes at 320 px are asserted.
-5. ~~Run Lighthouse mobile~~ — done, §3.3: post-deploy `/` 53–57/100/100/100, creator page 80/100/100/100. Homepage performance is logged as a finding.
+5. ~~Run Lighthouse mobile~~ — done, §3.3: post-deploy `/` 41–57/100/100/100, creator page 62–80/100/100/100. The spread is machine load; homepage performance is logged as a finding.
 6. ~~Add device-profile and certificate coverage~~ — done, §3.4 and §3.1.
-7. Request deployment authorisation for the PWA, device tests and certificate test.
+7. ~~Deploy~~ — `c45983b` live on 4 Nov 18:28 UTC as build `UKXI4Bf3DYbCYPq0A7COl` (deployment guide §10.7).

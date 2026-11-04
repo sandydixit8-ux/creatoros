@@ -342,4 +342,36 @@ Cashfree page opens, booking form submits, admin flag toggles, and consent rejec
 Rollback for this deploy: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-etsyfee.tar.gz` restores the
 previous build. Migrations are unchanged, so no schema work is needed.
 
+### 10.7 Offline-only PWA + device tests deploy - 2026-11-04
+
+| Item | Value |
+| --- | --- |
+| Commit | `c45983b` (PWA, device-profile tests, certificate test, docs) |
+| Archive | `creatoros-pwa.tar.gz`, 9,410,798 bytes, 4,949 entries, sha256 `41d0d7a69340cce7413177a8ed470be683a9ea92e6a163c6fa64e054fc18c4dc`; checksum re-checked on the host and matched |
+| Previous build | `P7GGy8io0WxwWdL2zowhf` (2026-11-04 05:18 UTC) |
+| New build | `UKXI4Bf3DYbCYPq0A7COl` |
+| DB snapshots | `/home/ubuntu/data/creatoros.db.snapshot-2026-11-04T18-28-37` (manual, 1,249,280 bytes) and `...T18-28-47` (taken by `deploy.sh`) |
+| Rollback artifact | `/home/ubuntu/creatoros-forms.tar.gz`, verified to contain `P7GGy8io0WxwWdL2zowhf` at `.next/BUILD_ID`; `deploy.sh` creates no automatic pre-deploy tar, so this is the rollback path |
+| Change | Offline-only service worker (`public/sw.js`) that caches only `/offline` and `/icon.png`; registration gated to production/`NEXT_PUBLIC_SW=1`; `/sw.js` served uncached as JavaScript; iPhone 13 (WebKit) + Pixel 5 (Chromium) device-profile tests; certificate test at 320 px; docs |
+| Archive hygiene | The local `data/emails` folder held 105 dev/test email logs, including password-reset tokens. They were **not** shipped: the directory goes into the archive empty |
+| Local verification | `tsc --noEmit` clean; lint 0 errors (6 pre-existing warnings); Vitest 513 passed; build success; Playwright **81 passed** |
+| Pre-deploy artifact check | The staged standalone server was run locally first: `/sw.js` 200 with `application/javascript`, `no-store`, `Service-Worker-Allowed: /`; `/offline` 200; manifest correct; health `{"ok":true,"db":"ok"}` |
+| Migrations | None; `_migrations` stays at 25 rows |
+| Data before/after | users 5, contacts 3, orders 0, payments 0 — unchanged |
+| Routes checked live | `/`, `/pricing`, `/u/democreator`, `/u/democreator/book/strategy-call`, `/blog`, `/auth/login`, `/offline`, `/manifest.webmanifest`, `/api/health` — all 200 |
+| `sw.js` live | `Content-Type: application/javascript; charset=utf-8`, `Cache-Control: no-cache, no-store, must-revalidate`, `Service-Worker-Allowed: /`, 1,580 bytes, worker marker present |
+| Registration live | `serviceWorker` found in exactly one served chunk: `/_next/static/chunks/2fakalu08eytp.js` |
+| Live PWA check | Playwright Chromium against production registered the worker; cache `creatoros-offline-v1` contained exactly `/offline` and `/icon.png`; with the browser set offline, a navigation to `/pricing` rendered the "You're offline" page |
+| Cache headers | `/` and `/pricing` return `private, no-cache, no-store, max-age=0, must-revalidate` |
+| Health | `{"ok":true,"db":"ok"}`; `creatoros` active, `NRestarts=0`, zero error-level journal entries since the restart |
+| Lighthouse mobile | `/` 41–57, creator page 62–80, performance; accessibility/best-practices/SEO 100 on every run. Spread is machine load on identical JS payloads — see mobile audit §3.3 |
+
+Not verified on this deploy: no physical iPhone or Android hardware (emulation only), and no real card
+purchase, because `DODO_ENV=live` would charge money.
+
+Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-forms.tar.gz`. Migrations are unchanged, so no
+schema work is needed. Note that a rollback also removes `public/sw.js`; browsers that already installed the
+worker keep the cached `/offline` page until the worker is unregistered, which is harmless because it only
+ever cached a static page.
+
 
