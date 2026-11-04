@@ -106,6 +106,7 @@ These are the pages a customer actually buys on, so they were audited next.
 | C-7 | Booking page printed every price as `$… USD/GBP`, so a GBP service showed a dollar sign. | High (wrong money shown) | Uses `formatPrice(amount, currency)` — the same helper as checkout and receipts. No price value changed. | Implemented + verified |
 | C-8 | Course enrolment inputs were fixed at `w-52` / `w-40`, overflowing the flex row on phones. | High | Full width below `sm`, fixed widths from `sm` up; `Buy now` / `Enroll free` also full width on phones. | Implemented + verified |
 | C-9 | Receipt rows put a long order id and email in a `justify-between` row with no wrapping, pushing past a 320 px screen. | Medium | `min-w-0`, `break-all`, right-aligned values; card padding `p-4 sm:p-6`. | Implemented + verified |
+| C-10 | Lighthouse mobile scored the creator page **95** for accessibility: 12 px `text-navy-500` subtitles measured 4.08–4.36:1 and the `text-navy-400` footer 2.73:1, against the 4.5:1 minimum. The booking page added a 4.22:1 description and date labels dimmed with `opacity-70` at 3.16:1. | Medium (WCAG 1.4.3) | Small text moved to `navy-600`; `opacity-70` removed from the date label so it inherits `navy-600` / brand. Lighthouse accessibility is now 100 on `/`, `/u/democreator` and the booking flow. | Implemented + verified locally |
 
 ### 2.8 Dashboard editors (store, email, courses, bio, booking)
 
@@ -183,6 +184,29 @@ A second fixture drift was fixed: `e2e/start-server.mjs` allow-lists `demo@creat
 
 One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route dashboard test — the machine slept mid-suite. Re-running that single test passed in 8.4 s; it is not a code defect.
 
+### 3.3 Lighthouse mobile — 4 Nov 2026
+
+Run with Lighthouse 12, `--form-factor=mobile`, simulated throttling, headless Chromium 1243.
+
+**Production** (the build deployed 31 Oct, i.e. *without* this batch):
+
+| URL | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+| --- | --- | --- | --- | --- | --- | --- |
+| `/` | 75 | 100 | 100 | 100 | 4.4 s | 0 |
+| `/u/democreator` | 89 | 95 | 100 | 100 | 3.5 s | 0 |
+
+Homepage opportunities listed: unused JavaScript 54 KiB, legacy JavaScript 24 KiB, responsive images 5 KiB. The only console/best-practice failure was none (`errors-in-console` score 1); the creator page's 5 missing points were the contrast failures in C-10.
+
+**After the fixes, local dev server** (accessibility only — a dev build is unminified, so its performance score is not comparable):
+
+| URL | Accessibility before | Accessibility after |
+| --- | --- | --- |
+| `/` | 100 (prod) | 100 |
+| `/u/democreator` | 95 (prod) | **100** |
+| `/u/democreator/book/strategy-call` | 95 (local, mid-fix) | **100** |
+
+Production numbers for the fixed build require a deploy, which has not been authorised.
+
 ---
 
 ## 4. Modules audited so far
@@ -216,7 +240,7 @@ One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route d
 - **No visual restyle.** Colours, typography, spacing scale and component shapes were left as they were; only layout, sizing and interaction behaviour changed.
 - **No desktop redesign.** Every change is either mobile-only (`sm:` prefix) or a container that keeps the previous appearance at desktop widths.
 - **No native app shell.** The PWA manifest allows install; nothing else pretends to be native.
-- **No local Lighthouse run.** The CI Lighthouse workflow is the only evidence for mobile performance right now; installing Lighthouse locally was out of scope for this pass.
+- **No post-fix production Lighthouse.** Lighthouse was run against the current production deploy and against the fixed build on a local dev server (§3.3). Dev-mode performance scores are not meaningful, so the fixed build's production performance cannot be quoted until it is deployed.
 - **No deployment.** Production still runs the previous build. Deploying these changes requires explicit authorisation.
 
 ---
@@ -227,5 +251,5 @@ One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route d
 2. Deep-audit form behaviour in community, coach, templates and admin: keyboard types, inline errors, double-submit protection, preserved input on validation failure. (Layout and touch targets are covered; behaviour is not.)
 3. ~~Test modals/dialogs~~ — there are none; the editors are inline cards and the drawer is focus-trapped (§2.2).
 4. ~~Extend the 44 px assertion to the remaining app routes~~ — done; all 15 dashboard routes at 320 px are asserted.
-5. Run Lighthouse mobile on the marketing homepage and one creator store page; record scores.
+5. ~~Run Lighthouse mobile~~ — done, §3.3: production `/` 75/100/100/100, creator page 89/95/100/100; contrast fixed and a11y now 100 locally.
 6. Only after the above: request deployment authorisation.

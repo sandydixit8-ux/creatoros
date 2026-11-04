@@ -195,7 +195,7 @@ export function PublicBioPageView({ bio }: { bio: PublicBioPage }) {
           </div>
         )}
 
-        <footer className="mt-12 text-center text-xs text-navy-400">
+        <footer className="mt-12 text-center text-xs text-navy-600">
           Created with <span className="font-medium" style={{ color: accent }}>CreatorOS</span>
         </footer>
       </div>
@@ -272,7 +272,7 @@ function BuyProductCard(props: {
         <div className="min-w-0">
           <div className="text-sm font-semibold text-navy-900">{product.name}</div>
           {product.description ? (
-            <div className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-navy-500">{product.description}</div>
+            <div className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-navy-600">{product.description}</div>
           ) : null}
         </div>
         <div className="text-sm font-bold" style={{ color: accent }}>
@@ -323,7 +323,7 @@ function BuyProductCard(props: {
             >
               {busy ? "Redirecting…" : `Pay ${formatPrice(product.price_cents, product.currency)}`}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-500 hover:text-navy-800">
+            <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-700 hover:text-navy-900">
               Cancel
             </button>
           </div>
@@ -417,7 +417,7 @@ function BlockRenderer(props: {
       return (
         <div className="text-center">
           <div className="text-base font-semibold text-navy-900">{p.title || bio.profile.displayName}</div>
-          {p.subtitle ? <div className="mt-0.5 text-xs text-navy-500">{p.subtitle}</div> : null}
+          {p.subtitle ? <div className="mt-0.5 text-xs text-navy-600">{p.subtitle}</div> : null}
         </div>
       );
     default:
@@ -511,7 +511,7 @@ function EmailCaptureBlock(props: {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <label className="flex min-h-11 items-start gap-2 py-2 text-xs text-navy-500">
+        <label className="flex min-h-11 items-start gap-2 py-2 text-xs text-navy-600">
           <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4" />
           <span>I agree to receive email updates and to my contact details being stored by the creator.</span>
         </label>

@@ -137,7 +137,7 @@ export function PublicBookingClient(props: {
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-navy-950">Book with {props.creatorName}</h1>
-          <p className="mt-1 text-sm text-navy-500">
+          <p className="mt-1 text-sm text-navy-600">
             {service.name} · {service.durationMin} min
             {service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : " · Free"}
           </p>
@@ -164,7 +164,7 @@ export function PublicBookingClient(props: {
                       }`}
                     >
                       <span className="block font-medium">{label.day}</span>
-                      <span className="block opacity-70">{label.date}</span>
+                      <span className="block">{label.date}</span>
                     </button>
                   );
                 })}
@@ -177,11 +177,11 @@ export function PublicBookingClient(props: {
             <div className="card p-4 sm:p-5">
               <h2 className="mb-3 text-sm font-semibold text-navy-800">2. Choose a time</h2>
               {!selectedDate ? (
-                <p className="py-6 text-center text-sm text-navy-400">Select a date first.</p>
+                <p className="py-6 text-center text-sm text-navy-600">Select a date first.</p>
               ) : loadingSlots ? (
                 <div className="flex h-24 items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-brand-500" /></div>
               ) : slots.length === 0 ? (
-                <p className="py-6 text-center text-sm text-navy-400">No open slots on this day.</p>
+                <p className="py-6 text-center text-sm text-navy-600">No open slots on this day.</p>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   {slots.map((s) => (
@@ -238,7 +238,7 @@ export function PublicBookingClient(props: {
             )}
           </div>
         </div>
-        <p className="mt-6 text-center text-xs text-navy-400">
+        <p className="mt-6 text-center text-xs text-navy-600">
           Shown in your timezone ({requestorTz}). You&apos;ll get a confirmation email.
         </p>
       </div>
