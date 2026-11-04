@@ -108,7 +108,7 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
 
       <div className="card p-6">
         <h2 className="mb-4 font-semibold text-navy-900">Usage this month</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {meters.map((m) => {
             const pct = m.limit === -1 ? 0 : Math.min(100, Math.round((m.used / Math.max(1, m.limit)) * 100));
             const nearly = m.limit !== -1 && pct >= 80;

@@ -5,7 +5,7 @@ const SHELL_PAGES: Array<[string, string, string]> = [
   ["/app/templates", "Template Library", "Start from a proven layout"],
   ["/app/community", "Community", ""],
   ["/app/notifications", "Notifications", ""],
-  ["/app/admin", "Platform admin only", ""],
+  ["/app/admin", "Platform admin", ""],
   ["/app/leads", "Leads", ""],
   ["/app/bio", "Bio Pages", "Demo Page"],
   ["/app/booking", "Booking", ""],
@@ -62,7 +62,7 @@ test.describe("dashboard shell", () => {
 
     // Clean up so other specs see a tidy store. Deletion uses an inline
     // confirm (no native dialog): first click arms, second click confirms.
-    const del = page.getByRole("row", { name: /E2E Smoke Widget/ }).getByRole("button", { name: "Delete" });
+    const del = page.getByRole("row", { name: /E2E Smoke Widget/ }).getByRole("button", { name: /^Delete/ });
     await del.click();
     await del.click();
     await expect(page.getByText("E2E Smoke Widget")).toHaveCount(0, { timeout: 10000 });

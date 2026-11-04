@@ -110,7 +110,7 @@ export default async function CoursePlayerPage(props: PageProps) {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_1fr]">
         <aside className="rounded-2xl border border-navy-100 bg-white p-3 lg:h-fit">
           <nav className="space-y-4">
             {sections.map((sec) => (

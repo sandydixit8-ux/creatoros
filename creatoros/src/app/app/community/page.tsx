@@ -21,7 +21,7 @@ export default async function CommunityPage() {
         <p className="mt-1 text-sm text-navy-500">A members-only space for your audience to connect.</p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           {communities.length === 0 ? (
             <div className="card p-10 text-center">

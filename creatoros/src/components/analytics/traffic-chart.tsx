@@ -42,7 +42,7 @@ export function TrafficChart({ data }: { data: TrafficPoint[] }) {
             key={m.key}
             type="button"
             onClick={() => setMetric(m.key)}
-            className={`rounded-lg px-2.5 py-1 text-xs font-medium transition-colors ${
+            className={`min-h-11 rounded-lg px-2.5 py-1 text-xs font-medium transition-colors sm:min-h-0 ${
               metric === m.key ? "bg-brand-600 text-white" : "border border-night-600 text-night-400 hover:text-white"
             }`}
           >

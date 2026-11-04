@@ -102,13 +102,13 @@ export function LinksManager({ campaigns, links, performance, shortBase }: Props
     <div className="space-y-6">
       {error && <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2 text-sm text-red-200">{error}</div>}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-night-700 bg-night-900 p-5">
           <h2 className="font-semibold text-white">New campaign</h2>
           <p className="mt-1 text-xs text-night-400">A campaign is a UTM set that tracked links inherit.</p>
           <form onSubmit={addCampaign} className="mt-4 space-y-3">
             <input className={`${input} w-full`} placeholder="Campaign name (e.g. Diwali launch)" value={campName} onChange={(e) => setCampName(e.target.value)} required />
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input className={input} placeholder="utm_source (e.g. instagram)" value={campSource} onChange={(e) => setCampSource(e.target.value)} />
               <input className={input} placeholder="utm_medium (e.g. social)" value={campMedium} onChange={(e) => setCampMedium(e.target.value)} />
             </div>
@@ -150,7 +150,7 @@ export function LinksManager({ campaigns, links, performance, shortBase }: Props
           <form onSubmit={addLink} className="mt-4 space-y-3">
             <input className={`${input} w-full`} placeholder="Label (e.g. Link in bio)" value={linkLabel} onChange={(e) => setLinkLabel(e.target.value)} />
             <input className={`${input} w-full`} type="url" placeholder="https://destination.com/page" value={linkDest} onChange={(e) => setLinkDest(e.target.value)} required />
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <input className={input} placeholder="slug (optional)" value={linkSlug} onChange={(e) => setLinkSlug(e.target.value)} />
               <select className={input} value={linkCampaign} onChange={(e) => setLinkCampaign(e.target.value)}>
                 <option value="">No campaign</option>

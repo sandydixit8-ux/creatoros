@@ -16,6 +16,10 @@ process.env.AUTH_SECRET = process.env.AUTH_SECRET || "e2e-secret-with-enough-ent
 process.env.NEXT_PUBLIC_SITE_URL = `http://localhost:${process.env.PORT ?? "3000"}`;
 process.env.PAYMENT_PROVIDER = "mock";
 process.env.EMAIL_PROVIDER = "log";
+// The demo account is email-verified, so allow-listing it makes the platform
+// admin page render in E2E. That page is the densest table layout in the app;
+// without this the responsive suite could never exercise it.
+process.env.ADMIN_EMAILS = process.env.ADMIN_EMAILS || "demo@creatoros.dev";
 process.env.BREVO_API_KEY = "";
 process.env.CASHFREE_CLIENT_ID = "";
 process.env.CASHFREE_SECRET_KEY = "";

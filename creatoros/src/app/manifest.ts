@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
+    id: "/",
     name: "CreatorOS",
     short_name: "CreatorOS",
     description:
@@ -10,6 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
+    lang: "en",
     background_color: "#ffffff",
     theme_color: "#7C3AED",
     categories: ["business", "productivity", "utilities"],

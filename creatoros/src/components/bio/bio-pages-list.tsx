@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { Link2, Plus, QrCode } from "lucide-react";
+import { SITE_URL } from "@/lib/constants";
+
+const PUBLIC_HOST = SITE_URL.replace(/^https?:\/\//, "");
 
 export interface BioPageRow {
   id: string;
@@ -32,7 +35,7 @@ export function BioPagesList({ pages, username }: { pages: BioPageRow[]; usernam
             <p className="mt-1 text-sm text-navy-500">
               {username ? (
                 <>
-                  creatoros.app/u/<span className="font-medium text-brand-600">{username}</span>{p.slug ? `/${p.slug}` : ""}
+                  {PUBLIC_HOST}/u/<span className="font-medium text-brand-600">{username}</span>{p.slug ? `/${p.slug}` : ""}
                 </>
               ) : (
                 "Username not set yet"

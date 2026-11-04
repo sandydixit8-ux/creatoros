@@ -125,7 +125,7 @@ function ChangePassword() {
           <label className="label" htmlFor="pw-current">Current password</label>
           <input id="pw-current" type="password" required autoComplete="current-password" className="input" value={current} onChange={(e) => setCurrent(e.target.value)} />
         </div>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="pw-new">New password</label>
             <input id="pw-new" type="password" required minLength={10} autoComplete="new-password" className="input" value={next} onChange={(e) => setNext(e.target.value)} placeholder="At least 10 characters" />
@@ -248,11 +248,11 @@ function TwoFactor({ enabled }: { enabled: boolean }) {
               <label className="label" htmlFor="tfa-code">Enter the 6-digit code</label>
               <input id="tfa-code" value={code} onChange={(e) => setCode(e.target.value)} required inputMode="numeric" autoComplete="one-time-code" maxLength={16} className="input max-w-[12rem]" placeholder="123456" />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={busy || code.length < 6} className="btn-primary">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Verify and enable"}
               </button>
-              <button type="button" onClick={() => { setSetup(null); setCode(""); setMsg(null); }} className="rounded-xl border border-navy-200 px-4 py-2 text-sm font-medium text-navy-700 hover:bg-navy-50">
+              <button type="button" onClick={() => { setSetup(null); setCode(""); setMsg(null); }} className="btn-secondary !py-1.5 text-sm">
                 Cancel
               </button>
             </div>
@@ -278,7 +278,7 @@ function TwoFactor({ enabled }: { enabled: boolean }) {
         )}
 
         {on && !disabling && (
-          <button type="button" onClick={() => { setDisabling(true); setMsg(null); }} className="rounded-xl border border-navy-200 px-4 py-2 text-sm font-medium text-navy-700 hover:bg-navy-50">
+          <button type="button" onClick={() => { setDisabling(true); setMsg(null); }} className="btn-secondary !py-1.5 text-sm">
             Turn off
           </button>
         )}
@@ -293,11 +293,11 @@ function TwoFactor({ enabled }: { enabled: boolean }) {
               <label className="label" htmlFor="tfa-off-code">Current code or a backup code</label>
               <input id="tfa-off-code" required className="input max-w-[12rem]" value={disCode} onChange={(e) => setDisCode(e.target.value)} />
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <button type="submit" disabled={busy || !disPw || !disCode} className="btn-primary">
                 {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Turn off 2FA"}
               </button>
-              <button type="button" onClick={() => { setDisabling(false); setDisPw(""); setDisCode(""); setMsg(null); }} className="rounded-xl border border-navy-200 px-4 py-2 text-sm font-medium text-navy-700 hover:bg-navy-50">
+              <button type="button" onClick={() => { setDisabling(false); setDisPw(""); setDisCode(""); setMsg(null); }} className="btn-secondary !py-1.5 text-sm">
                 Cancel
               </button>
             </div>

@@ -138,7 +138,7 @@ export function PublicBioPageView({ bio }: { bio: PublicBioPage }) {
 
   return (
     <div
-      className="min-h-screen"
+      className="min-h-dvh"
       style={{ background: theme.bg ? `linear-gradient(180deg, ${theme.bg}_14, ${theme.bg}_04)` : undefined, backgroundColor: theme.bgColor || "#f7f7fb" }}
     >
       <div className="mx-auto max-w-[520px] px-4 py-10">
@@ -152,7 +152,7 @@ export function PublicBioPageView({ bio }: { bio: PublicBioPage }) {
           </p>
         )}
         {socialLinks.length > 0 && (
-          <div className="mt-4 flex items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             {socialLinks.map((s) => (
               <a
                 key={s.key}
@@ -160,9 +160,10 @@ export function PublicBioPageView({ bio }: { bio: PublicBioPage }) {
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => trackLink(s.url!)}
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-navy-500 shadow-soft transition hover:scale-105 hover:text-brand-600"
+                aria-label={s.key}
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy-500 shadow-soft transition hover:scale-105 hover:text-brand-600"
               >
-                <s.icon className="h-4.5 w-4.5" />
+                <s.icon className="h-4.5 w-4.5" aria-hidden />
               </a>
             ))}
           </div>
@@ -205,7 +206,7 @@ export function PublicBioPageView({ bio }: { bio: PublicBioPage }) {
 function BannerImg({ url, accent, name }: { url: string; accent: string; name: string }) {
   if (url) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={url} alt={`${name} avatar`} className="mx-auto h-28 w-28 rounded-full border-4 border-white object-cover shadow-soft" />;
+    return <img src={url} alt={`${name} avatar`} width={112} height={112} decoding="async" className="mx-auto h-28 w-28 rounded-full border-4 border-white object-cover shadow-soft" />;
   }
   return (
     <div
@@ -283,7 +284,7 @@ function BuyProductCard(props: {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="mt-3 w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
+          className="mt-3 min-h-11 w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90"
           style={{ background: accent }}
         >
           Buy now
@@ -293,31 +294,36 @@ function BuyProductCard(props: {
           <input
             type="email"
             required
+            autoComplete="email"
+            inputMode="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@email.com"
-            className="w-full rounded-xl border border-navy-200 bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+            aria-label="Email for your receipt"
+            className="input"
           />
           <input
             type="tel"
             inputMode="tel"
+            autoComplete="tel"
             required
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="Phone number"
-            className="w-full rounded-xl border border-navy-200 bg-white px-3 py-2 text-sm text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
+            aria-label="Phone number"
+            className="input"
           />
           {error ? <p className="text-xs text-red-600">{error}</p> : null}
           <div className="flex gap-2">
             <button
               type="submit"
               disabled={busy}
-              className="flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+              className="min-h-11 flex-1 rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
               style={{ background: accent }}
             >
               {busy ? "Redirecting…" : `Pay ${formatPrice(product.price_cents, product.currency)}`}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-medium text-navy-500 hover:text-navy-800">
+            <button type="button" onClick={() => setOpen(false)} className="min-h-11 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-500 hover:text-navy-800">
               Cancel
             </button>
           </div>
@@ -487,30 +493,33 @@ function EmailCaptureBlock(props: {
       <div className="text-sm font-semibold text-navy-900">{p.title || "Get updates"}</div>
       <div className="mt-3 space-y-2">
         <input
-          className="w-full rounded-xl border border-navy-200 px-3 py-2 text-sm focus:outline-none focus:ring-2"
-          style={{ borderColor: state === "error" ? "#ef4444" : undefined }}
+          className="input"
           placeholder="Your name (optional)"
+          autoComplete="name"
+          aria-label="Your name (optional)"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
         <input
-          className="w-full rounded-xl border border-navy-200 px-3 py-2 text-sm focus:outline-none focus:ring-2"
-          style={{ borderColor: state === "error" ? "#ef4444" : undefined }}
+          className="input"
           placeholder="you@example.com"
           type="email"
+          inputMode="email"
+          autoComplete="email"
+          aria-label="Email address"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
-        <label className="flex items-start gap-2 text-xs text-navy-500">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+        <label className="flex min-h-11 items-start gap-2 py-2 text-xs text-navy-500">
+          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 h-4 w-4" />
           <span>I agree to receive email updates and to my contact details being stored by the creator.</span>
         </label>
         {state === "error" && <p className="text-xs text-red-600">{msg}</p>}
         <button
           type="submit"
           disabled={state === "loading"}
-          className="w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
+          className="min-h-11 w-full rounded-xl px-4 py-2.5 text-sm font-bold text-white transition hover:opacity-90 disabled:opacity-60"
           style={{ background: accent }}
         >
           {state === "loading" ? "Subscribing…" : (p.buttonLabel as string) || "Subscribe"}

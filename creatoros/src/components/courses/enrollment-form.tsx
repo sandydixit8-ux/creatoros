@@ -63,15 +63,18 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
       <input
         type="email"
         required
-        className="input w-52 !py-2 text-sm"
+        autoComplete="email"
+        inputMode="email"
+        className="input w-full !py-2 text-sm sm:w-52"
         placeholder="Your email"
         aria-label="Your email"
         value={email}
         onChange={(e) => setEmail(e.target.value)}
       />
       <input
-        className="input w-40 !py-2 text-sm"
+        className="input w-full !py-2 text-sm sm:w-40"
         placeholder="Name (optional)"
+        autoComplete="name"
         aria-label="Your name (optional)"
         value={name}
         onChange={(e) => setName(e.target.value)}
@@ -80,8 +83,9 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
         <input
           type="tel"
           inputMode="tel"
+          autoComplete="tel"
           required
-          className="input w-40 !py-2 text-sm"
+          className="input w-full !py-2 text-sm sm:w-40"
           placeholder="Phone"
           aria-label="Phone"
           value={phone}
@@ -89,11 +93,11 @@ export function EnrollmentForm(props: { courseId: string; isPaid: boolean }) {
         />
       )}
       {props.isPaid ? (
-        <button type="submit" disabled={busy} className="btn-primary !py-2 text-sm">
+        <button type="submit" disabled={busy} className="btn-primary w-full !py-2 text-sm sm:w-auto">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Buy now"}
         </button>
       ) : (
-        <button type="submit" disabled={busy} className="btn-primary !py-2 text-sm">
+        <button type="submit" disabled={busy} className="btn-primary w-full !py-2 text-sm sm:w-auto">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Enroll free"}
         </button>
       )}

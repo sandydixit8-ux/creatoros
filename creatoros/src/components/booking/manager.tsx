@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, Check, Clock, Globe, Loader2, Plus } from "lucide-react";
+import { formatPrice } from "@/lib/money";
 
 export interface ServiceRow {
   id: string;
@@ -52,7 +53,7 @@ export function BookingManager(props: {
   const statusColor: Record<string, string> = { confirmed: "bg-emerald-50 text-emerald-700", cancelled: "bg-red-50 text-red-700", rescheduled: "bg-amber-50 text-amber-700" };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       {/* Column 1: services */}
       <div className="space-y-4">
         <div className="card p-5">
@@ -78,16 +79,16 @@ export function BookingManager(props: {
                     <button
                       type="button"
                       onClick={() => setOpenService(openService === svc.id ? null : svc.id)}
-                      className="flex w-full items-center justify-between px-4 py-3 text-left transition hover:bg-navy-50"
+                      className="flex w-full flex-wrap items-center justify-between gap-2 px-4 py-3 text-left transition hover:bg-navy-50"
                     >
-                      <span>
+                      <span className="min-w-0 break-words">
                         <span className="font-medium text-navy-900">{svc.name}</span>
                         <span className="ml-2 text-xs text-navy-400">{svc.slug}</span>
                       </span>
                       <span className="flex items-center gap-3 text-sm">
                         <span className="flex items-center gap-1 text-navy-500"><Clock className="h-3.5 w-3.5" /> {svc.duration_min}m</span>
                         {svc.price_cents > 0 ? (
-                          <span className="font-semibold text-navy-900">${(svc.price_cents / 100).toFixed(2)}</span>
+                          <span className="font-semibold text-navy-900">{formatPrice(svc.price_cents, svc.currency)}</span>
                         ) : (
                           <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-700">Free</span>
                         )}
@@ -143,7 +144,7 @@ export function BookingManager(props: {
               return (
                 <li key={b.id} className="rounded-xl border border-navy-100 px-4 py-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium text-navy-900">{b.attendee_name}</span>
+                    <span className="min-w-0 truncate font-medium text-navy-900">{b.attendee_name}</span>
                     <span className={`rounded-full px-2 py-0.5 text-xs font-medium capitalize ${statusColor[b.status] || "bg-navy-50 text-navy-600"}`}>
                       {b.status}
                     </span>
@@ -152,7 +153,7 @@ export function BookingManager(props: {
                     <span>{svc?.name || "Service"}</span>
                     <span>{formatWhen(b.starts_at)}</span>
                   </div>
-                  <div className="text-xs text-navy-400">{b.attendee_email}</div>
+                  <div className="break-words text-xs text-navy-400">{b.attendee_email}</div>
                 </li>
               );
             })}
@@ -193,7 +194,7 @@ function ServiceForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form onSubmit={submit} className="mb-4 rounded-xl border border-brand-200 bg-brand-50/60 p-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="svc-name">Name</label>
           <input
@@ -286,7 +287,7 @@ function AvailabilityEditor(props: {
             key={d}
             type="button"
             onClick={() => setDays((prev) => ({ ...prev, [d]: !prev[d] }))}
-            className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition ${
+            className={`min-h-11 min-w-11 rounded-lg px-2.5 py-1.5 text-xs font-medium transition sm:min-h-0 sm:min-w-0 ${
               days[d] ? "bg-brand-600 text-white" : "bg-navy-50 text-navy-500 hover:bg-navy-100"
             }`}
           >

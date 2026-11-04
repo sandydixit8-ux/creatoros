@@ -38,16 +38,16 @@ export default async function DashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold text-navy-950">Dashboard</h1>
+          <h1 className="text-xl font-bold text-navy-950 sm:text-2xl">Dashboard</h1>
           <p className="mt-1 text-sm text-navy-500">Your creator business at a glance.</p>
         </div>
-        <div className="flex gap-3">
+        <div className="flex flex-col gap-3 sm:flex-row">
           {profile?.username && (
-            <Link href={`/u/${profile.username}`} target="_blank" className="btn-secondary">
+            <Link href={`/u/${profile.username}`} target="_blank" className="btn-secondary w-full sm:w-auto">
               <Link2 className="h-4 w-4" /> View bio page
             </Link>
           )}
-          <Link href="/app/bio" className="btn-primary">
+          <Link href="/app/bio" className="btn-primary w-full sm:w-auto">
             <Sparkles className="h-4 w-4" /> Build bio page
           </Link>
         </div>
@@ -56,7 +56,7 @@ export default async function DashboardPage() {
       <SummaryCards initial={summ} revenue={revenue.period} />
 
       {!profile?.username && (
-        <div className="card border-brand-200 bg-brand-50 p-6">
+        <div className="card border-brand-200 bg-brand-50 p-4 sm:p-6">
           <h2 className="font-semibold text-navy-900">Let&apos;s set up your public page</h2>
           <p className="mt-1 text-sm text-navy-600">Choose a username to start capturing traffic, leads and bookings.</p>
           <Link href="/app/settings" className="btn-primary mt-4">
@@ -65,8 +65,8 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      <div className="card p-6">
-        <div className="mb-4 flex items-center justify-between">
+      <div className="card p-4 sm:p-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold text-navy-900">Traffic over time</h2>
           <div className="flex items-center gap-3 text-xs text-navy-500">
             <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-brand-500" /> Views</span>
@@ -76,15 +76,15 @@ export default async function DashboardPage() {
         <ViewsChart data={series} />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <div className="card p-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="card p-4 sm:p-6">
           <h2 className="mb-4 font-semibold text-navy-900">Traffic sources</h2>
           <DonutChart parts={sources} />
         </div>
 
         <div className="space-y-6">
-          <div className="card p-6">
-            <div className="mb-3 flex items-center justify-between">
+          <div className="card p-4 sm:p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="font-semibold text-navy-900">Recent leads</h2>
               <Link href="/app/leads" className="text-xs font-medium text-brand-600 hover:text-brand-700">View all</Link>
             </div>
@@ -93,17 +93,17 @@ export default async function DashboardPage() {
             ) : (
               <ul className="space-y-2">
                 {recentLeads.map((l) => (
-                  <li key={l.id} className="flex items-center justify-between rounded-lg border border-navy-100 px-3 py-2 text-sm">
-                    <span><Users className="mr-2 inline h-3.5 w-3.5 text-brand-500" />{l.email}</span>
-                    <span className="text-navy-400">{new Date(l.created_at).toLocaleDateString()}</span>
+                  <li key={l.id} className="flex flex-col gap-1 rounded-lg border border-navy-100 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+                    <span className="flex min-w-0 items-center"><Users className="mr-2 h-3.5 w-3.5 shrink-0 text-brand-500" /><span className="truncate">{l.email}</span></span>
+                    <span className="shrink-0 text-xs text-navy-400 sm:text-sm">{new Date(l.created_at).toLocaleDateString()}</span>
                   </li>
                 ))}
               </ul>
             )}
           </div>
 
-          <div className="card p-6">
-            <div className="mb-3 flex items-center justify-between">
+          <div className="card p-4 sm:p-6">
+            <div className="mb-3 flex items-center justify-between gap-2">
               <h2 className="font-semibold text-navy-900">Upcoming bookings</h2>
               <Link href="/app/booking" className="text-xs font-medium text-brand-600 hover:text-brand-700">Manage</Link>
             </div>
@@ -112,9 +112,9 @@ export default async function DashboardPage() {
             ) : (
               <ul className="space-y-2">
                 {recentBookings.map((b) => (
-                  <li key={b.id} className="flex items-center justify-between rounded-lg border border-navy-100 px-3 py-2 text-sm">
-                    <span><CalendarCheck className="mr-2 inline h-3.5 w-3.5 text-brand-600" />{b.attendee_name}</span>
-                    <span className="text-navy-400">{formatWhen(b.starts_at)}</span>
+                  <li key={b.id} className="flex flex-col gap-1 rounded-lg border border-navy-100 px-3 py-2 text-sm sm:flex-row sm:items-center sm:justify-between">
+                    <span className="flex min-w-0 items-center"><CalendarCheck className="mr-2 h-3.5 w-3.5 shrink-0 text-brand-600" /><span className="truncate">{b.attendee_name}</span></span>
+                    <span className="shrink-0 text-xs text-navy-400 sm:text-sm">{formatWhen(b.starts_at)}</span>
                   </li>
                 ))}
               </ul>

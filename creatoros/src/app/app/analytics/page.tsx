@@ -89,7 +89,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
               <Link
                 key={k}
                 href={`/app/analytics?range=${k}`}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`inline-flex min-h-11 items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors sm:min-h-0 ${
                   k === range.key ? "bg-brand-600 text-white" : "text-night-400 hover:text-white"
                 }`}
               >
@@ -145,7 +145,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         <TrafficChart data={series} />
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className={`${card} lg:col-span-2`}>
           <h2 className="mb-3 font-semibold text-white">Traffic by country</h2>
           <WorldMap data={countries.map((c) => ({ country: c.country, name: c.name, visitors: c.visitors, share: c.share }))} />
@@ -156,7 +156,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section className={card}>
           <h2 className="mb-3 font-semibold text-white">Countries</h2>
           <CountryTable rows={countries} exportHref={exportHref("countries")} />
@@ -167,7 +167,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className={card}>
           <h2 className="mb-4 font-semibold text-white">Conversion funnel</h2>
           <ConversionFunnel current={ov.current} />
@@ -178,7 +178,7 @@ export default async function AnalyticsPage({ searchParams }: { searchParams: Pr
         </section>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <section className={`${card} lg:col-span-2`}>
           <h2 className="mb-3 font-semibold text-white">Top pages</h2>
           {pages.length === 0 ? (

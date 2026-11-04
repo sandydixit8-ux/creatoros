@@ -62,7 +62,7 @@ export default async function TemplatesPage({ searchParams }: Props) {
           <Link href="/app/templates" className="btn-primary mt-4">Browse all templates</Link>
         </div>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {templates.map((t) => (
             <TemplateCard key={t.id} template={t as TemplateCardData} locked={t.premium && !premiumUnlocked} />
           ))}

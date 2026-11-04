@@ -41,7 +41,7 @@ export function ConfirmAction({
         type="button"
         aria-label={ariaLabel}
         onClick={() => setArming(true)}
-        className={`inline-flex items-center gap-1.5 ${triggerClassName}`}
+        className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 sm:min-h-0 sm:min-w-0 ${triggerClassName}`}
       >
         {trigger ?? <Trash2 className="h-4 w-4" aria-hidden />}
       </button>
@@ -55,7 +55,7 @@ export function ConfirmAction({
         type="button"
         onClick={run}
         disabled={pending}
-        className="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-60"
+        className="min-h-11 rounded-lg bg-red-600 px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-red-700 disabled:opacity-60 sm:min-h-0"
       >
         {pending ? "Deleting…" : confirmLabel}
       </button>
@@ -63,7 +63,7 @@ export function ConfirmAction({
         type="button"
         onClick={() => setArming(false)}
         disabled={pending}
-        className="rounded-lg border border-navy-200 px-2.5 py-1 text-xs font-medium text-navy-600 transition-colors hover:bg-navy-50"
+        className="min-h-11 rounded-lg border border-navy-200 px-3 py-1 text-xs font-medium text-navy-600 transition-colors hover:bg-navy-50 sm:min-h-0"
       >
         {cancelLabel}
       </button>

@@ -55,8 +55,8 @@ export function DonutChart({ parts }: { parts: { label: string; count: number }[
   });
 
   return (
-    <div className="flex items-center gap-6">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false">
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden="true" focusable="false" className="shrink-0">
         <circle cx={cx} cy={cy} r={r} fill="none" stroke="#e9edf5" strokeWidth="18" />
         {parts.map((p, i) => (
           <circle
@@ -73,11 +73,12 @@ export function DonutChart({ parts }: { parts: { label: string; count: number }[
           />
         ))}
       </svg>
-      <ul className="space-y-1.5 text-sm">
+      <ul className="w-full space-y-1.5 text-sm sm:w-auto">
         {parts.map((p, i) => (
           <li key={p.label} className="flex items-center gap-2 text-navy-600">
-            <span className="h-2.5 w-2.5 rounded-full" style={{ background: colors[i % colors.length] }} />
-            {p.label} <span className="ml-auto pl-3 font-medium text-navy-900">{Math.round((p.count / total) * 100)}%</span>
+            <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors[i % colors.length] }} />
+            <span className="min-w-0 truncate">{p.label}</span>
+            <span className="ml-auto pl-3 font-medium text-navy-900">{Math.round((p.count / total) * 100)}%</span>
           </li>
         ))}
       </ul>

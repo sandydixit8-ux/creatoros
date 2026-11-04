@@ -124,11 +124,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       )}
       <div>
         <label className="label" htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required className="input" placeholder="you@example.com" />
+        <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" spellCheck={false} className="input" placeholder="you@example.com" />
       </div>
       <div>
         <label className="label" htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" required minLength={8} className="input" placeholder="At least 8 characters" />
+        <input id="password" name="password" type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} className="input" placeholder="At least 8 characters" />
       </div>
       {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">

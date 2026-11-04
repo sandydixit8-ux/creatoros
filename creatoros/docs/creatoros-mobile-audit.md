@@ -1,0 +1,231 @@
+# CreatorOS — Mobile-First Responsive Audit
+
+Date: 2026-11-03
+Scope: existing CreatorOS codebase (`creatoros/`) — no separate demo app, no framework change.
+Framework: Next.js 16 (App Router) · React 19 · Tailwind CSS 4.
+
+Status legend:
+
+- **Implemented + verified** — change is in the working tree and covered by a test that ran.
+- **Implemented, unverified** — change is in the tree but no test exercises it yet.
+- **Defective** — reproduced problem, not yet fixed.
+- **Not audited** — module has not been reviewed for mobile behaviour.
+- **Blocked** — cannot be verified without an external resource.
+
+This document records only what was actually inspected and run. Nothing here was deployed; the mobile changes are uncommitted at the time of writing.
+
+---
+
+## 1. Breakpoints and layout rules
+
+| Token | Width | Use |
+| --- | --- | --- |
+| `xs` (small phone) | 320–374 px | minimum supported width |
+| `sm` | 375–430 px | standard phones |
+| `md` | 431–767 px | large phones / small tablets |
+| `lg` | 768–1023 px | tablet |
+| `xl` | 1024–1439 px | laptop |
+| `2xl` | 1440 px+ | desktop |
+
+Tailwind's default `sm: 640`, `md: 768`, `lg: 1024` thresholds were kept — the app already used them in 40+ places, and renaming them would have changed the desktop layout. The device widths above map onto those thresholds rather than replacing them.
+
+Rules applied:
+
+- Fluid containers (`w-full`, `max-w-*`) instead of fixed widths.
+- Cards stack vertically below `sm`; grids use `sm:grid-cols-2` and above.
+- A responsive grid always declares `grid-cols-1` at the base. Without it the implicit track grows to the widest child's min-content, which only overflows once a real long value is in the database.
+- No page-level horizontal scrolling; wide data tables scroll inside their own card.
+- Buttons and inputs are at least 44 × 44 px below `sm` only, so desktop density is unchanged.
+- `min-h-dvh` instead of `min-h-screen` so mobile browser chrome does not clip the page.
+
+---
+
+## 2. Findings and fixes
+
+### 2.1 Global shell
+
+| # | Defect (reproduced) | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| G-1 | Buttons below `sm` were ~36 px tall; inputs ~38 px. Below the WCAG 2.2 AA 44 px target. | High | `globals.css` media query at `max-width: 639px` sets `min-height: 44px` on `.btn*` and `.input`; inputs also get `font-size: 16px` so iOS Safari stops zooming on focus. | Implemented + verified (responsive suite; visual inspection) |
+| G-2 | Several marketing pages put absolutely-positioned glow blobs (`w-[720px]`) outside the content box, producing sideways scroll on phones. | High | `overflow-x: clip` on the root element. Putting it only on `body` was not enough: browsers do not propagate `clip` from `body` to the viewport, so the page could still be panned into 176 px of empty space on `/app/admin`. | Implemented + verified (9-width public-route test) |
+| G-3 | No visible keyboard focus style outside components that defined one. | Medium | `:where(a, button, input, select, textarea, summary):focus-visible` outline in brand colour. | Implemented + verified (E2E focus assertions) |
+| G-4 | No reduced-motion handling. | Medium | `prefers-reduced-motion: reduce` disables animations/transitions and forced smooth scroll. | Implemented, unverified by automation (CSS only) |
+| G-5 | `viewportFit` not set, so the page did not extend under the notch. | Low | `viewport.viewportFit: "cover"` in the root layout. | Implemented + verified (build + manifest) |
+
+### 2.2 Navigation
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| N-1 | No bottom navigation for signed-in creators; every section required opening the drawer. | Medium | New `mobile-tab-bar.tsx` with five existing destinations: Home, Bio, Store, Analytics, Settings. Mounted only in `/app` layout, hidden at `lg`. | Implemented + verified (`responsive.spec.ts` taps Analytics and lands on the real page; 44 px target measured) |
+| N-2 | Dashboard drawer did not trap focus, did not restore it, and locked scrolling only on `body` (ineffective on iOS Safari). | High | `app-mobile-nav.tsx`: focus moves into the drawer, Tab cycles inside, Escape closes, focus returns to the trigger, both `body` and `documentElement` locked and restored. | Implemented + verified (focus trap/restore test) |
+| N-3 | Marketing header menu did not close on Escape, did not lock scroll, did not restore focus, and its items were 40 px tall. | Medium | `site-header.tsx`: Escape handler, scroll lock, focus restore, `min-h-11` items, menu scrolls inside `100dvh`. | Implemented + verified (`marketing.spec.ts` mobile drawer test) |
+| N-4 | Consent banner could cover the new bottom tab bar for first-time visitors. | High (navigation blocked) | Banner publishes `--consent-height` on `documentElement`; tab bar sits at `bottom: var(--consent-height, 0px)`. | Implemented + verified (test failed before the fix, passed after) |
+
+### 2.3 Dashboard
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| D-1 | Header action row (`View bio page` + `Build bio page`) overflowed a 320 px screen. | High | Actions stack full-width below `sm`, sit side by side from `sm`. | Implemented + verified |
+| D-2 | Traffic-source donut was a fixed horizontal row; labels pushed past the card on phones. | Medium | Donut stacks vertically below `sm`; legend takes full width and truncates long labels. | Implemented + verified |
+| D-3 | Recent leads / bookings rows used `flex items-center justify-between`, crushing long emails. | Medium | Rows stack below `sm`, email truncates, date sits on its own line. | Implemented + verified |
+| D-4 | Card padding was `p-6` everywhere, wasting ~24 % of a 320 px screen. | Low | `p-4 sm:p-6` on dashboard cards. | Implemented + verified |
+
+### 2.4 Leads
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| L-1 | Search input was fixed at `w-64`; with the export button the toolbar was wider than a phone. | High | Toolbar stacks below `sm`; input becomes `w-full sm:w-64`. | Implemented + verified |
+| L-2 | Contacts table required 640 px and forced sideways scrolling on every phone. | High | Phones get a card list (`sm:hidden`) with the same fields; the table is `hidden sm:block`. Data source and permissions unchanged. | Implemented + verified |
+
+### 2.5 Analytics
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| A-1 | Realtime "x seconds ago" was rendered on the server and recomputed in the browser, producing a React hydration mismatch (console error) on every visit to `/app/analytics`. | Medium | Server renders a fixed UTC clock label; relative time is used only after mount. | Implemented + verified (full E2E run showed the warning before the fix; re-run after) |
+| A-2 | Admin traffic tables used `overflow-hidden`, which clipped the right-hand columns instead of letting the card scroll. | High (data unreadable) | `overflow-x-auto` on the three table cards in `site-traffic-panel.tsx` and the signups table in `funnel-panel.tsx`. | Implemented, verified by the overflow audit below |
+
+### 2.6 Auth
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| AU-1 | Email field had no `autoComplete`/`inputMode`; password field had no password-manager hints. | Medium | `autoComplete="email"` + `inputMode="email"`; password uses `current-password` or `new-password` by mode. | Implemented + verified (`auth.spec.ts` still passes) |
+| AU-2 | Login/register inputs inherited the 44 px mobile rule; confirmed visually. | — | Covered by G-1. | Implemented + verified |
+
+### 2.7 Public creator pages (`/u/*`)
+
+These are the pages a customer actually buys on, so they were audited next.
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| C-1 | Social icon links were 40 × 40 px and icon-only with no accessible name. | High | 44 × 44 px, `aria-label` per network, icons `aria-hidden`; the row wraps on narrow screens instead of squeezing six 44 px targets into 288 px. | Implemented + verified |
+| C-2 | Buy form and email-capture inputs used raw utility classes, so they missed the global 44 px / 16 px mobile rule and triggered iOS zoom. | High | Switched to `.input`, added `autoComplete`, `inputMode`, and explicit `aria-label` where the placeholder was the only label. | Implemented + verified |
+| C-3 | Buy / Pay / Subscribe buttons were ~40 px tall. | Medium | `min-h-11`. | Implemented + verified |
+| C-4 | Hero used `min-h-screen`, which is taller than the visible viewport on mobile Safari. | Low | `min-h-dvh` on the bio view, booking flow, receipt and public course page. | Implemented + verified |
+| C-5 | Avatar `<img>` had no intrinsic dimensions, causing layout shift while it loaded. | Medium | `width`/`height` + `decoding="async"`. | Implemented + verified |
+| C-6 | Booking date and time-slot buttons were 34–36 px tall. | High | `min-h-11` on both grids; cards use `p-4 sm:p-5`. | Implemented + verified |
+| C-7 | Booking page printed every price as `$… USD/GBP`, so a GBP service showed a dollar sign. | High (wrong money shown) | Uses `formatPrice(amount, currency)` — the same helper as checkout and receipts. No price value changed. | Implemented + verified |
+| C-8 | Course enrolment inputs were fixed at `w-52` / `w-40`, overflowing the flex row on phones. | High | Full width below `sm`, fixed widths from `sm` up; `Buy now` / `Enroll free` also full width on phones. | Implemented + verified |
+| C-9 | Receipt rows put a long order id and email in a `justify-between` row with no wrapping, pushing past a 320 px screen. | Medium | `min-w-0`, `break-all`, right-aligned values; card padding `p-4 sm:p-6`. | Implemented + verified |
+
+### 2.8 Dashboard editors (store, email, courses, bio, booking)
+
+The list pages fitted, but every editor behind them keeps a fixed-width row or an
+icon-only button. These were opened at **320 px** and measured, not eyeballed.
+
+None of these editors is a modal: the product form, course builder and link editor
+are inline cards that expand in place. The mobile drawer is the only dialog in the
+app, and it is already focus-trapped with Escape-to-close (§2.2).
+
+| # | Defect | Severity | Fix | Status |
+| --- | --- | --- | --- | --- |
+| E-1 | Store product and order amounts were printed as `$…` regardless of the row's currency, so an INR product showed dollars. | High (wrong money shown) | `formatPrice(cents, currency)` for both tables; the price field label uses the product's actual currency instead of a hardcoded "USD"; the create request now sends the currency it displays. | Implemented + verified |
+| E-2 | Store row actions (edit pencil, Live/Hidden toggle, delete) were 16–20 px targets. | High | 44 × 44 px below `sm`; `ConfirmAction` now enforces 44 px for its trigger and its confirm/cancel buttons everywhere it is used. | Implemented + verified |
+| E-3 | Bio editor's action row (`Preview`, `Open`, `QR`, `Save`) and block header (`up`, `down`, `Active`, `delete`) did not wrap; four icon buttons per block were 16 px. | High | Both rows wrap; every block control is 44 × 44 px below `sm`; move/delete icons are `aria-hidden` with the button carrying the label. | Implemented + verified |
+| E-4 | Email campaign subject used `truncate` on a wrapper that also held the status badge, so the word "draft"/"sent" was clipped at 320 px. | Medium | Subject truncates inside its own span; the badge is `shrink-0` and always visible. The new 320 px test failed on exactly this before the fix. | Implemented + verified |
+| E-5 | Email tab bar and "Compose" header were single non-wrapping rows. | Medium | `flex-wrap`; the list form stacks below `sm`. | Implemented + verified |
+| E-6 | Course builder header actions, section header and "add section" row overflowed at 320 px; lesson edit/delete and close controls were 14–16 px. | High | Header and section rows wrap; add-section stacks on phones; controls are 44 px below `sm`. | Implemented + verified |
+| E-7 | Course list and booking manager printed `$` for every course/service regardless of its currency. | High (wrong money shown) | `formatPrice` with the row's own currency. | Implemented + verified |
+| E-8 | Bio page list displayed a stale brand domain (`creatoros.app/u/…`) instead of the configured public host. | Medium | Uses `SITE_URL` from `src/lib/constants.ts`. | Implemented + verified |
+| E-9 | Booking attendee name could push the status pill off-screen; long emails had no wrap point. | Low | `min-w-0 truncate` on the name, `break-words` on the email. | Implemented + verified |
+| E-10 | Two-column layouts written as `grid gap-6 lg:grid-cols-…` had **no base column definition**. Below `lg` the implicit `auto` track sizes to the widest child's min-content, so a long list name or email address pushed a card to 506 px on a 320 px screen. It only appeared once real data was in the DB — with empty seed data the same page measured 320 px. | High (data-dependent overflow) | `grid-cols-1` added to every responsive grid in `src/` (27 files). The explicit base track caps the column at the container width; `minmax(0,1fr)` in the `lg:` track list does the same above the breakpoint. | Implemented + verified |
+| E-11 | Remaining interactive chips were below 44 px at 320 px: analytics range tabs and chart metric toggles (26 px), booking weekday toggles (28 px), email tabs (36 px), and the icon-only "Delete campaign" button (40 px wide). | Medium | `min-h-11` (+ `min-w-11` where icon-only) below `sm`, reset above it. A 320 px diagnostic listed exactly these before the fix; the sweep added afterwards passes. | Implemented + verified |
+| E-12 | The admin feature-flag switch was a 44 × 24 px button whose hit area relied on a `::before` overlay; the painted control and the measurable box disagreed. | Low | The button is now a transparent 44 × 44 px hit area (24 × 44 on desktop) with the 44 × 24 track drawn inside it. | Implemented + verified |
+| E-13 | The course certificate printed date, credential ID and recipient email in one non-wrapping three-column row inside `p-10`; a UUID credential and an email cannot fit 240 px of content. | Medium | Padding drops to 20 px on phones, the footer becomes a column and stacks at `sm`, and the ID/email use `break-all`. | Implemented, not covered by E2E (needs a completed enrolment) |
+
+### 2.9 PWA
+
+| # | Item | Result | Status |
+| --- | --- | --- | --- |
+| P-1 | Manifest existed but had no `id` or `lang`; only one 512 px icon. | Added `id: "/"`, `lang: "en"`. The 180 px `apple-icon.png` entry was **not** added to the manifest because Next serves it at a hashed static path, not `/apple-icon.png`; a manifest entry pointing at a non-existent URL is worse than none. | Implemented + verified |
+| P-2 | Service worker / offline fallback | Not implemented. The app is authenticated and data-sensitive; an offline cache that serves stale balances or a stale dashboard would be a correctness risk. No service worker was added. | Not implemented (deliberate) |
+
+---
+
+## 3. Test evidence
+
+### 3.1 Automated responsive suite — `e2e/responsive.spec.ts`
+
+22 tests, all passing.
+
+- 9 viewports: 320, 360, 375, 393, 430, 768, 1024, 1366, 1920 (9 public-route tests, one per viewport).
+- Public routes: `/`, `/pricing`, `/auth/login`, `/auth/register`, `/etsy-fee-calculator`, `/blog`.
+- 6 phone/tablet viewports (320–768 px) against the public creator pages: `/u/democreator`, `/u/democreator/book/strategy-call`, `/u/democreator/courses/e2e-course`.
+- Signed-in routes at **390 px and 320 px**: `/app`, `/app/bio`, `/app/templates`, `/app/community`, `/app/store`, `/app/courses`, `/app/learn`, `/app/leads`, `/app/email`, `/app/booking`, `/app/analytics`, `/app/coach`, `/app/billing`, `/app/settings`, `/app/admin`.
+- Editor pass at 320 px: opens the email tabs and new-template form, the store product form, the booking service form, the bio editor and the course builder, and re-checks overflow after each interaction.
+- Touch-target pass: every visible `button` and button-styled link inside `<main>` must be at least 44 × 44 px, on the store, in the bio editor, **and on every one of the 15 dashboard routes** at 320 px. Inline text links are exempt.
+- Assertions:
+  - no element extends past the viewport unless a **scrolling** ancestor (`overflow-x: auto|scroll`) makes it reachable by swiping that card;
+  - content clipped by a `hidden`/`clip` ancestor is reported as a failure, unless it carries no text and is `aria-hidden` (decorative glow blobs);
+  - the bottom tab bar exists, its targets are ≥ 44 px, and it routes to a real page;
+  - the dashboard drawer traps focus and returns it to the trigger;
+  - `/app/analytics` renders with no hydration or console error.
+
+Two naive signals were deliberately rejected after they produced false results:
+
+- **`documentElement.scrollWidth`** — Chrome counts the contents of nested horizontal scrollers, so a wide table inside a legitimate `overflow-x-auto` card inflates it (566 px on `/app/admin` while `body` was exactly 390 px) even though the page is fine.
+- **`window.scrollX` after `window.scrollTo(9999, 0)`** — `overflow-x: clip` on the root still permits *programmatic* scrolling, so it reported 176 px of sideways travel on a page a touch user cannot pan.
+
+`overflow-x: clip` also had to move from `body` to `html`: browsers do not propagate `clip` from `body` to the viewport, so the page could be panned into blank space. It is now on both, and the sticky marketing header still measures `top: 0` after scrolling.
+
+### 3.2 Other suites run
+
+| Suite | Result |
+| --- | --- |
+| `npm run typecheck` | clean |
+| `npm run lint` | 0 errors, 6 pre-existing warnings in `marketing/publisher/*` and `src/lib/auth/totp.ts` |
+| `npm test` (Vitest) | 513 passed (53 files) |
+| `npm run build` | success |
+| Full Playwright suite (`PORT=3100`) | **72 passed**, including all 22 responsive tests |
+
+One test defect was fixed along the way: `marketing.spec.ts` asserted the canonical URL against a hardcoded `localhost:3000`, so it failed whenever the suite ran on another port. It now compares against the page's own origin.
+
+A second fixture drift was fixed: `e2e/start-server.mjs` allow-lists `demo@creatoros.dev` as a platform admin so `/app/admin` is exercised, but `dashboard.spec.ts` still expected the "Platform admin only" gate. It now expects the admin page heading.
+
+One responsive run failed with `net::ERR_NETWORK_IO_SUSPENDED` on the 15-route dashboard test — the machine slept mid-suite. Re-running that single test passed in 8.4 s; it is not a code defect.
+
+---
+
+## 4. Modules audited so far
+
+| Module | Route(s) | Mobile state |
+| --- | --- | --- |
+| Marketing site + header/footer | `/`, `/pricing`, feature pages, `/blog` | Audited, no overflow at 9 widths |
+| Auth | `/auth/login`, `/auth/register` | Audited, touch targets + autocomplete fixed |
+| Dashboard | `/app` | Audited, fixed |
+| Leads | `/app/leads` | Audited, fixed (cards on phone) |
+| Analytics | `/app/analytics` | Audited — header/chart fit, hydration error fixed, range/metric chips 44 px on touch |
+| Admin | `/app/admin` | Audited — tables scroll inside cards instead of clipping; flag switch is a real 44 × 44 target |
+| Billing | `/app/billing` | Fits at 320 px; plans stack |
+| Settings | `/app/settings` | Fits at 320 px; 2FA buttons no longer rely on custom 38 px styling |
+| Store | `/app/store` | Audited — currency display, 44 px row actions, product form at 320 px |
+| Courses | `/app/courses`, `/app/courses/[id]`, `/app/learn`, certificate | Builder audited at 320 px; list currency fixed; certificate stacks (not E2E-covered) |
+| Email | `/app/email` | Tabs + all three create forms audited at 320 px; clipped status badge fixed |
+| Booking | `/app/booking` | Service form audited at 320 px; currency + long-name wrapping fixed |
+| Bio editor | `/app/bio/[pageId]` | Action rows wrap; every block control is 44 px |
+| Community | `/app/community` | Route fits; post actions raised to 44 px, long post text wraps |
+| Templates | `/app/templates` | Route fits; cards use full-width primary actions |
+| Coach | `/app/coach` | Route fits; single primary action |
+| Public creator pages | `/u/[username]`, `/u/[username]/[slug]`, store, course, booking | **Audited** — see §2.7; no overflow at 320–768 px |
+| Admin sub-panels | orgs, orders, flags, tickets, audit | Tables scroll inside cards; `ConfirmAction` is 44 px; flag switch is 44 × 44 |
+
+---
+
+## 5. Not done, and why
+
+- **No service worker / offline mode.** Authenticated pages and payment data should not be cached for offline replay.
+- **No visual restyle.** Colours, typography, spacing scale and component shapes were left as they were; only layout, sizing and interaction behaviour changed.
+- **No desktop redesign.** Every change is either mobile-only (`sm:` prefix) or a container that keeps the previous appearance at desktop widths.
+- **No native app shell.** The PWA manifest allows install; nothing else pretends to be native.
+- **No local Lighthouse run.** The CI Lighthouse workflow is the only evidence for mobile performance right now; installing Lighthouse locally was out of scope for this pass.
+- **No deployment.** Production still runs the previous build. Deploying these changes requires explicit authorisation.
+
+---
+
+## 6. Next actions
+
+1. ~~Deep-audit public creator pages (`/u/*`)~~ — done, §2.7.
+2. Deep-audit form behaviour in community, coach, templates and admin: keyboard types, inline errors, double-submit protection, preserved input on validation failure. (Layout and touch targets are covered; behaviour is not.)
+3. ~~Test modals/dialogs~~ — there are none; the editors are inline cards and the drawer is focus-trapped (§2.2).
+4. ~~Extend the 44 px assertion to the remaining app routes~~ — done; all 15 dashboard routes at 320 px are asserted.
+5. Run Lighthouse mobile on the marketing homepage and one creator store page; record scores.
+6. Only after the above: request deployment authorisation.

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 
@@ -14,6 +14,30 @@ const DEFAULT_NAV = [
 
 export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string; href: string }> }) {
   const [open, setOpen] = useState(false);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+
+  // The mobile menu covers the page, so the page must not scroll behind it.
+  useEffect(() => {
+    if (!open) return;
+    const bodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = bodyOverflow;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  // Move focus into the opened menu and return it to the toggle on close.
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    panelRef.current?.querySelector<HTMLElement>("a[href]")?.focus();
+    return () => previouslyFocused?.focus?.();
+  }, [open]);
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-night-950/85 backdrop-blur">
@@ -44,7 +68,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="site-nav-mobile"
@@ -55,14 +79,18 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
       </div>
 
       {open && (
-        <div id="site-nav-mobile" className="border-t border-white/10 bg-night-900 px-4 pb-6 pt-3 md:hidden">
+        <div
+          id="site-nav-mobile"
+          ref={panelRef}
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-night-900 px-4 pb-6 pt-3 md:hidden"
+        >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {nav.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium text-ink-secondary transition-colors hover:bg-white/5 hover:text-ink"
+                className="flex min-h-11 items-center rounded-xl px-3 py-3 text-base font-medium text-ink-secondary transition-colors hover:bg-white/5 hover:text-ink"
               >
                 {item.label}
               </Link>

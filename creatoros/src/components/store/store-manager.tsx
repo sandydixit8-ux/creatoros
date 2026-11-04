@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Pencil, Plus } from "lucide-react";
 import { ConfirmAction } from "@/components/ui/confirm-action";
+import { formatPrice } from "@/lib/money";
 
 export interface StoreProduct {
   id: string;
@@ -33,6 +34,7 @@ const emptyForm = { name: "", description: "", price: "", kind: "digital", media
 export function StoreManager(props: { canWrite: boolean }) {
   const router = useRouter();
   const [form, setForm] = useState(emptyForm);
+  const [formCurrency, setFormCurrency] = useState("usd");
   const [editId, setEditId] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -80,6 +82,7 @@ export function StoreManager(props: { canWrite: boolean }) {
 
   function startEdit(p: StoreProduct) {
     setEditId(p.id);
+    setFormCurrency(p.currency || "usd");
     setForm({
       name: p.name,
       description: p.description,
@@ -106,6 +109,7 @@ export function StoreManager(props: { canWrite: boolean }) {
         name: form.name,
         description: form.description,
         price_cents: priceCents,
+        currency: formCurrency,
         kind: form.kind,
         media_url: form.media_url,
       };
@@ -153,7 +157,7 @@ export function StoreManager(props: { canWrite: boolean }) {
         <div className="flex items-center justify-between">
           <h2 className="font-semibold text-navy-900">Products</h2>
           {props.canWrite && !showForm && (
-            <button type="button" onClick={() => { setEditId(null); setForm(emptyForm); setShowForm(true); setError(""); }} className="btn-primary !py-2 text-sm">
+            <button type="button" onClick={() => { setEditId(null); setForm(emptyForm); setFormCurrency("usd"); setShowForm(true); setError(""); }} className="btn-primary !py-2 text-sm">
               <Plus className="h-4 w-4" /> New product
             </button>
           )}
@@ -170,7 +174,9 @@ export function StoreManager(props: { canWrite: boolean }) {
               <textarea id="product-description" className="input" rows={2} maxLength={2000} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What's included" />
             </div>
             <div>
-              <label className="label" htmlFor="product-price">Price (USD)</label>
+              <label className="label" htmlFor="product-price">
+                Price ({formCurrency.toUpperCase()})
+              </label>
               <input id="product-price" className="input" required inputMode="decimal" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="19.00" />
             </div>
             <div>
@@ -221,26 +227,27 @@ export function StoreManager(props: { canWrite: boolean }) {
                     <div className="font-medium text-navy-900">{p.name}</div>
                     {p.description ? <div className="line-clamp-1 text-xs text-navy-400">{p.description}</div> : null}
                   </td>
-                  <td className="py-3 pr-4 font-semibold">${(p.price_cents / 100).toFixed(2)}</td>
+                  <td className="py-3 pr-4 font-semibold">{formatPrice(p.price_cents, p.currency)}</td>
                   <td className="py-3 pr-4 capitalize">{p.kind}</td>
                   <td className="py-3 pr-4">
                     <button
                       type="button"
                       disabled={!props.canWrite}
                       onClick={() => toggleActive(p)}
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${p.active ? "bg-emerald-50 text-emerald-700" : "bg-navy-100 text-navy-500"}`}
+                      className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-2.5 py-0.5 text-xs font-medium sm:min-h-0 sm:min-w-0 ${p.active ? "bg-emerald-50 text-emerald-700" : "bg-navy-100 text-navy-500"}`}
                     >
                       {p.active ? "Live" : "Hidden"}
                     </button>
                   </td>
                   <td className="py-3 pr-4 text-right">
                     {props.canWrite && (
-                      <span className="inline-flex gap-2">
-                        <button type="button" onClick={() => startEdit(p)} className="text-navy-400 hover:text-brand-600" aria-label="Edit">
+                      <span className="inline-flex items-center gap-2">
+                        <button type="button" onClick={() => startEdit(p)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-brand-600 sm:min-h-0 sm:min-w-0" aria-label={`Edit ${p.name}`}>
                           <Pencil className="h-4 w-4" />
                         </button>
                         <ConfirmAction
                           message={`Delete "${p.name}"? Past orders keep their receipt.`}
+                          ariaLabel={`Delete ${p.name}`}
                           onConfirm={() => remove(p)}
                           triggerClassName="text-navy-400 hover:text-red-600"
                         />
@@ -276,7 +283,7 @@ export function StoreManager(props: { canWrite: boolean }) {
               {orders.map((o) => (
                 <tr key={o.id} className="border-b border-navy-50 text-navy-700">
                   <td className="py-3 pr-4">{o.email}</td>
-                  <td className="py-3 pr-4 font-semibold">${(o.amount_cents / 100).toFixed(2)}</td>
+                  <td className="py-3 pr-4 font-semibold">{formatPrice(o.amount_cents, o.currency)}</td>
                   <td className="py-3 pr-4">
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${orderBadge(o.status)}`}>{o.status}</span>
                   </td>

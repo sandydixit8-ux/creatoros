@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 interface RecentEvent {
   at: string;
@@ -27,8 +27,8 @@ const LABELS: Record<string, string> = {
   course_completed: "Completed a course",
 };
 
-function ago(iso: string): string {
-  const ms = Date.now() - Date.parse(iso);
+function ago(iso: string, now: number): string {
+  const ms = now - Date.parse(iso);
   if (!Number.isFinite(ms) || ms < 0) return "just now";
   const s = Math.round(ms / 1000);
   if (s < 60) return `${s}s ago`;
@@ -38,8 +38,32 @@ function ago(iso: string): string {
   return `${h}h ago`;
 }
 
+/**
+ * Absolute UTC label used for server rendering.
+ *
+ * "21s ago" depends on the clock, so the server and the browser inevitably
+ * disagree by a second or two and React logs a hydration mismatch. Rendering a
+ * fixed timestamp in the HTML and swapping to relative time after mount keeps
+ * the markup identical on both sides.
+ */
+function clock(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")} UTC`;
+}
+
+/** Never emits; it exists only to expose a hydration-safe "is the client mounted" flag. */
+function subscribeToNothing() {
+  return () => {};
+}
+
 export function RealtimePanel({ initial }: { initial: Realtime }) {
   const [data, setData] = useState<Realtime>(initial);
+  // `useSyncExternalStore` returns the server snapshot during hydration and the
+  // client snapshot afterwards, which is exactly the signal needed here: the
+  // first paint stays identical to the HTML, then relative times take over.
+  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     let alive = true;
@@ -50,6 +74,8 @@ export function RealtimePanel({ initial }: { initial: Realtime }) {
         if (alive && j.ok) setData(j.data);
       } catch {
         // transient; keep the last snapshot
+      } finally {
+        if (alive) setNow(Date.now());
       }
     };
     const id = setInterval(load, 15000);
@@ -81,7 +107,7 @@ export function RealtimePanel({ initial }: { initial: Realtime }) {
                 <span className="text-xs">{e.country ? flag(e.country) : "🌐"}</span>
                 {LABELS[e.type] ?? e.type}
               </span>
-              <span className="shrink-0 text-xs text-night-400">{ago(e.at)}</span>
+              <span className="shrink-0 text-xs text-night-400">{mounted ? ago(e.at, now) : clock(e.at)}</span>
             </li>
           ))}
         </ul>

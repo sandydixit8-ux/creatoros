@@ -29,7 +29,7 @@ function BarList({ title, rows, color }: { title: string; rows: SourceRow[]; col
 export function SourcePanel({ sources, campaigns, devices }: { sources: SourceRow[]; campaigns: SourceRow[]; devices: DeviceRow[] }) {
   const deviceRows: SourceRow[] = devices.map((d) => ({ source: d.device, visitors: d.visitors, pageViews: d.pageViews, conversions: 0, share: d.share }));
   return (
-    <div className="grid gap-6 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
       <BarList title="Top sources" rows={sources} color="#8b5cf6" />
       <BarList title="Campaigns (UTM)" rows={campaigns} color="#22d3ee" />
       <BarList title="Devices" rows={deviceRows} color="#f59e0b" />

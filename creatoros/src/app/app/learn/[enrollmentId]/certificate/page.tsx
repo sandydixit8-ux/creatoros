@@ -31,31 +31,31 @@ export default async function CertificatePage(props: PageProps) {
         ← Back to course
       </Link>
 
-      <div className="rounded-2xl border-2 border-brand-100 bg-gradient-to-br from-white to-brand-50/50 p-10 text-center shadow-sm">
+      <div className="rounded-2xl border-2 border-brand-100 bg-gradient-to-br from-white to-brand-50/50 px-5 py-8 text-center shadow-sm sm:p-10">
         <Award className="mx-auto h-12 w-12 text-amber-500" />
         <p className="mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-navy-400">Certificate of Completion</p>
-        <h1 className="mt-2 text-3xl font-bold text-navy-950">{course.title}</h1>
+        <h1 className="mt-2 break-words text-3xl font-bold text-navy-950">{course.title}</h1>
         <p className="mt-1 text-sm text-navy-500">Awarded by {org?.name ?? "CreatorOS"}</p>
 
         <p className="mt-8 text-sm text-navy-400">This certifies that</p>
-        <div className="mt-2 font-serif text-2xl text-navy-900">{s.user.name || s.user.email}</div>
+        <div className="mt-2 break-words font-serif text-2xl text-navy-900">{s.user.name || s.user.email}</div>
 
         <p className="mx-auto mt-8 max-w-md text-sm leading-relaxed text-navy-500">
           has successfully completed the full course curriculum, demonstrating mastery of the material.
         </p>
 
-        <div className="mt-8 flex items-center justify-center gap-8 border-t border-navy-100 pt-6 text-xs text-navy-400">
+        <div className="mt-8 flex flex-col items-center gap-4 border-t border-navy-100 pt-6 text-xs text-navy-400 sm:flex-row sm:justify-center sm:gap-8">
           <div>
             <div className="font-semibold uppercase">Date issued</div>
             <div className="mt-1 text-navy-600">{issued}</div>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="font-semibold uppercase">Credential ID</div>
-            <div className="mt-1 font-mono text-navy-600">{enrollmentId}</div>
+            <div className="mt-1 break-all font-mono text-navy-600">{enrollmentId}</div>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="font-semibold uppercase">Recipient</div>
-            <div className="mt-1 text-navy-600">{s.user.email}</div>
+            <div className="mt-1 break-all text-navy-600">{s.user.email}</div>
           </div>
         </div>
       </div>

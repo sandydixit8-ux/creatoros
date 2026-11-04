@@ -47,8 +47,62 @@
   --radius-2xl: 1.25rem;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Decorative glows and wide charts are positioned outside the content box on
+     several marketing pages. `clip` contains them without creating a scroll
+     container, so `position: sticky` headers keep working.
+
+     It must sit on the root element, not only on `body`: browsers do not
+     propagate `clip` from `body` to the viewport, so the page could still be
+     panned sideways into empty space even though `body` reported no overflow. */
+  overflow-x: clip;
+}
+
 body {
   @apply bg-white text-navy-900 antialiased;
+  overflow-x: clip;
+}
+
+/* Mobile touch targets. 44px is the WCAG 2.2 minimum target size; the desktop
+   density stays as it was because these rules only apply below `sm`. */
+@media (max-width: 639px) {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    min-height: 44px;
+  }
+
+  .input,
+  .label + .input {
+    min-height: 44px;
+    /* 16px stops iOS Safari from zooming the viewport when a field is focused. */
+    font-size: 16px;
+  }
+}
+
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* Bottom navigation needs the device's own safe-area inset, or the last row of
+   labels sits under the home indicator on notched phones. */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 .card {

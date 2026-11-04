@@ -40,7 +40,7 @@ export default async function LearnDashboard() {
           <p className="mt-1 text-xs text-navy-400">Enroll from a creator&apos;s course page — purchases unlock automatically.</p>
         </div>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           {enrollments.map((en) => {
             const progress = enrollmentProgress(en.id, en.course_id);
             return (

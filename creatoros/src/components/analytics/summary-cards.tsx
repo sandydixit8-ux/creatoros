@@ -25,7 +25,7 @@ export function SummaryCards({ initial, revenue }: { initial: Summary; revenue: 
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
       {cards.map((c) => (
         <div key={c.label} className="card p-4">
           <div className="text-xs font-medium text-navy-500">{c.label}</div>

@@ -114,7 +114,7 @@ export function BioEditor(props: {
           <h1 className="text-2xl font-bold text-navy-950">Edit bio page</h1>
           <p className="mt-1 text-sm text-navy-500">Drag to reorder. Everything saves to your page.</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => setPreview(!preview)} className="btn-secondary">
             <Eye className="h-4 w-4" /> {preview ? "Preview off" : "Preview on"}
           </button>
@@ -133,12 +133,12 @@ export function BioEditor(props: {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)]">
         {/* Editor column */}
         <div className="space-y-4">
           <div className="card p-5">
             <h2 className="mb-3 text-sm font-semibold text-navy-800">Page settings</h2>
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="label" htmlFor="bio-page-title">Title</label>
                 <input
@@ -240,17 +240,17 @@ function BlockCard(props: {
       onDragEnd={props.onDragEnd}
       className={`card p-4 transition ${props.dragging ? "opacity-40 ring-2 ring-brand-400" : ""}`}
     >
-      <div className="flex items-center gap-2">
-        <GripVertical className="h-4 w-4 cursor-grab text-navy-300" />
+      <div className="flex flex-wrap items-center gap-2">
+        <GripVertical className="h-4 w-4 cursor-grab text-navy-300" aria-hidden />
         <span className="text-xs font-semibold uppercase tracking-wide text-navy-500">{block.type}</span>
         <span className="text-xs text-navy-300">#{index + 1}</span>
-        <span className="ml-auto flex items-center gap-2">
+        <span className="ml-auto flex items-center gap-1">
           <button
             type="button"
             aria-label="Move block up"
             onClick={() => props.onMove(-1)}
             disabled={index === 0}
-            className="text-navy-400 hover:text-navy-700 disabled:opacity-30"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-navy-700 disabled:opacity-30 sm:min-h-0 sm:min-w-0"
           >
             <ArrowUp className="h-4 w-4" aria-hidden />
           </button>
@@ -259,18 +259,18 @@ function BlockCard(props: {
             aria-label="Move block down"
             onClick={() => props.onMove(1)}
             disabled={index === props.total - 1}
-            className="text-navy-400 hover:text-navy-700 disabled:opacity-30"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-navy-700 disabled:opacity-30 sm:min-h-0 sm:min-w-0"
           >
             <ArrowDown className="h-4 w-4" aria-hidden />
           </button>
           <button
             type="button"
             onClick={() => props.onChange({ active: !block.active })}
-            className={`text-xs font-medium ${block.active ? "text-emerald-600" : "text-navy-400"}`}
+            className={`min-h-11 px-2 text-xs font-medium sm:min-h-0 ${block.active ? "text-emerald-600" : "text-navy-400"}`}
           >
             {block.active ? "Active" : "Hidden"}
           </button>
-          <button type="button" onClick={props.onRemove} aria-label="Remove block" className="text-navy-400 hover:text-red-600">
+          <button type="button" onClick={props.onRemove} aria-label="Remove block" className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-red-600 sm:min-h-0 sm:min-w-0">
             <Trash2 className="h-4 w-4" aria-hidden />
           </button>
         </span>
@@ -301,7 +301,7 @@ function BlockPayloadEditor(props: {
   switch (block.type) {
     case "profile":
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Name" value={(p.title as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, title: v } })} />
           <Field label="Subtitle" value={(p.subtitle as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, subtitle: v } })} />
         </div>
@@ -312,7 +312,7 @@ function BlockPayloadEditor(props: {
       );
     case "link":
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Label" value={(p.title as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, title: v } })} />
           <Field label="URL" value={(p.url as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, url: v } })} />
           <TrackedLinkPicker trackedLinks={props.trackedLinks} siteUrl={props.siteUrl} onPick={(url) => props.onChange({ payload: { ...p, url } })} />
@@ -320,7 +320,7 @@ function BlockPayloadEditor(props: {
       );
     case "product":
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Name" value={(p.title as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, title: v } })} />
           <Field label="Price" value={(p.price as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, price: v } })} />
           <Field label="Buy URL" value={(p.url as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, url: v } })} />
@@ -349,14 +349,14 @@ function BlockPayloadEditor(props: {
       );
     case "email_capture":
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Headline" value={(p.title as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, title: v } })} />
           <Field label="Button label" value={(p.buttonLabel as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, buttonLabel: v } })} />
         </div>
       );
     case "cta":
       return (
-        <div className="grid gap-2 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Field label="Text" value={(p.text as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, text: v } })} />
           <Field label="URL" value={(p.url as string) ?? ""} onChange={(v) => props.onChange({ payload: { ...p, url: v } })} />
           <TrackedLinkPicker trackedLinks={props.trackedLinks} siteUrl={props.siteUrl} onPick={(url) => props.onChange({ payload: { ...p, url } })} />

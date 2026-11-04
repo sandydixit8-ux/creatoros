@@ -116,18 +116,18 @@ export function CommunityFeed({
               </div>
             </div>
             {(manager || p.author_id === currentUserId) && (
-              <button type="button" onClick={() => removePost(p.id)} className="text-navy-300 hover:text-red-600" aria-label={`Delete post by ${p.author_name}`}>
+              <button type="button" onClick={() => removePost(p.id)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-300 hover:text-red-600 sm:min-h-0 sm:min-w-0" aria-label={`Delete post by ${p.author_name}`}>
                 <Trash2 className="h-4 w-4" />
               </button>
             )}
           </div>
-          <p className="mt-3 whitespace-pre-wrap text-sm text-navy-800">{p.body}</p>
-          <div className="mt-4 flex items-center gap-3">
+          <p className="mt-3 whitespace-pre-wrap break-words text-sm text-navy-800">{p.body}</p>
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => react(p.id)}
               aria-label="React to this post"
-              className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium ring-1 ${
+              className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 py-1 text-xs font-medium ring-1 sm:min-h-0 sm:min-w-0 ${
                 p.my_reaction ? "bg-brand-50 text-brand-700 ring-brand-200" : "text-navy-600 ring-navy-200 hover:bg-navy-50"
               }`}
             >
@@ -137,7 +137,7 @@ export function CommunityFeed({
               type="button"
               onClick={() => setExpanded((e) => ({ ...e, [p.id]: !e[p.id] }))}
               aria-label={`Show comments for this post`}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-navy-600 ring-1 ring-navy-200 hover:bg-navy-50"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-navy-600 ring-1 ring-navy-200 hover:bg-navy-50 sm:min-h-0 sm:min-w-0"
             >
               <MessageCircle className="h-3.5 w-3.5" /> {p.comments}
             </button>

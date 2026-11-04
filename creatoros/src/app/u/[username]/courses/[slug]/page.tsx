@@ -39,14 +39,14 @@ export default async function PublicCoursePage(props: PageProps) {
   const isPaid = course.price_cents > 0;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-dvh bg-white">
       {/* Hero */}
       <div className="border-b border-navy-100 bg-gradient-to-b from-brand-50 to-white">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-12">
           <div className="flex items-center gap-3">
             {profile.avatar_url ? (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={profile.avatar_url} alt={profile.display_name || username} className="h-10 w-10 rounded-full object-cover" />
+              <img src={profile.avatar_url} alt={profile.display_name || username} width={40} height={40} decoding="async" className="h-10 w-10 rounded-full object-cover" />
             ) : (
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
                 {(profile.display_name || username).slice(0, 1)}

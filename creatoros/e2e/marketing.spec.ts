@@ -46,7 +46,10 @@ test.describe("marketing homepage", () => {
     }
 
     await expect(page.getByRole("contentinfo").getByRole("link", { name: "Refund Policy" })).toBeVisible();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /^http:\/\/localhost:3000\/?$/);
+    // Compare against the live origin rather than a hardcoded port: the suite
+    // runs on PORT=3100 locally and 3000 in CI.
+    const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+    expect(canonical?.replace(/\/$/, "")).toBe(new URL(page.url()).origin);
     await expect(page).toHaveTitle(/All in One Place/);
   });
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { SITE_URL } from "@/lib/constants";
+import { formatPrice } from "@/lib/money";
 
 export interface PublicBookingService {
   id: string;
@@ -119,7 +120,7 @@ export function PublicBookingClient(props: {
 
   if (state === "done") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-navy-50/50 px-4">
+      <div className="flex min-h-dvh items-center justify-center bg-navy-50/50 px-4">
         <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-soft">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
             <Check className="h-7 w-7" />
@@ -132,19 +133,19 @@ export function PublicBookingClient(props: {
   }
 
   return (
-    <div className="min-h-screen bg-navy-50/50 px-4 py-10">
+    <div className="min-h-dvh bg-navy-50/50 px-4 py-10">
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-navy-950">Book with {props.creatorName}</h1>
           <p className="mt-1 text-sm text-navy-500">
             {service.name} · {service.durationMin} min
-            {service.priceCents > 0 ? ` · $${service.priceCents / 100} ${service.currency.toUpperCase()}` : " · Free"}
+            {service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : " · Free"}
           </p>
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {/* Calendar */}
-          <div className="card p-5">
+          <div className="card p-4 sm:p-5">
             <h2 className="mb-4 text-sm font-semibold text-navy-800">1. Pick a date</h2>
             {loading ? (
               <div className="flex h-40 items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-brand-500" /></div>
@@ -158,7 +159,7 @@ export function PublicBookingClient(props: {
                       key={d}
                       type="button"
                       onClick={() => setSelectedDate(d)}
-                      className={`rounded-xl border px-2 py-2 text-center text-xs transition ${
+                      className={`min-h-11 rounded-xl border px-2 py-2 text-center text-xs transition ${
                         active ? "border-brand-500 bg-brand-50 font-semibold text-brand-700" : "border-navy-100 text-navy-600 hover:border-brand-300"
                       }`}
                     >
@@ -173,7 +174,7 @@ export function PublicBookingClient(props: {
 
           {/* Slots + form */}
           <div className="space-y-4">
-            <div className="card p-5">
+            <div className="card p-4 sm:p-5">
               <h2 className="mb-3 text-sm font-semibold text-navy-800">2. Choose a time</h2>
               {!selectedDate ? (
                 <p className="py-6 text-center text-sm text-navy-400">Select a date first.</p>
@@ -188,7 +189,7 @@ export function PublicBookingClient(props: {
                       key={s.start}
                       type="button"
                       onClick={() => setSelectedSlot(s.start)}
-                      className={`rounded-xl border px-3 py-2 text-sm transition ${
+                      className={`min-h-11 rounded-xl border px-3 py-2 text-sm transition ${
                         activeSlot === s.start ? "border-brand-500 bg-brand-600 text-white" : "border-navy-100 text-navy-700 hover:border-brand-300"
                       }`}
                     >
@@ -200,7 +201,7 @@ export function PublicBookingClient(props: {
             </div>
 
             {activeSlot && (
-              <form onSubmit={book} className="card p-5">
+              <form onSubmit={book} className="card p-4 sm:p-5">
                 <h2 className="mb-3 text-sm font-semibold text-navy-800">3. Your details</h2>
                 <div className="space-y-3">
                   <input
@@ -230,7 +231,7 @@ export function PublicBookingClient(props: {
                   {state === "error" && <p className="text-xs text-red-600">{msg}</p>}
                   <button type="submit" disabled={state === "loading"} className="btn-primary w-full py-2.5">
                     {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                    {state === "loading" ? "Booking…" : `Confirm booking${service.priceCents > 0 ? ` · $${service.priceCents / 100}` : ""}`}
+                    {state === "loading" ? "Booking…" : `Confirm booking${service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : ""}`}
                   </button>
                 </div>
               </form>

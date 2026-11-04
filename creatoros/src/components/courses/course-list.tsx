@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, Plus, Users, BookOpen } from "lucide-react";
+import { formatPrice } from "@/lib/money";
 
 interface CourseListItem {
   id: string;
@@ -126,7 +127,7 @@ export function CourseList(props: { canWrite: boolean }) {
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-semibold text-navy-900">{c.price_cents === 0 ? "Free" : `$${(c.price_cents / 100).toFixed(2)}`}</div>
+                  <div className="font-semibold text-navy-900">{c.price_cents === 0 ? "Free" : formatPrice(c.price_cents, c.currency)}</div>
                   <div className="text-xs text-navy-400">{c.updated_at.slice(0, 10)}</div>
                 </div>
               </Link>

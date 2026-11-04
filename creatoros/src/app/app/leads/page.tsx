@@ -44,17 +44,17 @@ export default async function LeadsPage({ searchParams }: Props) {
             {total} contact{total === 1 ? "" : "s"} collected {used}/{limits.contacts === -1 ? "∞" : limits.contacts}
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          <form method="GET" className="relative">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+          <form method="GET" className="relative w-full sm:w-auto">
             <input
               name="q"
               defaultValue={q}
               placeholder="Search email or name…"
               aria-label="Search leads by email or name"
-              className="input w-64"
+              className="input w-full sm:w-64"
             />
           </form>
-          <a href="/api/leads/export" className="btn-secondary">
+          <a href="/api/leads/export" className="btn-secondary justify-center sm:w-auto">
             <Download className="h-4 w-4" /> CSV
           </a>
         </div>
@@ -70,38 +70,76 @@ export default async function LeadsPage({ searchParams }: Props) {
           <Link href="/app/bio" className="btn-primary mt-4">Go to bio pages</Link>
         </div>
       ) : (
-        <div className="card overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm">
-            <caption className="sr-only">Leads</caption>
-            <thead>
-              <tr className="border-b border-navy-100 text-xs uppercase tracking-wide text-navy-400">
-                <th scope="col" className="px-5 py-3 font-medium">Contact</th>
-                <th scope="col" className="px-5 py-3 font-medium">Consent</th>
-                <th scope="col" className="px-5 py-3 font-medium">Source</th>
-                <th scope="col" className="px-5 py-3 font-medium">Campaign</th>
-                <th scope="col" className="px-5 py-3 font-medium">Captured</th>
-              </tr>
-            </thead>
-            <tbody>
-              {contacts.map((c) => (
-                <tr key={c.id} className="border-b border-navy-50 last:border-0">
-                  <td className="px-5 py-3">
-                    <div className="font-medium text-navy-900">{c.name || "—"}</div>
-                    <div className="flex items-center gap-1 text-navy-500"><Mail className="h-3 w-3" /> {c.email}</div>
-                  </td>
-                  <td className="px-5 py-3">
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.consent ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
-                      {c.consent ? "Opted in" : "Pending"}
-                    </span>
-                  </td>
-                  <td className="px-5 py-3 capitalize text-navy-600">{c.source || "bio"}</td>
-                  <td className="px-5 py-3 text-navy-600">{c.utm_campaign || "—"}</td>
-                  <td className="px-5 py-3 text-navy-500">{new Date(c.created_at).toLocaleDateString()}</td>
+        <>
+          {/* Phones get cards: a 640px-wide table inside a 320px screen forces
+              sideways scrolling, and the contact details are the first thing a
+              creator needs, not the right-most column. */}
+          <ul className="space-y-3 sm:hidden">
+            {contacts.map((c) => (
+              <li key={c.id} className="card p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="truncate font-medium text-navy-900">{c.name || "—"}</div>
+                    <div className="mt-0.5 flex items-center gap-1 text-sm text-navy-500">
+                      <Mail className="h-3 w-3 shrink-0" />
+                      <span className="truncate">{c.email}</span>
+                    </div>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium ${c.consent ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                    {c.consent ? "Opted in" : "Pending"}
+                  </span>
+                </div>
+                <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
+                  <div>
+                    <dt className="text-xs text-navy-400">Source</dt>
+                    <dd className="capitalize text-navy-600">{c.source || "bio"}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs text-navy-400">Campaign</dt>
+                    <dd className="truncate text-navy-600">{c.utm_campaign || "—"}</dd>
+                  </div>
+                  <div className="col-span-2">
+                    <dt className="text-xs text-navy-400">Captured</dt>
+                    <dd className="text-navy-600">{new Date(c.created_at).toLocaleDateString()}</dd>
+                  </div>
+                </dl>
+              </li>
+            ))}
+          </ul>
+
+          <div className="card hidden overflow-x-auto sm:block">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <caption className="sr-only">Leads</caption>
+              <thead>
+                <tr className="border-b border-navy-100 text-xs uppercase tracking-wide text-navy-400">
+                  <th scope="col" className="px-5 py-3 font-medium">Contact</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Consent</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Source</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Campaign</th>
+                  <th scope="col" className="px-5 py-3 font-medium">Captured</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {contacts.map((c) => (
+                  <tr key={c.id} className="border-b border-navy-50 last:border-0">
+                    <td className="px-5 py-3">
+                      <div className="font-medium text-navy-900">{c.name || "—"}</div>
+                      <div className="flex items-center gap-1 text-navy-500"><Mail className="h-3 w-3" /> {c.email}</div>
+                    </td>
+                    <td className="px-5 py-3">
+                      <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${c.consent ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}`}>
+                        {c.consent ? "Opted in" : "Pending"}
+                      </span>
+                    </td>
+                    <td className="px-5 py-3 capitalize text-navy-600">{c.source || "bio"}</td>
+                    <td className="px-5 py-3 text-navy-600">{c.utm_campaign || "—"}</td>
+                    <td className="px-5 py-3 text-navy-500">{new Date(c.created_at).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
 
       {limits.contacts !== -1 && used >= limits.contacts && (

@@ -43,7 +43,7 @@ export function SiteTrafficPanel({ traffic }: { traffic: SiteTraffic }) {
             </div>
           </div>
 
-          <div className="card overflow-hidden">
+          <div className="card overflow-x-auto">
             <div className="border-b border-navy-100 px-4 py-3 text-xs font-medium uppercase tracking-wide text-navy-400">
               Top sources
             </div>
@@ -82,7 +82,7 @@ export function SiteTrafficPanel({ traffic }: { traffic: SiteTraffic }) {
           </div>
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-        <div className="card overflow-hidden">
+        <div className="card overflow-x-auto">
           <div className="border-b border-navy-100 px-4 py-3 text-xs font-medium uppercase tracking-wide text-navy-400">
             Top countries
           </div>
@@ -116,7 +116,7 @@ export function SiteTrafficPanel({ traffic }: { traffic: SiteTraffic }) {
           )}
         </div>
 
-        <div className="card overflow-hidden">
+        <div className="card overflow-x-auto">
           <div className="border-b border-navy-100 px-4 py-3 text-xs font-medium uppercase tracking-wide text-navy-400">
             Top pages
           </div>

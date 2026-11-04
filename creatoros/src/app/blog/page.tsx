@@ -38,7 +38,7 @@ export default function BlogIndexPage() {
         </section>
 
         <section className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-          <ul className="grid gap-6">
+          <ul className="grid grid-cols-1 gap-6">
             {posts.map((post) => (
               <li key={post.slug}>
                 <Link

@@ -35,7 +35,7 @@ export default async function ReceiptPage({ params }: Props) {
   const paid = order.status === "paid";
 
   return (
-    <div className="min-h-screen bg-navy-50 px-4 py-12">
+    <div className="min-h-dvh bg-navy-50 px-4 py-12">
       <main className="mx-auto max-w-md">
         {paid && (
           <AdsConversion
@@ -45,7 +45,7 @@ export default async function ReceiptPage({ params }: Props) {
             transactionId={order.id}
           />
         )}
-        <div className="card p-6">
+        <div className="card p-4 sm:p-6">
           <div className="flex items-center gap-3">
             {paid ? (
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
@@ -83,20 +83,20 @@ export default async function ReceiptPage({ params }: Props) {
           </div>
 
           <dl className="mt-4 space-y-1 text-xs text-navy-500">
-            <div className="flex justify-between">
-              <dt>Order</dt>
-              <dd className="font-mono">{order.id}</dd>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0">Order</dt>
+              <dd className="min-w-0 break-all text-right font-mono">{order.id}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt>Email</dt>
-              <dd>{order.email}</dd>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0">Email</dt>
+              <dd className="min-w-0 break-all text-right">{order.email}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt>Date</dt>
-              <dd>{order.created_at.slice(0, 19).replace("T", " ")}</dd>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0">Date</dt>
+              <dd className="text-right">{order.created_at.slice(0, 19).replace("T", " ")}</dd>
             </div>
-            <div className="flex justify-between">
-              <dt>Status</dt>
+            <div className="flex justify-between gap-3">
+              <dt className="shrink-0">Status</dt>
               <dd className="capitalize">{order.status}</dd>
             </div>
           </dl>

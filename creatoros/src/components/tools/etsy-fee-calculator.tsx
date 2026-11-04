@@ -105,7 +105,7 @@ export default function EtsyFeeCalculator() {
   ].filter((r) => r.always || r.value > 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.1fr]">
       {/* Inputs */}
       <div className="self-start rounded-2xl border border-white/10 bg-night-800/60 p-6 sm:p-7">
         <fieldset>

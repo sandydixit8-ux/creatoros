@@ -48,7 +48,7 @@ export function ProfileForm({ initial, hasProfile }: { initial: ProfileData; has
     <form onSubmit={save} className="max-w-2xl space-y-6">
       <div className="card p-6">
         <h2 className="mb-4 font-semibold text-navy-900">Public profile</h2>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="label" htmlFor="profile-username">Username</label>
             <div className="flex items-center gap-1 rounded-xl border border-navy-200 bg-white px-3 focus-within:border-brand-500">
@@ -93,7 +93,7 @@ export function ProfileForm({ initial, hasProfile }: { initial: ProfileData; has
       <div className="card p-6">
         <h2 className="mb-1 font-semibold text-navy-900">Social links</h2>
         <p className="mb-4 text-sm text-navy-500">Shown as icons on your bio page.</p>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <SocialInput icon={Instagram} label="Instagram" value={form.socials.instagram || ""} onChange={(v) => setSocial("instagram", v)} />
           <SocialInput icon={Youtube} label="YouTube" value={form.socials.youtube || ""} onChange={(v) => setSocial("youtube", v)} />
           <SocialInput icon={Twitter} label="X / Twitter" value={form.socials.twitter || ""} onChange={(v) => setSocial("twitter", v)} />

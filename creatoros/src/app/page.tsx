@@ -161,7 +161,7 @@ export default async function HomePage() {
           </div>
 
           <div className="relative mx-auto max-w-5xl px-4 pb-20 sm:px-6">
-            <ul className="grid gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:grid-cols-2 lg:grid-cols-4">
               {TRUST.map((t) => (
                 <li key={t.text} className="flex items-start gap-3 text-sm text-ink-secondary">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />

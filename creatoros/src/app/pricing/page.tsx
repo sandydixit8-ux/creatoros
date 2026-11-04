@@ -35,7 +35,7 @@ export default async function PricingPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {PLAN_META.map((p) => {
               const price = planPriceDisplay(p, country);
               return (

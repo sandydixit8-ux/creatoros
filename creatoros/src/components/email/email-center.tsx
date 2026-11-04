@@ -105,13 +105,13 @@ export function EmailCenter(props: {
 
   return (
     <div className="space-y-6">
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {TABS.map((t) => (
           <button
             key={t.key}
             type="button"
             onClick={() => setTab(t.key)}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
+            className={`flex min-h-11 items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition sm:min-h-0 ${
               tab === t.key ? "bg-brand-600 text-white" : "bg-white text-navy-600 hover:bg-navy-50"
             }`}
           >
@@ -139,9 +139,9 @@ export function EmailCenter(props: {
                 {campaigns.map((c) => (
                   <li key={c.id} className="flex items-center justify-between gap-3 rounded-xl border border-navy-100 px-4 py-3">
                     <div className="min-w-0">
-                      <div className="truncate font-medium text-navy-900">
-                        {c.subject}
-                        <span className={`ml-2 rounded-full px-2 py-0.5 text-xs font-medium capitalize ${statusColor(c.status)}`}>
+                      <div className="flex items-center gap-2 font-medium text-navy-900">
+                        <span className="truncate">{c.subject}</span>
+                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-medium capitalize ${statusColor(c.status)}`}>
                           {c.status}
                         </span>
                       </div>
@@ -190,7 +190,7 @@ export function EmailCenter(props: {
                           type="button"
                           onClick={() => deleteItem("campaign", c.id)}
                           aria-label="Delete campaign"
-                          className="btn-secondary !px-3 !py-1.5 text-xs text-red-600"
+                          className="btn-secondary !px-3 !py-1.5 min-w-11 text-xs text-red-600"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden />
                         </button>
@@ -205,7 +205,7 @@ export function EmailCenter(props: {
       )}
 
       {tab === "lists" && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="card p-5">
             <ListForm canWrite={props.canWrite} onDone={() => window.location.reload()} />
             <ul className="mt-3 space-y-2">
@@ -241,7 +241,7 @@ export function EmailCenter(props: {
       )}
 
       {tab === "templates" && (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div className="card p-5">
             <TemplateForm canWrite={props.canWrite} onDone={() => window.location.reload()} />
             <ul className="mt-3 space-y-2">
@@ -327,7 +327,7 @@ function CampaignForm(props: { lists: ListRow[]; templates: TemplateRow[]; canWr
   if (!open) {
     return (
       <div className="card border-brand-200 bg-brand-50 p-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-sm font-medium text-navy-700">Compose a newsletter or broadcast</p>
           {props.canWrite && (
             <button type="button" onClick={() => setOpen(true)} className="btn-primary !py-2 text-sm">
@@ -342,7 +342,7 @@ function CampaignForm(props: { lists: ListRow[]; templates: TemplateRow[]; canWr
   return (
     <form onSubmit={submit} className="card border-brand-200 bg-brand-50/60 p-5">
       <h3 className="mb-3 font-semibold text-navy-900">New campaign</h3>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div>
           <label className="label" htmlFor="campaign-list">List</label>
           <select id="campaign-list" className="input bg-white" value={form.listId} onChange={(e) => setForm((f) => ({ ...f, listId: e.target.value }))}>
@@ -429,13 +429,13 @@ function ListForm(props: { canWrite: boolean; onDone: () => void }) {
   }
 
   return (
-    <form onSubmit={submit} className="flex gap-2">
+    <form onSubmit={submit} className="flex flex-col gap-2 sm:flex-row">
       <input className="input" required value={name} onChange={(e) => setName(e.target.value)} placeholder="New list name" disabled={!props.canWrite} />
       <button type="submit" disabled={saving || !props.canWrite} className="btn-primary shrink-0 !py-2 text-sm">
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
         New
       </button>
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs text-red-600 sm:w-full">{error}</p>}
     </form>
   );
 }
@@ -484,7 +484,7 @@ function TemplateForm(props: { canWrite: boolean; onDone: () => void }) {
 
   return (
     <form onSubmit={submit} className="mb-3 rounded-xl border border-brand-200 bg-brand-50/60 p-4">
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="template-name">Name</label>
           <input id="template-name" className="input" required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Weekly digest" />

@@ -38,7 +38,12 @@ export function ConsentBanner() {
     const el = barRef.current;
     if (!el) return;
     const apply = () => {
-      document.body.style.paddingBottom = `${el.offsetHeight}px`;
+      const height = `${el.offsetHeight}px`;
+      document.body.style.paddingBottom = height;
+      // The signed-in mobile tab bar sits above the consent prompt instead of
+      // underneath it, so a first-time visitor can still navigate while the
+      // choice is on screen. The variable is the single source of that offset.
+      document.documentElement.style.setProperty("--consent-height", height);
     };
     apply();
     const ro = new ResizeObserver(apply);
@@ -46,6 +51,7 @@ export function ConsentBanner() {
     return () => {
       ro.disconnect();
       document.body.style.paddingBottom = "";
+      document.documentElement.style.removeProperty("--consent-height");
     };
   }, [visible]);
 

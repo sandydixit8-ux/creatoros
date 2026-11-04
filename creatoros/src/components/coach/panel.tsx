@@ -127,7 +127,7 @@ export function CoachPanel({ initialCredits = null }: { initialCredits?: number 
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
             <InsightCard icon={CheckCircle2} color="text-emerald-600" title="What's working" items={insights.wins} />
             <InsightCard icon={Lightbulb} color="text-amber-600" title="Opportunities" items={insights.opportunities} />
             <InsightCard icon={Target} color="text-brand-600" title="Quick wins" items={insights.quickWins} />

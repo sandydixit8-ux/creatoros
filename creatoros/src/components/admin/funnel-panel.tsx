@@ -19,7 +19,7 @@ export function FunnelPanel({ summary }: { summary: FunnelSummary }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-5">
         {steps.map((s) => (
           <div key={s.step} className="card p-4">
             <div className="text-xs font-medium uppercase tracking-wide text-navy-400">{STEP_LABELS[s.step] ?? s.step}</div>
@@ -42,7 +42,7 @@ export function FunnelPanel({ summary }: { summary: FunnelSummary }) {
         </div>
       </div>
 
-      <div className="card overflow-hidden">
+      <div className="card overflow-x-auto">
         <div className="border-b border-navy-100 px-4 py-3">
           <div className="text-xs font-medium uppercase tracking-wide text-navy-400">
             Recent signups ({total})

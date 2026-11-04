@@ -33,7 +33,7 @@ export function RevenuePanel({ revenue, days }: { revenue: AdminRevenue; days: n
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {cards.map((c) => (
           <div key={c.label} className="card p-4">
             <div className="text-xs font-medium uppercase tracking-wide text-navy-400">{c.label}</div>
@@ -56,7 +56,7 @@ export function RevenuePanel({ revenue, days }: { revenue: AdminRevenue; days: n
         </dl>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="card p-4">
           <div className="text-xs font-medium uppercase tracking-wide text-navy-400">Active paid subscriptions</div>
           <div className="mt-1 text-2xl font-bold text-navy-950">{revenue.activeSubscriptions}</div>

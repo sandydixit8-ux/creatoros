@@ -194,7 +194,7 @@ export function CourseBuilder(props: {
         <Link href="/app/courses" className="inline-flex items-center gap-1 text-sm text-navy-500 hover:text-navy-900">
           <ArrowLeft className="h-4 w-4" /> All courses
         </Link>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm text-navy-500">{students} students</span>
           {publicUrl && (
             <a href={publicUrl} target="_blank" rel="noreferrer" className="btn-secondary !py-2 text-sm">
@@ -223,7 +223,7 @@ export function CourseBuilder(props: {
           <textarea id="course-description" className="input" rows={3} disabled={!props.canWrite} value={meta.description} onChange={(e) => setMeta({ ...meta, description: e.target.value })} />
         </div>
         <div>
-          <label className="label" htmlFor="course-price">Price (USD, 0 = free)</label>
+          <label className="label" htmlFor="course-price">Price ({course.currency.toUpperCase()}, 0 = free)</label>
           <input id="course-price" className="input" disabled={!props.canWrite} inputMode="decimal" value={meta.price} onChange={(e) => setMeta({ ...meta, price: e.target.value })} />
         </div>
         {error && <p className="self-end text-xs text-red-600">{error}</p>}
@@ -256,14 +256,14 @@ export function CourseBuilder(props: {
         <div className="mt-4 space-y-4">
           {sections.map((sec) => (
             <div key={sec.id} className="rounded-xl border border-navy-100">
-              <div className="flex items-center justify-between gap-3 border-b border-navy-100 bg-navy-50/60 px-4 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy-100 bg-navy-50/60 px-4 py-2.5">
                 <span className="text-sm font-semibold text-navy-900">{sec.title}</span>
                 {props.canWrite && (
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setLessonForm({ sectionId: sec.id, title: "", type: "text", content: "", duration: "0" })}
-                      className="text-xs font-medium text-brand-600 hover:text-brand-700"
+                      className="min-h-11 text-xs font-medium text-brand-600 hover:text-brand-700 sm:min-h-0"
                     >
                       + Lesson
                     </button>
@@ -303,7 +303,7 @@ export function CourseBuilder(props: {
                             });
                             setError("");
                           }}
-                          className="text-navy-400 hover:text-brand-600"
+                          className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-brand-600 sm:min-h-0 sm:min-w-0"
                           aria-label="Edit lesson"
                         >
                           <Pencil className="h-3.5 w-3.5" />
@@ -322,7 +322,7 @@ export function CourseBuilder(props: {
 
               {lessonForm?.sectionId === sec.id && (
                 <form onSubmit={addLesson} className="space-y-2 border-t border-navy-100 bg-brand-50/40 p-4">
-                  <div className="grid gap-2 sm:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                     <input className="input sm:col-span-2" required maxLength={160} placeholder="Lesson title" aria-label="Lesson title" value={lessonForm.title} onChange={(e) => setLessonForm({ ...lessonForm, title: e.target.value })} />
                     <select className="input" aria-label="Lesson type" value={lessonForm.type} onChange={(e) => setLessonForm({ ...lessonForm, type: e.target.value, content: e.target.value === "quiz" && !lessonForm.content ? QUIZ_PLACEHOLDER : lessonForm.content })}>
                       {LESSON_TYPES.map((t) => (
@@ -338,7 +338,7 @@ export function CourseBuilder(props: {
                     value={lessonForm.content}
                     onChange={(e) => setLessonForm({ ...lessonForm, content: e.target.value })}
                   />
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <input className="input w-28" inputMode="numeric" placeholder="Min" aria-label="Lesson duration in minutes" value={lessonForm.duration} onChange={(e) => setLessonForm({ ...lessonForm, duration: e.target.value })} />
                     <button type="submit" disabled={busy} className="btn-primary !py-2 text-sm">
                       {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : "Add lesson"}
@@ -354,7 +354,7 @@ export function CourseBuilder(props: {
         </div>
 
         {props.canWrite && (
-          <form onSubmit={addSection} className="mt-4 flex gap-2">
+          <form onSubmit={addSection} className="mt-4 flex flex-col gap-2 sm:flex-row">
             <input className="input" required maxLength={160} placeholder="New section (e.g. Week 1)" aria-label="New section title" value={sectionTitle} onChange={(e) => setSectionTitle(e.target.value)} />
             <button type="submit" className="btn-primary shrink-0 !py-2 text-sm">
               <Plus className="h-4 w-4" /> Add section
@@ -367,11 +367,11 @@ export function CourseBuilder(props: {
         <div className="card space-y-2 border-brand-200 p-5">
           <div className="flex items-center justify-between">
             <h2 className="font-semibold text-navy-900">Edit lesson</h2>
-            <button type="button" onClick={() => setEditLesson(null)} className="text-navy-400 hover:text-navy-700" aria-label="Close">
+            <button type="button" onClick={() => setEditLesson(null)} className="inline-flex min-h-11 min-w-11 items-center justify-center text-navy-400 hover:text-navy-700 sm:min-h-0 sm:min-w-0" aria-label="Close">
               <X className="h-4 w-4" />
             </button>
           </div>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
             <input className="input sm:col-span-2" aria-label="Lesson title" value={editForm.title} onChange={(e) => setEditForm({ ...editForm, title: e.target.value })} />
             <select className="input" aria-label="Lesson type" value={editForm.type} onChange={(e) => setEditForm({ ...editForm, type: e.target.value })}>
               {LESSON_TYPES.map((t) => (
