@@ -310,4 +310,33 @@ fees. Worked examples now read £2.56 / 12.8% on £20, £0.91 / 18.2% on £5, an
 orders a month. The £5 test pins the fixed-fee effect, and `etsy-fees.test.ts` asserts the 0.48% rate, a
 zero US regulatory fee and the blog's published numbers.
 
+### 10.6 Form-behaviour + duplicate-checkout fix deploy - 2026-11-04
+
+| Item | Value |
+| --- | --- |
+| Commit | `e3f5864` (includes the mobile batch `e2fb4aa` and contrast fix `2a2ffdc`, neither previously deployed) |
+| Archive | `creatoros-forms.tar.gz`, sha256 `dde446cf850f2fd1001fc1769e40d2a3bae9da8e386d56dab91699c9da1a8d98` |
+| Local archive | 9,401,374 bytes; checksum re-checked on the host after `scp` and matched |
+| Previous build | `M0ZowUEIdL2AL4R8dlZvz` (2026-10-31) |
+| New build | `P7GGy8io0WxwWdL2zowhf` |
+| DB snapshot | `/home/ubuntu/data/creatoros.db.snapshot-2026-11-04T05-18-23` |
+| Rollback artifact | `/home/ubuntu/creatoros-etsyfee.tar.gz`, verified to contain `M0ZowUEIdL2AL4R8dlZvz` at `.next/BUILD_ID`; `deploy.sh` does not create its own pre-deploy tar, so this archive is the rollback path |
+| Change | Mobile-first responsive pass (320 px support, 44 px targets, overflow guards, bottom tab bar), contrast fixes, and form-behaviour fixes: bio/course checkout stay locked after Cashfree handoff (duplicate-order guard), community/admin failures roll back and announce, coach double-spend guard, public forms disabled-while-busy with `autoComplete`/`aria-busy`/`role="alert"` |
+| CI | Not run for this commit: it was not pushed. Local verification only |
+| Local verification | `tsc --noEmit` clean; lint 0 errors (6 pre-existing warnings); Vitest 513 passed (53 files); build success; Playwright 76 passed (includes 22 responsive + 4 new form tests) |
+| Migrations | None; `_migrations` stays 1-25; `site_visits.utm_source` / `utm_campaign` still present |
+| Data before/after | users 5, contacts 3, orders 0, payments 0 — unchanged |
+| Routes checked | `/`, `/pricing`, `/u/democreator`, `/u/democreator/book/strategy-call`, `/blog`, `/auth/login`, `/api/health` → all 200 |
+| Cache headers | `/` and `/pricing` return `cache-control: private, no-cache, no-store, max-age=0, must-revalidate` |
+| Health | `{"ok":true,"db":"ok"}`; `creatoros` active, `NRestarts=0`, zero error-level journal entries since the restart |
+| Served bundle | New strings present in `.next/static/chunks`: "Your draft is still here", "Your text is still here", "Could not submit. Please try again.", "Could not update" (flag rollback path) |
+
+Not done here: a real card purchase was not attempted, because `DODO_ENV=live` would charge money. The
+checkout handoff lock is therefore verified by code review and unit/E2E coverage, not by a live purchase.
+The browser-level smoke test still to be done by the owner on a phone: Buy-now stays disabled after the
+Cashfree page opens, booking form submits, admin flag toggles, and consent reject survives a reload.
+
+Rollback for this deploy: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-etsyfee.tar.gz` restores the
+previous build. Migrations are unchanged, so no schema work is needed.
+
 
