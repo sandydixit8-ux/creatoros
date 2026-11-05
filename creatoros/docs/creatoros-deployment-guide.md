@@ -380,4 +380,23 @@ schema work is needed. Note that a rollback also removes `public/sw.js`; browser
 worker keep the cached `/offline` page until the worker is unregistered, which is harmless because it only
 ever cached a static page.
 
+### 10.8 Consent-gated GTM + GA4/Ads fix deploy - 2026-11-05
+
+| Item | Value |
+| --- | --- |
+| Commit | `9054082` (consent-gated GTM container, gtag queue shim fix, CSP allow-list) |
+| Archive | `creatoros-gtm-deploy.tar.gz`, 9,424,393 bytes, sha256 `5af73866aac6738f81ca6dd4ce8c6e0045ff54ee116d7df6171744e58d820239`; checksum re-checked on the host and matched |
+| Previous build | `UKXI4Bf3DYbCYPq0A7COl` (2026-11-04 18:28 UTC) |
+| New build | `LE9_2H4kM3q-Tc2IaTimJ` |
+| DB snapshot | `/home/ubuntu/data/creatoros.db.snapshot-2026-11-05T10-02-47` (taken by `deploy.sh`) |
+| Rollback artifact | `/home/ubuntu/creatoros-pwa.tar.gz` (contains `UKXI4Bf3DYbCYPq0A7COl`); `deploy.sh` creates no automatic pre-deploy tar |
+| Change | Consent-gated GTM container `GTM-KT5PZ93K`; fixed `gtag()` shim to push Arguments objects (was Arrays, which gtag.js ignored, so GA4 + Google Ads had sent zero hits); CSP allow-lists `googleads.g.doubleclick.net` (script) + `pagead2.googlesyndication.com` (connect) for the Ads tag in the container |
+| Local verification | `tsc --noEmit` clean; lint 0 errors (6 pre-existing warnings); Vitest 519 passed; build success; Playwright **81 passed** (1 skipped opt-in GTM test) |
+| Migrations | None; `_migrations` stays at 25 rows |
+| Data before/after | users 5, contacts 3, orders 0, payments 0, site_visits 1210 — unchanged |
+| Live verification | After accepting consent: `gtm.js?id=GTM-KT5PZ93K` and `gtag/js?id=G-YMD9TFJN9Q` load; GA4 `g/collect` POSTs to `analytics.google.com`; Google Ads `ccm/collect` POSTs to `pagead2.googlesyndication.com`; `_ga` cookie set; no CSP violations in console; health `{"ok":true,"db":"ok"}`; `creatoros` active, `NRestarts=0` |
+| Note | Google's automated "Google tag detected" check will still fail — the tag is consent-gated by design. Verify with Tag Assistant (accept consent first) or GA4 Realtime. The GTM container must not contain a GA4 tag: GA4 stays on the direct gtag path. |
+
+Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-pwa.tar.gz`. Migrations unchanged.
+
 
