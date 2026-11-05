@@ -65,6 +65,29 @@ test.describe("cookie consent", () => {
     expect(tracks).toHaveLength(0);
   });
 
+  test("loads the GTM container only after analytics consent", async ({ page }) => {
+    test.skip(!process.env.E2E_GTM_ID, "set E2E_GTM_ID to exercise the GTM container");
+
+    const gtmHits: string[] = [];
+    // Stub Google's hosts so the suite never depends on the network, and record
+    // every container fetch. gtag.js is a separate request on the same host.
+    await page.route("https://www.googletagmanager.com/**", async (route) => {
+      const url = route.request().url();
+      if (url.includes("/gtm.js")) gtmHits.push(url);
+      await route.fulfill({ status: 200, contentType: "application/javascript", body: "" });
+    });
+
+    await page.goto("/");
+    await expect(page.getByTestId("consent-banner")).toBeVisible();
+    await page.waitForTimeout(700);
+    expect(gtmHits).toHaveLength(0);
+
+    await page.getByTestId("consent-accept").click();
+    await expect(page.getByTestId("consent-banner")).toBeHidden();
+    await expect.poll(() => gtmHits.length).toBeGreaterThan(0);
+    expect(gtmHits[0]).toContain(`id=${process.env.E2E_GTM_ID}`);
+  });
+
   test("sends tracking once analytics is allowed through the real consent flow", async ({
     page,
   }) => {

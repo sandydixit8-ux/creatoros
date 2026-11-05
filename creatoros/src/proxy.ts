@@ -11,7 +11,10 @@ const CSP = [
   // scriptable; Cloudflare auto-injects its RUM beacon at
   // static.cloudflareinsights.com. Both were blocked, which left the buy button
   // hanging on the SDK's "Redirecting…" state.
-  `script-src 'self' 'unsafe-inline' https://sdk.cashfree.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms${isProd ? "" : " 'unsafe-eval'"}`,
+  // Google Ads conversion tags in the GTM container pull a script from
+  // googleads.g.doubleclick.net and POST their pings to
+  // pagead2.googlesyndication.com; without both the tag loads but never reports.
+  `script-src 'self' 'unsafe-inline' https://sdk.cashfree.com https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.google-analytics.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.clarity.ms https://*.clarity.ms${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https: http:",
   "media-src 'self' data: blob: https: http:",
@@ -19,7 +22,7 @@ const CSP = [
   // GA4 beacons go to analytics.google.com / www.google.com / stats.g.doubleclick.net.
   // A `*.analytics.google.com` wildcard does NOT match the apex host, so the
   // collect requests were blocked and Realtime stayed empty.
-  "connect-src 'self' https://api.stripe.com https://js.stripe.com https://checkout.stripe.com https://sdk.cashfree.com https://api.cashfree.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net https://*.doubleclick.net https://*.clarity.ms https://c.bing.com ws: wss:",
+  "connect-src 'self' https://api.stripe.com https://js.stripe.com https://checkout.stripe.com https://sdk.cashfree.com https://api.cashfree.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com https://stats.g.doubleclick.net https://*.doubleclick.net https://pagead2.googlesyndication.com https://*.clarity.ms https://c.bing.com ws: wss:",
   "font-src 'self' data:",
   "object-src 'none'",
   "base-uri 'self'",

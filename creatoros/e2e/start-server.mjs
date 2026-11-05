@@ -27,6 +27,10 @@ process.env.STRIPE_SECRET_KEY = "";
 // The product registers its offline-only service worker in production. E2E runs
 // the dev server, so opt in here to cover registration and the offline fallback.
 process.env.NEXT_PUBLIC_SW = "1";
+// Keep third-party tags off by default so the suite never depends on the
+// network. Set E2E_GTM_ID to exercise the GTM container (consent spec stubs
+// googletagmanager.com requests).
+process.env.NEXT_PUBLIC_GTM_ID = process.env.E2E_GTM_ID || "";
 
 for (const suffix of ["", "-wal", "-shm"]) {
   rmSync(dbPath + suffix, { force: true });

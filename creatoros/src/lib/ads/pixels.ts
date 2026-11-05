@@ -7,6 +7,13 @@ export type AdsConfig = {
   metaPixelId?: string;
   gaMeasurementId?: string;
   clarityProjectId?: string;
+  /**
+   * Google Tag Manager container. Loaded consent-gated as a container only —
+   * GA4 pageviews and funnel events stay on the direct gtag path above so a
+   * GA4 tag inside the container would double-count. Never add a GA4
+   * Configuration/event tag to this container.
+   */
+  gtmId?: string;
 };
 
 export function adsConfig(): AdsConfig {
@@ -17,12 +24,20 @@ export function adsConfig(): AdsConfig {
     metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID || undefined,
     gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || undefined,
     clarityProjectId: process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID || undefined,
+    gtmId: process.env.NEXT_PUBLIC_GTM_ID || undefined,
   };
 }
 
 export function adsEnabled(): boolean {
   const c = adsConfig();
-  return Boolean(c.googleAdsId || c.metaPixelId || c.gaMeasurementId || c.clarityProjectId);
+  return Boolean(
+    c.googleAdsId || c.metaPixelId || c.gaMeasurementId || c.clarityProjectId || c.gtmId
+  );
+}
+
+/** GTM container IDs are `GTM-` + upper-case alphanumerics, e.g. GTM-KT5PZ93K. */
+export function isGtmContainerId(value: string | undefined): value is string {
+  return Boolean(value && /^GTM-[A-Z0-9]+$/.test(value));
 }
 
 type AdsWindow = Window & {

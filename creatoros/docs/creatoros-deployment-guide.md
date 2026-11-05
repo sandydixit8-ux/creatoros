@@ -41,6 +41,12 @@ Required for this feature set:
 | `PAYMENT_PROVIDER` | Preferred gateway | Currency routing still decides per currency |
 | `BILLING_CURRENCY` | Default price currency | Currently `usd` |
 | `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM`, `EMAIL_FROM_NAME` | Mail delivery | In production an unconfigured provider throws rather than dropping mail |
+| `NEXT_PUBLIC_GA_MEASUREMENT_ID`, `NEXT_PUBLIC_CLARITY_PROJECT_ID`, `NEXT_PUBLIC_GTM_ID` | Consent-gated analytics tags | Build-time values: they must be in the server `.env` **before** `next build`. Blank disables the tag. Nothing loads until the visitor accepts analytics. |
+
+**GTM container rule.** The container (`NEXT_PUBLIC_GTM_ID`) is loaded as a container only.
+GA4 pageviews and funnel events are sent by the built-in `gtag` loader, so adding a GA4
+Configuration or GA4 event tag inside the container double-counts every pageview. Keep GA4
+out of GTM; use the container for other vendors (e.g. Ads) instead.
 
 No credential is committed. `.env.example` contains placeholders only.
 
