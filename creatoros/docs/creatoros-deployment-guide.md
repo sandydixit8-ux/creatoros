@@ -399,4 +399,23 @@ ever cached a static page.
 
 Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-pwa.tar.gz`. Migrations unchanged.
 
+### 10.9 Blog conversion CTAs deploy - 2026-11-11
+
+| Item | Value |
+| --- | --- |
+| Commit | `6c7cd63` (contextual blog CTAs, mobile route guard, YouTube reply pack) |
+| Archive | `creatoros-blog-cta.tar.gz`, 9,437,921 bytes, sha256 `4a81e1fe143418e1e8ac24febd676aeb26841217457a6111f46dd4771544d462`; checksum re-checked on the host and matched; archive `BUILD_ID` `N8nwlYfyubYllpGm1541T` |
+| Previous build | `LE9_2H4kM3q-Tc2IaTimJ` (2026-11-05 10:02 UTC) |
+| New build | `N8nwlYfyubYllpGm1541T` |
+| DB snapshot | `/home/ubuntu/data/creatoros.db.snapshot-2026-11-11T05-21-22` (taken by `deploy.sh`) |
+| Rollback artifact | `/home/ubuntu/creatoros-gtm-deploy.tar.gz` still contains `LE9_2H4kM3q-Tc2IaTimJ`; `deploy.sh` creates no automatic pre-deploy tar |
+| Change | `BlogSection.cta` type + conversion card rendered after the section; CTAs and extra internal links on `how-much-does-etsy-take-uk`, `payhip-vs-gumroad-fees-uk`, `how-to-sell-digital-products-us`; those three posts added to `PUBLIC_ROUTES` so the mobile overflow/44px guard covers them; YouTube comment + Shorts reply pack and tracker rows |
+| Local verification | `tsc --noEmit` clean; lint 0 errors (6 pre-existing warnings); Vitest **523 passed**; build success; Playwright **84 passed, 1 skipped** (opt-in GTM test); responsive + device suites re-run after the route-guard change, **25 passed** |
+| Migrations | None; `_migrations` stays at 25 rows |
+| Data before/after | users 5, contacts 3, orders 0, payments 0; `site_visits` 1,757 (grows with traffic; day-by-day sum equals the total, so no double counting) |
+| Live verification | All three posts return 200 with exactly one `data-testid="blog-cta"`; headings render (`Keep the £2.06 …`, `One platform instead of five subscriptions`, `Checkout, delivery and your list in one place`); in a real browser at 320, 390 and 1366 px the card is visible, the link `href` matches (`/auth/register`, `/pricing`, `/auth/register`), page-level horizontal overflow is 0, and the console is clean; health `{"ok":true,"db":"ok"}`; `creatoros` active, `NRestarts=0`, no error-level log entries |
+| Not verified | No real signup or purchase was completed, so CTA conversion rate is unmeasured. It also depends on US/UK traffic, which is still ~3 measured visits per week. |
+
+Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-gtm-deploy.tar.gz` restores `LE9_2H4kM3q-Tc2IaTimJ`. Migrations are unchanged.
+
 
