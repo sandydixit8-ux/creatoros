@@ -72,6 +72,22 @@ export function defaultFromEmail(): string {
 }
 
 /**
+ * Where replies to a sent message should land. Transactional mail goes out
+ * from no-reply@, so without this a reply bounces (no mailbox behind the
+ * address). Falls back to the first admin email so a fresh deploy still gets
+ * replies; override with EMAIL_REPLY_TO.
+ */
+export function defaultReplyTo(): string | undefined {
+  const explicit = (process.env.EMAIL_REPLY_TO || "").trim();
+  if (explicit) return explicit;
+  const admins = (process.env.ADMIN_EMAILS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return admins[0];
+}
+
+/**
  * Provider-agnostic mailer. Choose a backend with EMAIL_PROVIDER:
  *   - "log"    writes rendered HTML to data/emails/ — dev preview, zero config
  *   - "resend" uses the Resend HTTP API (RESEND_API_KEY)
@@ -85,6 +101,9 @@ export function defaultFromEmail(): string {
 export async function sendEmail(msg: EmailMessage): Promise<EmailResult> {
   const provider = configuredProvider();
   const from = `${msg.fromName || process.env.EMAIL_FROM_NAME || "CreatorOS"} <${msg.fromEmail || defaultFromEmail()}>`;
+  // no-reply@ has no mailbox behind it; default replies to the configured admin
+  // (or EMAIL_REPLY_TO) so they never bounce. Callers can override per message.
+  const replyTo = msg.replyTo ?? defaultReplyTo();
 
   // No recognisable provider. Outside production this falls through to the log
   // preview below; in production it must not report a delivered email.
@@ -104,7 +123,7 @@ export async function sendEmail(msg: EmailMessage): Promise<EmailResult> {
         to: [msg.toName ? `${msg.toName} <${msg.to}>` : msg.to],
         subject: msg.subject,
         html: msg.html,
-        reply_to: msg.replyTo,
+        reply_to: replyTo,
       }),
     });
     if (res.ok) {
@@ -123,7 +142,7 @@ export async function sendEmail(msg: EmailMessage): Promise<EmailResult> {
     form.set("to", msg.toName ? `${msg.toName} <${msg.to}>` : msg.to);
     form.set("subject", msg.subject);
     form.set("html", msg.html);
-    if (msg.replyTo) form.set("h:Reply-To", msg.replyTo);
+    if (replyTo) form.set("h:Reply-To", replyTo);
     const res = await fetch(`https://api.mailgun.net/v3/${process.env.MAILGUN_DOMAIN}/messages`, {
       method: "POST",
       headers: { Authorization: `Basic ${Buffer.from(`api:${process.env.MAILGUN_API_KEY}`).toString("base64")}` },
@@ -149,7 +168,7 @@ export async function sendEmail(msg: EmailMessage): Promise<EmailResult> {
         to: [{ email: msg.to, ...(msg.toName ? { name: msg.toName } : {}) }],
         subject: msg.subject,
         htmlContent: msg.html,
-        ...(msg.replyTo ? { replyTo: { email: msg.replyTo } } : {}),
+        ...(replyTo ? { replyTo: { email: replyTo } } : {}),
       }),
     });
     if (res.ok) {
