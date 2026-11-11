@@ -116,6 +116,27 @@ export default async function BlogPostPage({ params }: Props) {
                   ))}
                 </ul>
               )}
+              {section.cta && (
+                <aside
+                  data-testid="blog-cta"
+                  className="mt-8 rounded-2xl border border-brand-500/30 bg-gradient-to-r from-brand-600/15 to-cyan-500/10 p-6 sm:p-8"
+                >
+                  <p className="text-lg font-semibold text-ink sm:text-xl">{section.cta.heading}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">
+                    {section.cta.body}
+                  </p>
+                  <Link
+                    href={section.cta.href}
+                    className="btn-primary mt-5 inline-flex px-6 py-3 text-base"
+                  >
+                    {section.cta.label}
+                    <ArrowRight className="h-4 w-4" aria-hidden />
+                  </Link>
+                  {section.cta.note && (
+                    <p className="mt-3 text-xs text-ink-muted">{section.cta.note}</p>
+                  )}
+                </aside>
+              )}
             </section>
           ))}
         </article>

@@ -42,4 +42,23 @@ describe("blog content", () => {
       }
     }
   });
+
+  it("keeps every CTA complete and internal", () => {
+    for (const post of BLOG_POSTS) {
+      for (const section of post.sections) {
+        if (!section.cta) continue;
+        const { heading, body, label, href, note } = section.cta;
+        expect(heading.length).toBeGreaterThan(0);
+        expect(body.length).toBeGreaterThan(0);
+        expect(label.length).toBeGreaterThan(0);
+        expect(href.startsWith("/")).toBe(true);
+        if (href.startsWith("/blog/")) {
+          expect(slugs, `${post.slug} CTA links to ${href}`).toContain(href.replace("/blog/", ""));
+        }
+        for (const text of [heading, body, label, note ?? ""]) {
+          expect(text).not.toMatch(/\[[^\]]+\]\([^)]+\)/);
+        }
+      }
+    }
+  });
 });

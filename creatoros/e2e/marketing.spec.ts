@@ -86,6 +86,27 @@ test.describe("marketing homepage", () => {
   });
 });
 
+test.describe("blog conversion CTAs", () => {
+  const posts = [
+    { slug: "how-much-does-etsy-take-uk", href: "/auth/register" },
+    { slug: "payhip-vs-gumroad-fees-uk", href: "/pricing" },
+    { slug: "how-to-sell-digital-products-us", href: "/auth/register" },
+  ];
+
+  for (const post of posts) {
+    test(`${post.slug} renders a contextual CTA`, async ({ page }) => {
+      await page.goto(`/blog/${post.slug}`);
+
+      const cta = page.getByTestId("blog-cta");
+      await expect(cta).toBeVisible();
+      await expect(cta.getByRole("link")).toHaveAttribute("href", post.href);
+
+      // The end-of-article CTA is separate and always points at registration.
+      await expect(page.locator('main a[href="/auth/register"]').last()).toBeVisible();
+    });
+  }
+});
+
 test.describe("pricing page", () => {
   test("renders all plans with a single-brand title and canonical", async ({ page }) => {
     await page.goto("/pricing");

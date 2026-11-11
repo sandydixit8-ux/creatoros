@@ -5,11 +5,21 @@
 
 export type BlogLink = { label: string; href: string };
 
+export type BlogCta = {
+  heading: string;
+  body: string;
+  label: string;
+  href: string;
+  note?: string;
+};
+
 export type BlogSection = {
   heading?: string;
   paragraphs: string[];
   bullets?: string[];
   links?: BlogLink[];
+  /** Contextual conversion card rendered after the section. */
+  cta?: BlogCta;
 };
 
 export type BlogPost = {
@@ -613,7 +623,15 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { label: "Best Platforms to Sell Digital Products in the UK (2026)", href: "/blog/best-platforms-to-sell-digital-products-uk" },
           { label: "Sell digital products on your own branded store", href: "/sell-digital-products" },
+          { label: "Payhip vs Gumroad fees: what UK creators actually keep", href: "/blog/payhip-vs-gumroad-fees-uk" },
         ],
+        cta: {
+          heading: "Keep the £2.06 — and the buyer's email",
+          body: "CreatorOS gives you a branded store, checkout and an email list you own, with no listing, transaction or marketplace fee. Start on the free plan, connect your payment account, and keep the customer relationship Etsy cannot give you.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · UK plans from £7/month, prices include tax",
+        },
       },
       {
         heading: "FAQ",
@@ -875,8 +893,16 @@ export const BLOG_POSTS: BlogPost[] = [
         links: [
           { label: "Payhip vs Gumroad vs Beacons vs CreatorOS: Which is Best for UK Creators?", href: "/blog/payhip-vs-gumroad-vs-beacons-vs-creatoros" },
           { label: "Best Platforms to Sell Digital Products in the UK (2026)", href: "/blog/best-platforms-to-sell-digital-products-uk" },
+          { label: "How much does Etsy take from a UK sale?", href: "/blog/how-much-does-etsy-take-uk" },
           { label: "Compare CreatorOS plans", href: "/pricing" },
         ],
+        cta: {
+          heading: "One platform instead of five subscriptions",
+          body: "CreatorOS puts the store, bio page, courses, bookings and email behind one branded page and one login. Free to start, no card required, so you can see what you keep before paying for another tool.",
+          label: "Compare plans",
+          href: "/pricing",
+          note: "Free plan · Starter £7/month · GBP prices shown to UK visitors, tax included",
+        },
       },
       {
         heading: "Verdict",
@@ -1093,6 +1119,16 @@ export const BLOG_POSTS: BlogPost[] = [
           "State the licence clearly: personal use, commercial use, or both.",
           "Write a refund policy that fits digital goods. There is no single national cooling-off window for digital purchases in the US; state consumer-protection rules and card-network chargeback rules still apply, so say what you will and will not refund.",
         ],
+        links: [
+          { label: "Compare plans and start selling in dollars", href: "/pricing" },
+        ],
+        cta: {
+          heading: "Checkout, delivery and your list in one place",
+          body: "CreatorOS hosts the checkout, delivers files automatically, and keeps every buyer in an account area they can return to. Your store, courses, bookings and email sit behind one branded page instead of four logins.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month",
+        },
       },
       {
         heading: "5. Get the first ten buyers without ads",

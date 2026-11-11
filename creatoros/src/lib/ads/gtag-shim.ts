@@ -17,6 +17,7 @@ export function installGtagShim(w: GtagQueueWindow): (...args: unknown[]) => voi
   if (typeof w.gtag !== "function") {
     w.gtag = function gtag() {
       // Must be the Arguments object, not an Array. See the note above.
+      // eslint-disable-next-line prefer-rest-params -- gtag.js ignores rest-parameter Arrays
       (w.dataLayer as unknown[]).push(arguments);
     };
   }

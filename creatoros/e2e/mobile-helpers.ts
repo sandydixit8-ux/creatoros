@@ -1,7 +1,19 @@
 import { expect } from "@playwright/test";
 import type { Page } from "@playwright/test";
 
-export const PUBLIC_ROUTES = ["/", "/pricing", "/auth/login", "/auth/register", "/etsy-fee-calculator", "/blog"];
+export const PUBLIC_ROUTES = [
+  "/",
+  "/pricing",
+  "/auth/login",
+  "/auth/register",
+  "/etsy-fee-calculator",
+  "/blog",
+  // These three posts carry the contextual conversion card and are the pages
+  // search actually lands on, so they get the same overflow/touch guard.
+  "/blog/how-much-does-etsy-take-uk",
+  "/blog/payhip-vs-gumroad-fees-uk",
+  "/blog/how-to-sell-digital-products-us",
+];
 
 export const CREATOR_ROUTES = [
   "/u/democreator",
