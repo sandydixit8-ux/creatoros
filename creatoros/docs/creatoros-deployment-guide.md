@@ -418,4 +418,21 @@ Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-pwa.tar.gz`. Migra
 
 Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-gtm-deploy.tar.gz` restores `LE9_2H4kM3q-Tc2IaTimJ`. Migrations are unchanged.
 
+### 10.10 Default Reply-To for transactional email - 2026-11-11
+
+| Item | Value |
+| --- | --- |
+| Commit | `28296c4` (default Reply-To in mailer; `EMAIL_REPLY_TO` env) |
+| Archive | `creatoros-replyto.tar.gz`, 9,437,685 bytes, sha256 `1b9e7455ebbfd864228a2426a8d24a6d8bd75b8b703a25a8215225de618a6cc6`; checksum re-checked on the host and matched; archive `BUILD_ID` `48zq8gxpu43HLPcpAEvQs` |
+| Previous build | `N8nwlYfyubYllpGm1541T` (2026-11-11 05:21 UTC) |
+| New build | `48zq8gxpu43HLPcpAEvQs` |
+| DB snapshot | `/home/ubuntu/data/creatoros.db.snapshot-2026-11-11T07-31-21` (taken by `deploy.sh`) |
+| Rollback artifact | `/home/ubuntu/creatoros-blog-cta.tar.gz` (contains `N8nwlYfyubYllpGm1541T`) |
+| Change | `defaultReplyTo()` added to `src/lib/email/mailer.ts`; falls back to `EMAIL_REPLY_TO` (set to `sandydixit8@gmail.com` in prod `.env`) then first `ADMIN_EMAILS` entry; applied in all three providers (Resend/Mailgun/Brevo). `.env.example` documents the new var |
+| Local verification | `tsc --noEmit` clean; lint 0 errors (6 pre-existing warnings); Vitest email suite **33 passed**; build success |
+| Live verification | Build `48zq8gxpu43HLPcpAEvQs` active, `NRestarts=0`, health `{"ok":true,"db":"ok"}`; `EMAIL_REPLY_TO=sandydixit8@gmail.com` present in prod `.env`; service restarted cleanly |
+| Note | Prod `.env` was edited in place (not part of the archive, which never ships `.env`); `deploy.sh` preserved the existing `.env` and the append survived the deploy |
+
+Rollback: `sudo /home/ubuntu/deploy.sh /home/ubuntu/creatoros-blog-cta.tar.gz` restores `N8nwlYfyubYllpGm1541T`. Migrations are unchanged.
+
 
