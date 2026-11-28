@@ -1194,8 +1194,294 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-sell-notion-templates",
+    title: "How to Sell Notion Templates (UK & US Guide 2026)",
+    description:
+      "A step-by-step guide to selling Notion templates in the UK and US. What to build, how to price, where to sell, and how to get your first 10 buyers without ads.",
+    date: "2026-11-20",
+    readingMinutes: 8,
+    tag: "Strategy",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "Notion templates are one of the fastest-growing digital product categories in 2026. Search interest for 'notion template' has grown 180% year over year in the UK and US, and top sellers on Gumroad and Etsy are earning four and five figures monthly from single templates.",
+          "The barrier to entry is almost zero: you need a Notion account, a good idea, and a place to sell. This guide covers the whole process in the order you should do it.",
+        ],
+      },
+      {
+        heading: "What to build",
+        paragraphs: [
+          "The best-selling Notion templates solve one specific problem for one specific person. Vague templates like 'productivity dashboard' do not sell. Specific ones like 'freelance client tracker for designers' do.",
+        ],
+        bullets: [
+          "Trackers: client tracker, habit tracker, finance tracker, content calendar",
+          "Dashboards: business dashboard, student planner, project manager",
+          "Systems: CRM, onboarding flow, SOP library, meeting notes system",
+          "Templates for specific niches: real estate agent CRM, therapist session notes, teacher lesson planner",
+        ],
+        links: [
+          { label: "How to price your first digital product", href: "/blog/how-to-price-a-digital-product" },
+        ],
+      },
+      {
+        heading: "How to price a Notion template",
+        paragraphs: [
+          "Notion templates typically sell between $5 and $49. The price depends on complexity, niche specificity, and whether you include support or updates.",
+        ],
+        bullets: [
+          "$5 to $9: simple trackers and checklists (impulse buy range)",
+          "$15 to $29: dashboards and systems with multiple views (sweet spot)",
+          "$39 to $49: comprehensive systems with documentation, video walkthrough, and updates",
+          "Bundle 3 related templates for $39 to $49 — bundles outsell singles 3 to 1",
+        ],
+      },
+      {
+        heading: "Where to sell",
+        paragraphs: [
+          "You have two options: marketplaces (Etsy, Gumroad, Notion's own template gallery) or your own store. Marketplaces bring discovery but take 10-30% per sale. Your own store keeps more but you bring the traffic.",
+        ],
+        bullets: [
+          "Etsy: built-in search traffic, but 6.5% + 4% + 20p + 0.48% regulatory fee in the UK",
+          "Gumroad: 10% + 50 cents per sale direct, 30% via Discover",
+          "Payhip: 5% on free plan plus card processing",
+          "Your own store (CreatorOS): no platform fee, you keep everything minus payment processing (~2.5%)",
+        ],
+        links: [
+          { label: "Payhip vs Gumroad fees: what UK creators actually keep", href: "/blog/payhip-vs-gumroad-fees-uk" },
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+        ],
+      },
+      {
+        heading: "How to deliver a Notion template",
+        paragraphs: [
+          "Notion templates are delivered as a duplicate link. The buyer clicks 'Duplicate' and gets their own copy. You never send a file — the template lives in Notion.",
+        ],
+        bullets: [
+          "Create the template in a clean Notion workspace",
+          "Set sharing to 'Anyone with link can view'",
+          "Copy the share link — this is what you sell",
+          "Include a short setup guide (Loom video or written instructions)",
+          "Add a 'How to duplicate' note in the template itself",
+        ],
+      },
+      {
+        heading: "Getting your first 10 buyers",
+        paragraphs: [
+          "Marketplaces like Etsy bring traffic but take a big cut. Your own store keeps more but you bring the traffic. Here is how to get the first 10 sales without ads.",
+        ],
+        bullets: [
+          "Post in Notion communities (Reddit r/Notion, Facebook groups, Twitter/X)",
+          "Create a free sample template and collect emails in exchange",
+          "Write a blog post targeting 'notion template for [niche]'",
+          "Share a Loom walkthrough of the template in action",
+          "Offer a launch price (30-50% off) for the first 10 buyers",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+        ],
+        cta: {
+          heading: "Sell your Notion templates from your own store",
+          body: "CreatorOS gives you a branded store, checkout, and email list you own. Sell templates, collect emails, and keep more of every sale — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
+  {
+    slug: "gumroad-vs-lemonsqueezy",
+    title: "Gumroad vs Lemon Squeezy: Which is Better for Creators in 2026?",
+    description:
+      "Gumroad charges 10% + 50¢ per sale. Lemon Squeezy charges 5% + 50¢. Here is what that means on a real $20 sale, and which platform wins for US and UK creators.",
+    date: "2026-11-21",
+    readingMinutes: 7,
+    tag: "Tools",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "Gumroad and Lemon Squeezy are the two most popular platforms for selling digital products in 2026. Both let you sell a download in an afternoon. Their fee structures, however, are different — and the gap widens as your revenue grows.",
+          "Here are the current numbers, what they cost on a real $20 sale, and the point at which one becomes cheaper than the other.",
+        ],
+      },
+      {
+        heading: "Gumroad fees in 2026",
+        paragraphs: [
+          "Gumroad charges a flat percentage plus a fixed fee per transaction. Payment processing is included in the percentage.",
+        ],
+        bullets: [
+          "Direct sales: 10% + $0.50 per transaction",
+          "Discover sales (Gumroad's marketplace): 30% per transaction",
+          "No monthly fee — you only pay when you sell",
+          "Payout via PayPal or bank transfer",
+        ],
+      },
+      {
+        heading: "Lemon Squeezy fees in 2026",
+        paragraphs: [
+          "Lemon Squeezy charges a lower percentage but the same fixed fee. It also acts as a Merchant of Record, meaning it handles sales tax for you.",
+        ],
+        bullets: [
+          "Standard: 5% + $0.50 per transaction",
+          "No monthly fee — pay per sale",
+          "Merchant of Record: handles US sales tax and EU VAT automatically",
+          "Payout via Stripe (direct to your bank)",
+        ],
+      },
+      {
+        heading: "What you keep on a $20 sale",
+        paragraphs: [
+          "The numbers tell a clear story.",
+        ],
+        bullets: [
+          "Gumroad direct: $20 - $2.00 (10%) - $0.50 = $17.50 (you keep 87.5%)",
+          "Gumroad Discover: $20 - $6.00 (30%) = $14.00 (you keep 70%)",
+          "Lemon Squeezy: $20 - $1.00 (5%) - $0.50 = $18.50 (you keep 92.5%)",
+          "CreatorOS (own store): $20 - $0.50 (2.5% processing) = $19.50 (you keep 97.5%)",
+        ],
+      },
+      {
+        heading: "When does a monthly plan pay for itself?",
+        paragraphs: [
+          "Both Gumroad and Lemon Squeezy are free to start with no monthly fee. But as revenue grows, the percentage cut becomes expensive.",
+        ],
+        bullets: [
+          "At $500/month revenue: Gumroad takes $50 + $25 (if 50 sales) = $75. Lemon Squeezy takes $25 + $25 = $50.",
+          "At $1,000/month: Gumroad takes $100 + $50 = $150. Lemon Squeezy takes $50 + $50 = $100.",
+          "A platform with a flat monthly fee and lower (or zero) transaction fee becomes cheaper above roughly $500-1,000/month.",
+          "CreatorOS has no platform transaction fee — you only pay payment processing (~2.5%). At $1,000/month you keep $975 vs $850 on Gumroad.",
+        ],
+        links: [
+          { label: "Payhip vs Gumroad fees: what UK creators actually keep", href: "/blog/payhip-vs-gumroad-fees-uk" },
+        ],
+      },
+      {
+        heading: "Merchant of Record — why it matters",
+        paragraphs: [
+          "Lemon Squeezy acts as Merchant of Record, meaning it handles US sales tax and EU VAT for you. Gumroad does not — you are responsible for collecting and remitting sales tax yourself.",
+        ],
+        bullets: [
+          "US sellers: Lemon Squeezy handles state sales tax automatically. Gumroad leaves it to you.",
+          "UK sellers: Lemon Squeezy handles VAT. Gumroad leaves it to you.",
+          "EU sellers: Lemon Squeezy handles VAT OSS. Gumroad leaves it to you.",
+          "This alone can save hours of admin per month and reduce compliance risk.",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          "Gumroad is the simplest starting point — zero setup, instant sell. Lemon Squeezy is better for creators who want lower fees and automatic tax handling. CreatorOS is best for creators who want to own their entire business (store, courses, bookings, email, analytics) in one place with no platform fee.",
+        ],
+        bullets: [
+          "Choose Gumroad if: you want the simplest possible setup and do not mind the 10% cut",
+          "Choose Lemon Squeezy if: you want lower fees (5%) and automatic sales tax/VAT handling",
+          "Choose CreatorOS if: you want to own your audience, keep 97.5% of revenue, and run your whole business from one platform",
+        ],
+        links: [
+          { label: "Best platforms to sell digital products in the UK", href: "/blog/best-platforms-to-sell-digital-products-uk" },
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+        ],
+        cta: {
+          heading: "Keep 97.5% of every sale",
+          body: "CreatorOS has no platform transaction fee. You only pay payment processing (~2.5%). Sell digital products, courses, and bookings from one branded store — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
+  {
+    slug: "best-link-in-bio-tools-2026",
+    title: "Best Link-in-Bio Tools for Creators in 2026 (UK & US)",
+    description:
+      "Comparing the best link-in-bio tools for creators in 2026. Linktree, Beacons, Stan Store, Bio.link, and CreatorOS — features, pricing, and which one actually helps you make money.",
+    date: "2026-11-22",
+    readingMinutes: 7,
+    tag: "Tools",
+    related: "/link-in-bio",
+    sections: [
+      {
+        paragraphs: [
+          "A link-in-bio tool is the first thing most creators set up. It is the bridge between your social media audience and everything you sell, teach, or offer. But not all link-in-bio tools are equal — some are just link lists, others are full business platforms.",
+          "This guide compares the best link-in-bio tools for UK and US creators in 2026, looking at features, pricing, and who each one is best for.",
+        ],
+      },
+      {
+        heading: "Top link-in-bio tools compared",
+        paragraphs: [
+          "Here is a no-fluff comparison of the tools creators are actually searching for.",
+        ],
+      },
+      {
+        heading: "Quick comparison",
+        paragraphs: [],
+        bullets: [
+          "CreatorOS (usecreatoros.co) - Free plan, bio page + store + courses + bookings + email + analytics in one. Best for creators who want to build a business, not just a link list.",
+          "Linktree - Free plan, the most popular link-in-bio. Great for simple link lists. Limited store and monetisation features on free plan.",
+          "Beacons - Free plan, strong link-in-bio with some monetisation (store, email). Good middle ground.",
+          "Stan Store - Paid plans only ($29/mo+). Powerful store and course features, but no free tier.",
+          "Bio.link - Free plan, simple and clean. Basic features, limited monetisation.",
+          "Carrd - Free plan, one-page websites. Very flexible but not purpose-built for creators selling products.",
+        ],
+      },
+      {
+        heading: "Features that matter",
+        paragraphs: [
+          "When comparing link-in-bio tools, look beyond 'how many links can I add'. The features that actually make you money:",
+        ],
+        bullets: [
+          "Store: Can you sell digital products, courses, or bookings directly from the bio page?",
+          "Email capture: Can you collect emails and send newsletters without a separate tool?",
+          "Analytics: Can you see which links get clicked, where visitors come from, and what converts?",
+          "Customisation: Can you match your brand (colours, fonts, domain)?",
+          "Payments: Does it handle checkout, or redirect to another site?",
+        ],
+      },
+      {
+        heading: "Pricing for UK and US creators",
+        paragraphs: [
+          "Pricing varies significantly. Here is what you actually pay:",
+        ],
+        bullets: [
+          "CreatorOS: Free plan available. Paid plans from $9/mo (US) or £7/mo (UK). No transaction fees.",
+          "Linktree: Free plan. Paid from $5/mo (Pro). Transaction fees on some features.",
+          "Beacons: Free plan. Paid from $10/mo (Creator). Transaction fees on store sales.",
+          "Stan Store: No free plan. From $29/mo. No transaction fees.",
+          "Bio.link: Free plan. Paid from $5/mo. Limited features on free.",
+          "Carrd: Free plan. Paid from $19/year (Pro). No built-in store or payments.",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          "If you just want a simple link list, Linktree or Bio.link are fine. If you want to sell products, courses, or bookings from your bio page, you need a tool with a built-in store — not just links.",
+        ],
+        bullets: [
+          "Choose Linktree if: you only need a link list and do not sell anything",
+          "Choose Beacons if: you want a free link-in-bio with some monetisation features",
+          "Choose Stan Store if: you sell courses/coaching and do not mind paying $29/mo from day one",
+          "Choose CreatorOS if: you want a bio page + store + courses + bookings + email + analytics in one place, free to start",
+        ],
+        links: [
+          { label: "Link-in-bio vs a full creator platform", href: "/blog/link-in-bio-vs-creator-os" },
+          { label: "Payhip vs Gumroad vs Beacons vs CreatorOS", href: "/blog/payhip-vs-gumroad-vs-beacons-vs-creatoros" },
+        ],
+        cta: {
+          heading: "More than a link list",
+          body: "CreatorOS gives you a bio page, store, courses, bookings, email, and analytics behind one link. Start free, no card required — upgrade only when you need more.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
 ];
-
+ 
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
