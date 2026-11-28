@@ -1480,6 +1480,194 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-sell-digital-products-on-tiktok",
+    title: "How to Sell Digital Products on TikTok (UK & US Guide 2026)",
+    description:
+      "A step-by-step guide to selling digital products on TikTok in the UK and US. Content strategy, TikTok Shop vs own store, and how to get your first 10 buyers from short-form video.",
+    date: "2026-11-24",
+    readingMinutes: 8,
+    tag: "Strategy",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "TikTok is the fastest-growing discovery channel for digital product sellers in 2026. The algorithm pushes content to non-followers, meaning a brand-new account with zero followers can get 10,000+ views on a single video. For creators selling templates, ebooks, presets, and courses, this is the closest thing to free distribution that exists.",
+          "This guide covers the whole process: what to sell, how to content-market it, whether to use TikTok Shop or your own store, and how to convert viewers into buyers.",
+        ],
+      },
+      {
+        heading: "What sells well on TikTok",
+        paragraphs: [
+          "Not every digital product works on TikTok. The platform rewards visual, demonstrable products — things you can show in 15 seconds.",
+        ],
+        bullets: [
+          "Templates: Notion templates, Canva templates, spreadsheet templates (show before/after)",
+          "Presets: Lightroom presets, video LUTs (show the transformation)",
+          "Ebooks and guides: show the cover + one key insight from inside",
+          "Courses: teaser clips from a paid course (show the best 30 seconds)",
+          "Printables: planners, wall art, checklists (show the product in use)",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+        ],
+      },
+      {
+        heading: "Content strategy that converts",
+        paragraphs: [
+          "TikTok rewards consistency and hooks. The first 3 seconds determine whether someone watches or scrolls. Every video needs a hook that names a specific problem.",
+        ],
+        bullets: [
+          "Hook formula: 'I made $X selling [product] — here's how' or 'Stop doing [common mistake]'",
+          "Show, don't tell: screen-record the template in use, show the before/after, demonstrate the result",
+          "Call to action in every video: 'Link in bio' or 'Comment TEMPLATE and I'll DM you the link'",
+          "Post 1-2 times per day for the first 30 days (algorithm rewards consistency)",
+          "Use trending sounds but keep the content educational, not just viral",
+        ],
+      },
+      {
+        heading: "TikTok Shop vs your own store",
+        paragraphs: [
+          "TikTok Shop lets you sell directly inside the app. Your own store (via CreatorOS, Payhip, or Gumroad) keeps more margin but requires you to drive traffic.",
+        ],
+        bullets: [
+          "TikTok Shop: built-in discovery, impulse buys, TikTok handles checkout. Fees: 2-8% depending on category. Limited to physical + some digital products.",
+          "Your own store: you own the customer, keep 97.5% (minus processing), build an email list. Requires you to drive traffic via content.",
+          "Best approach: use TikTok for discovery (free distribution), link to your own store for the actual sale (keep more margin + own the customer).",
+          "TikTok Shop is great for impulse buys under $15. For products over $15, your own store converts better because buyers trust a branded checkout more.",
+        ],
+        links: [
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+        ],
+      },
+      {
+        heading: "Getting your first 10 buyers from TikTok",
+        paragraphs: [
+          "The TikTok algorithm is the most generous of any platform — a new account can go viral. But virality does not equal sales. Here is how to convert views into buyers.",
+        ],
+        bullets: [
+          "Pin a comment with your store link on every video",
+          "Use 'Comment [KEYWORD]' CTAs — they boost engagement AND capture leads",
+          "Create a free sample product (mini template, checklist) and give it away for an email",
+          "Link your store in bio — not Linktree, your actual store URL",
+          "Post consistently for 30 days before judging results — the algorithm needs data",
+        ],
+        cta: {
+          heading: "Turn TikTok views into sales",
+          body: "CreatorOS gives you a branded store, checkout, and email list behind one link. Sell templates, collect emails, and keep more of every sale — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
+  {
+    slug: "stripe-vs-paypal-for-creators",
+    title: "Stripe vs PayPal for Creators: Which Should You Use in 2026?",
+    description:
+      "Stripe charges 2.9% + 30¢. PayPal charges 3.49% + 49¢. Here is what that means on a real $20 sale, and which one is better for US and UK creators selling digital products.",
+    date: "2026-11-25",
+    readingMinutes: 6,
+    tag: "Tools",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "Stripe and PayPal are the two most common payment processors for creators selling digital products. Both let you accept card payments. Their fee structures, however, are different — and the difference adds up fast as your revenue grows.",
+          "Here are the current numbers, what they cost on a real $20 sale, and which one is better for US and UK creators.",
+        ],
+      },
+      {
+        heading: "Stripe fees in 2026",
+        paragraphs: [
+          "Stripe charges a percentage plus a fixed fee per transaction. There is no monthly fee.",
+        ],
+        bullets: [
+          "US: 2.9% + $0.30 per transaction",
+          "UK: 1.5% + 20p per transaction (UK cards), 2.5% + 20p (EU cards)",
+          "No monthly fee, no setup fee",
+          "Payout to your bank account in 2 business days (US) or 7 days (UK)",
+          "Supports 135+ currencies",
+        ],
+      },
+      {
+        heading: "PayPal fees in 2026",
+        paragraphs: [
+          "PayPal charges a higher percentage and a higher fixed fee. It also has additional fees for international transactions and currency conversion.",
+        ],
+        bullets: [
+          "US: 3.49% + $0.49 per transaction",
+          "UK: 2.9% + 30p per transaction (domestic), 3.4% + 30p (international)",
+          "No monthly fee for standard account",
+          "Instant payout to PayPal balance, bank transfer takes 1-3 days",
+          "Currency conversion fee: 3-4% above market rate",
+        ],
+      },
+      {
+        heading: "What you keep on a $20 sale",
+        paragraphs: [
+          "The numbers tell a clear story.",
+        ],
+        bullets: [
+          "Stripe (US): $20 - $0.58 (2.9%) - $0.30 = $19.12 (you keep 95.6%)",
+          "PayPal (US): $20 - $0.70 (3.49%) - $0.49 = $18.81 (you keep 94.0%)",
+          "Stripe (UK, domestic card): £20 - £0.30 (1.5%) - £0.20 = £19.50 (you keep 97.5%)",
+          "PayPal (UK, domestic): £20 - £0.58 (2.9%) - £0.30 = £19.12 (you keep 95.6%)",
+          "Difference on $20: Stripe saves you $0.31 per sale. At 100 sales/month that is $31 — small but real.",
+        ],
+      },
+      {
+        heading: "When PayPal wins",
+        paragraphs: [
+          "Stripe is cheaper, but PayPal has advantages that matter for some creators.",
+        ],
+        bullets: [
+          "Buyer trust: PayPal is recognised worldwide. Some buyers prefer paying with PayPal over entering card details.",
+          "Instant payout: money lands in your PayPal balance immediately, not in 2-7 days.",
+          "No bank account needed: you can receive payments with just a PayPal account.",
+          "Buyer protection: PayPal offers purchase protection, which some buyers expect.",
+          "International: PayPal is available in more countries than Stripe.",
+        ],
+      },
+      {
+        heading: "When Stripe wins",
+        paragraphs: [
+          "Stripe is the better choice for most creators in 2026.",
+        ],
+        bullets: [
+          "Lower fees: 2.9% + 30¢ (US) vs 3.49% + 49¢ (PayPal). Saves ~$0.31 per $20 sale.",
+          "Better developer experience: cleaner API, better documentation, more integrations.",
+          "Merchant of Record option: platforms like Lemon Squeezy and Paddle use Stripe under the hood and handle tax for you.",
+          "Subscription support: Stripe Billing is best-in-class for recurring payments.",
+          "No currency conversion surcharge: Stripe converts at market rate, PayPal adds 3-4%.",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          "For most creators selling digital products in the US or UK: Stripe. Lower fees, better API, no currency conversion surcharge. The only reason to use PayPal is if your buyers specifically prefer it or you need instant payout.",
+        ],
+        bullets: [
+          "Choose Stripe if: you want lower fees, better integrations, and subscription support",
+          "Choose PayPal if: your buyers prefer it, you need instant payout, or you are in a country Stripe does not support",
+          "Use both if: you want to offer buyers a choice at checkout (Stripe + PayPal side by side)",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+          { label: "Best platforms to sell digital products in the UK", href: "/blog/best-platforms-to-sell-digital-products-uk" },
+        ],
+        cta: {
+          heading: "Sell with Stripe or PayPal — your choice",
+          body: "CreatorOS supports both Stripe and PayPal. Sell digital products, courses, and bookings from one store — keep more of every sale, free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
 ];
  
 export function getPost(slug: string): BlogPost | undefined {

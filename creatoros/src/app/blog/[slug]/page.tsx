@@ -49,14 +49,46 @@ export default async function BlogPostPage({ params }: Props) {
     description: post.description,
     datePublished: post.date,
     dateModified: post.date,
-    author: { "@type": "Organization", name: "CreatorOS" },
-    publisher: { "@type": "Organization", name: "CreatorOS" },
+    author: { "@type": "Person", name: "Sandeep Dixit", url: SITE_URL },
+    publisher: { "@type": "Organization", name: "CreatorOS", url: SITE_URL },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
+    keywords: post.tag,
+  };
+
+  // FAQ schema for posts with an FAQ section
+  const faqSection = post.sections.find((s) => s.heading === "FAQ");
+  const faqJsonLd = faqSection
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: (faqSection.bullets ?? []).map((b) => {
+          const [q, ...a] = b.split(": ");
+          return {
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a.join(": ") },
+          };
+        }),
+      }
+    : null;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title, item: `${SITE_URL}/blog/${post.slug}` },
+    ],
   };
 
   return (
     <div className="min-h-screen bg-night-950 text-ink">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+    {faqJsonLd && (
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+    )}
       <SiteHeader nav={[]} />
 
       <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
@@ -140,6 +172,19 @@ export default async function BlogPostPage({ params }: Props) {
             </section>
           ))}
         </article>
+
+        <div className="mt-10 flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-lg font-bold text-brand-300">
+            S
+          </div>
+          <div>
+            <p className="text-sm font-semibold text-ink">Sandeep Dixit</p>
+            <p className="text-xs text-ink-muted">Founder, CreatorOS · Ridhyansh Tech Infra Private Limited</p>
+            <p className="mt-1 text-xs text-ink-secondary">
+              Builds tools for creators who want to own their audience and revenue. Writes about fees, platforms, and selling digital products.
+            </p>
+          </div>
+        </div>
 
         <div className="mt-14 rounded-2xl border border-brand-500/30 bg-gradient-to-r from-brand-600/20 to-cyan-500/10 p-8 text-center">
           <p className="text-lg text-ink">Put it into practice with CreatorOS.</p>
