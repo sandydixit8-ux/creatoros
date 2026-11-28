@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { Facebook, Youtube, Linkedin } from "lucide-react";
+import { Facebook, Youtube, Linkedin, Instagram } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 
 export const SOCIALS = [
   { href: "https://www.facebook.com/1299369053270317", label: "Facebook", icon: Facebook },
   { href: "https://www.youtube.com/channel/UCmOSwrdJWBbO3ILEZU0Jj1Q", label: "YouTube", icon: Youtube },
   { href: "https://www.linkedin.com/company/creatoros-os", label: "LinkedIn", icon: Linkedin },
+  { href: "https://www.instagram.com/creatoros005/", label: "Instagram", icon: Instagram },
 ];
 
 export const LEGAL_LINKS = [
