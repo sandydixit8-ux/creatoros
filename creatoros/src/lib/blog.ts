@@ -1668,6 +1668,191 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-sell-canva-templates",
+    title: "How to Sell Canva Templates (UK & US Guide 2026)",
+    description:
+      "A step-by-step guide to selling Canva templates in the UK and US. What to build, how to price, where to sell, and how to get your first 10 buyers without ads.",
+    date: "2026-11-26",
+    readingMinutes: 8,
+    tag: "Strategy",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "Canva templates are one of the most searched digital product categories in 2026. Search interest for 'canva template' has grown 220% year over year in the UK and US, and top sellers on Etsy and Gumroad are earning four and five figures monthly from single template packs.",
+          "The barrier to entry is almost zero: you need a free Canva account, a good eye for design, and a place to sell. This guide covers the whole process in the order you should do it.",
+        ],
+      },
+      {
+        heading: "What to build",
+        paragraphs: [
+          "The best-selling Canva templates solve one specific problem for one specific person. Vague templates like 'social media kit' do not sell. Specific ones like 'Instagram carousel templates for fitness coaches' do.",
+        ],
+        bullets: [
+          "Social media: Instagram carousel templates, story templates, reel covers, Pinterest pins",
+          "Business: pitch deck templates, invoice templates, media kit templates, resume templates",
+          "Events: wedding invitation templates, party invitation templates, menu templates",
+          "Education: lesson plan templates, worksheet templates, presentation templates",
+          "Niche-specific: real estate listing templates, therapist intake forms, teacher planners",
+        ],
+        links: [
+          { label: "How to price your first digital product", href: "/blog/how-to-price-a-digital-product" },
+        ],
+      },
+      {
+        heading: "How to price a Canva template",
+        paragraphs: [
+          "Canva templates typically sell between $3 and $39. The price depends on complexity, niche specificity, and whether you include source files or commercial use rights.",
+        ],
+        bullets: [
+          "$3 to $7: single templates (Instagram post, story template) — impulse buy range",
+          "$12 to $19: template packs (10-20 templates in one niche) — sweet spot",
+          "$29 to $39: comprehensive kits with multiple formats, source files, and commercial use",
+          "Bundle 3 related packs for $29 to $39 — bundles outsell singles 3 to 1",
+          "Offer commercial use rights as an upsell (+$10-15) — businesses will pay for it",
+        ],
+      },
+      {
+        heading: "Where to sell",
+        paragraphs: [
+          "You have two options: marketplaces (Etsy, Gumroad, Creative Market) or your own store. Marketplaces bring discovery but take 10-30% per sale. Your own store keeps more but you bring the traffic.",
+        ],
+        bullets: [
+          "Etsy: built-in search traffic, but 6.5% + 4% + 20p + 0.48% regulatory fee in the UK",
+          "Gumroad: 10% + 50 cents per sale direct, 30% via Discover",
+          "Creative Market: 40-50% commission (high, but premium audience)",
+          "Your own store (CreatorOS): no platform fee, you keep everything minus payment processing (~2.5%)",
+        ],
+        links: [
+          { label: "Payhip vs Gumroad fees: what UK creators actually keep", href: "/blog/payhip-vs-gumroad-fees-uk" },
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+        ],
+      },
+      {
+        heading: "How to deliver a Canva template",
+        paragraphs: [
+          "Canva templates are delivered as a template link. The buyer clicks the link, opens the template in their own Canva account, and customises it. You never send a file.",
+        ],
+        bullets: [
+          "Create the template in Canva (free or Pro account)",
+          "Click 'Share' → 'Template link' → copy the link",
+          "This link is what you sell — the buyer gets their own editable copy",
+          "Include a short setup guide (Loom video or written instructions)",
+          "Add a 'How to use this template' page at the start of the template",
+        ],
+      },
+      {
+        heading: "Getting your first 10 buyers",
+        paragraphs: [
+          "Marketplaces like Etsy bring traffic but take a big cut. Your own store keeps more but you bring the traffic. Here is how to get the first 10 sales without ads.",
+        ],
+        bullets: [
+          "Post template previews on Instagram/TikTok (show before/after transformations)",
+          "Create a free sample template and collect emails in exchange",
+          "Write a blog post targeting 'canva template for [niche]'",
+          "Share in Canva community groups (Facebook, Reddit r/canva)",
+          "Offer a launch price (30-50% off) for the first 10 buyers",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+          { label: "How to sell Notion templates", href: "/blog/how-to-sell-notion-templates" },
+        ],
+        cta: {
+          heading: "Sell your Canva templates from your own store",
+          body: "CreatorOS gives you a branded store, checkout, and email list you own. Sell templates, collect emails, and keep more of every sale — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
+  {
+    slug: "best-email-marketing-for-creators-2026",
+    title: "Best Email Marketing for Creators in 2026 (UK & US)",
+    description:
+      "Comparing the best email marketing tools for creators in 2026. Mailchimp, ConvertKit, Beehiiv, Brevo, and CreatorOS — features, pricing, and which one is right for you.",
+    date: "2026-11-27",
+    readingMinutes: 7,
+    tag: "Tools",
+    related: "/email-marketing",
+    sections: [
+      {
+        paragraphs: [
+          "Email is the only channel you truly own. Instagram can change its algorithm. TikTok can ban your account. But your email list goes with you wherever you go. For creators building a business, email marketing is not optional — it is the foundation.",
+          "This guide compares the best email marketing tools for UK and US creators in 2026, looking at features, pricing, and who each one is best for.",
+        ],
+      },
+      {
+        heading: "Top email tools compared",
+        paragraphs: [
+          "Here is a no-fluff comparison of the tools creators are actually searching for.",
+        ],
+      },
+      {
+        heading: "Quick comparison",
+        paragraphs: [],
+        bullets: [
+          "CreatorOS (usecreatoros.co) - Email included in all plans (free tier available). Send newsletters, automations, and transactional emails. Email list is part of your creator business platform.",
+          "Mailchimp - Free plan (500 contacts), paid from $13/mo. The most popular. Good for beginners, but pricing scales fast and advanced features are locked behind expensive tiers.",
+          "ConvertKit (Kit) - Free plan (10,000 subscribers), paid from $25/mo. Built for creators. Great automation and tagging. Expensive as you scale.",
+          "Beehiiv - Free plan (2,500 subscribers), paid from $42/mo. Newsletter-focused. Great for writers, less for product sellers.",
+          "Brevo (ex-Sendinblue) - Free plan (300 emails/day), paid from $25/mo. Transactional + marketing email. Good for developers, less creator-focused.",
+        ],
+      },
+      {
+        heading: "Pricing for UK and US creators",
+        paragraphs: [
+          "Email pricing is where most creators get surprised. Free plans are generous, but paid plans scale with your list size.",
+        ],
+        bullets: [
+          "CreatorOS: Email included in all plans (free tier). No per-subscriber pricing. Send to your entire list at no extra cost.",
+          "Mailchimp: Free up to 500 contacts. Paid: $13/mo (500), $20/mo (1,500), $350/mo (50,000). Gets expensive fast.",
+          "ConvertKit: Free up to 10,000 subscribers. Paid: $25/mo (1,000), $50/mo (3,000), $100/mo (10,000).",
+          "Beehiiv: Free up to 2,500 subscribers. Paid: $42/mo (1,000), $99/mo (10,000).",
+          "Brevo: Free up to 300 emails/day. Paid: $25/mo (20,000 emails). Per-email pricing, not per-subscriber.",
+        ],
+      },
+      {
+        heading: "Features that matter for creators",
+        paragraphs: [
+          "When comparing email tools, look beyond 'can I send a newsletter'. The features that actually help you sell:",
+        ],
+        bullets: [
+          "Automations: Welcome sequences, abandoned cart emails, product delivery emails",
+          "Segmentation: Tag subscribers by what they bought, clicked, or downloaded",
+          "Integration: Does it connect to your store, courses, and bookings?",
+          "Deliverability: Do your emails land in the inbox or spam?",
+          "Landing pages: Can you collect emails without a separate tool?",
+        ],
+      },
+      {
+        heading: "Which one should you choose?",
+        paragraphs: [
+          "If email is your only need and you have a small list, Mailchimp or ConvertKit are fine. If you want email as part of a complete creator business platform (store, courses, bookings, analytics, email in one place), CreatorOS is the strongest choice.",
+        ],
+        bullets: [
+          "Choose Mailchimp if: you want the most recognised brand and basic email marketing",
+          "Choose ConvertKit if: you are a writer/newsletter creator and want powerful automations",
+          "Choose Beehiiv if: you are a newsletter-first creator (Substack alternative)",
+          "Choose Brevo if: you need transactional + marketing email and want per-email pricing",
+          "Choose CreatorOS if: you want email included in your creator platform with no per-subscriber fees",
+        ],
+        links: [
+          { label: "How to build an email list you actually own", href: "/blog/build-an-email-list-you-own" },
+          { label: "Best platforms to sell digital products in the UK", href: "/blog/best-platforms-to-sell-digital-products-uk" },
+        ],
+        cta: {
+          heading: "Email included. No per-subscriber fees.",
+          body: "CreatorOS includes email marketing in every plan. Send newsletters, automations, and transactional emails to your entire list — no extra cost. Free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
 ];
  
 export function getPost(slug: string): BlogPost | undefined {
