@@ -255,3 +255,20 @@ If a probe fails, do not leave the old build half-replaced — see `docs/ROLLBAC
   `creatoros.db.snapshot-2026-12-05T18-11-26`. Live probes green: health ok, BUILD_ID baked,
   `/pricing` canonical, `/auth/login` noindex, `/sw.js` 200 (correct MIME/no-cache), `/robots.txt`
   blocks `/auth/`, homepage mobile menu opens with all four links.
+
+- **Blog internal-linking release (6 Dec 2026):** archive SHA256
+  `35B00BBE42C95BF83CC7E005586F81738F9022683DCD6A375BB0EF6E5BA390FA`, BUILD_ID
+  `7JgxBmcWRpG4_GwZHpuDm`. Marketing-only, no migrations. Adds `Blog` to the primary nav
+  (desktop + mobile), a "Learn before you launch" section on the home page that lists the three
+  newest guides (derived from `sortedPosts()`), a "Related reading" block on every post (same tag
+  first, three links), and keeps the primary nav on `/blog` and post pages instead of `nav={[]}`
+  so blog visitors are no longer dead-ended. Diagnosis and the day-to-day cadence are in
+  `docs/traffic-growth-plan-2026-12-06.md`; the orphan-blog finding is in
+  `docs/creatoros-traffic-analysis-2026-12-05.md`. Deliberately **not** in this deploy: the
+  owner's uncommitted SEO work (`layout.tsx`, `lib/blog.ts`, hreflang in the post page), which
+  stays dirty in the working tree. DB unchanged: contacts=3, orders=0. Snapshots:
+  `~/app-pre-20261205T185245.tar.gz`, `~/env-backup-20261205T185245`,
+  DB `creatoros.db.snapshot-2026-12-05T18-53-52`. Live probes green: health ok, BUILD_ID baked,
+  home guides section + Blog nav present, `/blog` and post pages 200 with nav and related links,
+  `/pricing` canonical, `/auth/login` noindex, `/sw.js` 200, no `x-powered-by`, robots blocks
+  `/auth/`, sitemap 32 URLs (21 posts + `/blog`).
