@@ -2,9 +2,10 @@ import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { getDb, closeDb } from "@/lib/db/db";
+import { getDb, closeDb, run } from "@/lib/db/db";
 import { SITE_URL } from "@/lib/constants";
 import { normalizePath, normalizeUtm, referrerHost, recordSiteVisit, siteTrafficSummary } from "./traffic";
+import { isMarketingPath } from "./marketing-paths";
 
 let dir: string;
 
@@ -38,6 +39,18 @@ describe("site traffic helpers", () => {
     expect(normalizeUtm("  outreach\u0000 ")).toBe("outreach");
     expect(normalizeUtm(undefined)).toBe("");
     expect(normalizeUtm("x".repeat(200)).length).toBe(100);
+  });
+
+  it("separates marketing pages from app, auth and tenant surfaces", () => {
+    expect(isMarketingPath("/")).toBe(true);
+    expect(isMarketingPath("/pricing")).toBe(true);
+    expect(isMarketingPath("/blog/some-post")).toBe(true);
+    expect(isMarketingPath("/login")).toBe(true);
+    expect(isMarketingPath("/auth/login")).toBe(false);
+    expect(isMarketingPath("/app")).toBe(false);
+    expect(isMarketingPath("/app/dashboard")).toBe(false);
+    expect(isMarketingPath("/u/someone")).toBe(false);
+    expect(isMarketingPath("/store/receipt/abc")).toBe(false);
   });
 });
 
@@ -102,5 +115,44 @@ describe("site traffic summary", () => {
     // Untagged visits are still reported, as referrer or direct.
     expect(s.sources.some((x) => x.kind === "direct")).toBe(true);
     expect(s.sources.some((x) => x.source === "www.reddit.com")).toBe(false);
+  });
+
+  it("ignores non-marketing paths at ingest", () => {
+    const before = siteTrafficSummary(30);
+    recordSiteVisit({ path: "/auth/login", country: "IN", ip: "5.5.5.5", userAgent: "ua5" });
+    recordSiteVisit({ path: "/app/dashboard", country: "IN", ip: "6.6.6.6", userAgent: "ua6" });
+    recordSiteVisit({ path: "/u/someone", country: "IN", ip: "7.7.7.7", userAgent: "ua7" });
+
+    const after = siteTrafficSummary(30);
+    expect(after.pageViews).toBe(before.pageViews);
+    expect(after.visitors).toBe(before.visitors);
+    expect(after.pages.some((p) => p.path.startsWith("/auth"))).toBe(false);
+  });
+
+  it("excludes app and auth rows recorded before the ingest guard", () => {
+    const before = siteTrafficSummary(30);
+    const insert = (id: string, path: string) =>
+      run(
+        `INSERT INTO site_visits (id, path, country, device, ref, visitor_id, utm_source, utm_campaign, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id,
+        path,
+        "IN",
+        "mobile",
+        "youtube.com",
+        id,
+        "",
+        "",
+        new Date().toISOString()
+      );
+
+    insert("sv_test_auth", "/auth/login");
+    insert("sv_test_app", "/app/dashboard");
+
+    const after = siteTrafficSummary(30);
+    expect(after.pageViews).toBe(before.pageViews);
+    expect(after.visitors).toBe(before.visitors);
+    expect(after.pages.some((p) => p.path === "/auth/login")).toBe(false);
+    expect(after.sources.some((x) => x.source === "youtube.com")).toBe(false);
   });
 });

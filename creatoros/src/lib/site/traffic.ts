@@ -2,6 +2,7 @@ import { all, run, newId, nowIso } from "@/lib/db/db";
 import { hashVisitorId } from "@/lib/analytics/engine";
 import { countryName } from "@/lib/analytics/reporting";
 import { SITE_URL } from "@/lib/constants";
+import { isMarketingPath, NON_MARKETING_PREFIXES } from "@/lib/site/marketing-paths";
 
 /**
  * First-party traffic for the product's OWN marketing site, shown only on the
@@ -87,6 +88,12 @@ function selfHost(): string {
  */
 export function recordSiteVisit(input: SiteVisitInput): void {
   try {
+    const path = normalizePath(input.path);
+    // App, auth, tenant and API surfaces are not acquisition. The beacon is
+    // mounted in the root layout, so without this a bot hitting /auth/login
+    // would be counted as a marketing visitor.
+    if (!isMarketingPath(path)) return;
+
     const created = nowIso();
     const day = created.slice(0, 10);
     const ip = (input.ip || "").trim();
@@ -99,7 +106,7 @@ export function recordSiteVisit(input: SiteVisitInput): void {
       `INSERT INTO site_visits (id, path, country, device, ref, visitor_id, utm_source, utm_campaign, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       newId("sv"),
-      normalizePath(input.path),
+      path,
       (input.country || "").toUpperCase().slice(0, 2),
       (input.device || "").slice(0, 20),
       referrerHost(input.ref || ""),
@@ -160,6 +167,14 @@ function sinceIso(days: number): string {
   return new Date(Date.now() - Math.max(1, days) * 86_400_000).toISOString();
 }
 
+// Historical rows predate the ingest guard, so the aggregates exclude
+// non-marketing paths too. This is what removes the Nov 27-28 /auth/login
+// burst from data that was already recorded.
+const MARKETING_FILTER_SQL = NON_MARKETING_PREFIXES.map(
+  () => "(path <> ? AND path NOT LIKE ?)"
+).join(" AND ");
+const NON_MARKETING_PARAMS = NON_MARKETING_PREFIXES.flatMap((p) => [p, `${p}/%`]);
+
 /**
  * Aggregate the marketing-site traffic over the last `days`.
  *
@@ -175,8 +190,9 @@ export function siteTrafficSummary(days = 30, opts?: { countryLimit?: number; pa
   const totals = all<{ visitors: number; pageViews: number }>(
     `SELECT COUNT(DISTINCT CASE WHEN visitor_id != '' THEN visitor_id END) AS visitors,
             COUNT(*) AS pageViews
-     FROM site_visits WHERE created_at >= ?`,
-    from
+     FROM site_visits WHERE created_at >= ? AND ${MARKETING_FILTER_SQL}`,
+    from,
+    ...NON_MARKETING_PARAMS
   )[0];
   const visitors = num(totals?.visitors);
   const pageViews = num(totals?.pageViews);
@@ -185,11 +201,12 @@ export function siteTrafficSummary(days = 30, opts?: { countryLimit?: number; pa
     `SELECT country,
             COUNT(DISTINCT CASE WHEN visitor_id != '' THEN visitor_id END) AS visitors,
             COUNT(*) AS views
-     FROM site_visits WHERE created_at >= ?
+     FROM site_visits WHERE created_at >= ? AND ${MARKETING_FILTER_SQL}
      GROUP BY country
      ORDER BY visitors DESC, views DESC
      LIMIT ?`,
     from,
+    ...NON_MARKETING_PARAMS,
     countryLimit
   ).map((r) => {
     const country = String(r.country ?? "").toUpperCase();
@@ -206,11 +223,12 @@ export function siteTrafficSummary(days = 30, opts?: { countryLimit?: number; pa
     `SELECT path,
             COUNT(*) AS views,
             COUNT(DISTINCT CASE WHEN visitor_id != '' THEN visitor_id END) AS visitors
-     FROM site_visits WHERE created_at >= ?
+     FROM site_visits WHERE created_at >= ? AND ${MARKETING_FILTER_SQL}
      GROUP BY path
      ORDER BY views DESC, visitors DESC
      LIMIT ?`,
     from,
+    ...NON_MARKETING_PARAMS,
     pageLimit
   ).map((r) => ({ path: String(r.path ?? "/"), views: num(r.views), visitors: num(r.visitors) }));
 
@@ -218,10 +236,11 @@ export function siteTrafficSummary(days = 30, opts?: { countryLimit?: number; pa
     `SELECT substr(created_at, 1, 10) AS date,
             COUNT(*) AS views,
             COUNT(DISTINCT CASE WHEN visitor_id != '' THEN visitor_id END) AS visitors
-     FROM site_visits WHERE created_at >= ?
+     FROM site_visits WHERE created_at >= ? AND ${MARKETING_FILTER_SQL}
      GROUP BY date
      ORDER BY date ASC`,
-    from
+    from,
+    ...NON_MARKETING_PARAMS
   ).map((r) => ({ date: String(r.date ?? ""), views: num(r.views), visitors: num(r.visitors) }));
 
   // Campaign label wins over the referrer host, because that is the deliberate
@@ -237,11 +256,12 @@ export function siteTrafficSummary(days = 30, opts?: { countryLimit?: number; pa
                  ELSE 'direct' END AS kind,
             COUNT(DISTINCT CASE WHEN visitor_id != '' THEN visitor_id END) AS visitors,
             COUNT(*) AS views
-     FROM site_visits WHERE created_at >= ?
+     FROM site_visits WHERE created_at >= ? AND ${MARKETING_FILTER_SQL}
      GROUP BY source, campaign, kind
      ORDER BY views DESC, visitors DESC
      LIMIT 10`,
-    from
+    from,
+    ...NON_MARKETING_PARAMS
   ).map((r) => ({
     source: String(r.source ?? "(direct)"),
     campaign: String(r.campaign ?? ""),

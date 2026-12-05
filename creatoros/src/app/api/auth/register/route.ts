@@ -10,6 +10,7 @@ import { rateLimit, rateKey } from "@/lib/security/rate-limit";
 import { run, row, newId, nowIso, tx } from "@/lib/db/db";
 import { audit } from "@/lib/audit";
 import { recordFunnelEvent } from "@/lib/funnel";
+import { referrerHost } from "@/lib/site/traffic";
 
 const registerSchema = z.object({
   email: z.string().email(),
@@ -24,6 +25,10 @@ const registerSchema = z.object({
       utm_term: z.string().max(256).optional(),
       gclid: z.string().max(256).optional(),
       fbclid: z.string().max(256).optional(),
+      // First-touch external referrer sent by the signup form. Used only as a
+      // fallback when no UTM survived, so organic YouTube/Google/Instagram
+      // signups stop being labelled "direct".
+      ref: z.string().max(500).optional(),
     })
     .partial()
     .optional(),
@@ -144,17 +149,22 @@ export async function POST(req: NextRequest) {
     }
 
     // Acquisition source. Prefer the first-party attribution cookie forwarded in
-    // the body (survives an in-app navigation), falling back to the query string
-    // so a direct landing link still carries utm tags through to signup. Recorded
-    // after commit so a funnel write can never roll back the account it describes.
+    // the body (survives an in-app navigation), then the query string, then the
+    // external referrer the form captured. Without the referrer fallback every
+    // organic YouTube/Google/Instagram signup was recorded as "direct".
+    const referrer = referrerHost(utm?.ref || "");
     const source =
-      utm?.utm_source || req.nextUrl.searchParams.get("utm_source") || "direct";
+      utm?.utm_source ||
+      req.nextUrl.searchParams.get("utm_source") ||
+      referrer ||
+      "direct";
     recordFunnelEvent({
       step: "signup_completed",
       tenantId: user.orgId,
       userId: user.uid,
       source,
       meta: {
+        ref: referrer,
         utm_medium: utm?.utm_medium || req.nextUrl.searchParams.get("utm_medium") || "",
         utm_campaign: utm?.utm_campaign || req.nextUrl.searchParams.get("utm_campaign") || "",
         utm_content: utm?.utm_content || req.nextUrl.searchParams.get("utm_content") || "",

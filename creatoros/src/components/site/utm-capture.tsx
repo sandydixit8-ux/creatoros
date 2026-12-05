@@ -3,9 +3,7 @@
 import { useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { parseUtm, writeUtmCookie } from "@/lib/utm";
-
-// Marketing-site surface: /app, /u and internal endpoints are not paid traffic.
-const IGNORED_PREFIXES = ["/app", "/u", "/api", "/l"];
+import { isMarketingPath } from "@/lib/site/marketing-paths";
 
 /**
  * Captures utm_* / gclid / fbclid on a landing page and stores them in a
@@ -27,7 +25,7 @@ export function UtmCapture() {
     if (Object.keys(data).length === 0) return;
 
     const path = window.location.pathname;
-    if (IGNORED_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`))) return;
+    if (!isMarketingPath(path)) return;
 
     writeUtmCookie(data);
   }, [searchParams]);

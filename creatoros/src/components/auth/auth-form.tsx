@@ -47,7 +47,16 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       const res = await fetch(`/api/auth/${mode}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...body, utm: readUtmCookie() }),
+        body: JSON.stringify({
+          ...body,
+          utm: {
+            ...readUtmCookie(),
+            // Survives client-side navigation, so a visitor who arrived from
+            // YouTube/Google and clicked through to signup still reports the
+            // external entry point rather than the register page.
+            ref: mode === "register" ? document.referrer || "" : "",
+          },
+        }),
       });
       const json = await res.json();
       if (!json.ok) {
