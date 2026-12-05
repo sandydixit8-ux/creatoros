@@ -238,3 +238,20 @@ If a probe fails, do not leave the old build half-replaced — see `docs/ROLLBAC
   and nothing on the site described that relationship in machine-readable form. Footer was
   already linking to it; only the JSON-LD was missing. No migrations, no copy changes, DB
   unchanged at users=5, contacts=3, orders=0.
+- **Next 16.5.0 security + mobile nav + measurement integrity (5 Dec 2026):** archive SHA256
+  `1E8926A4A490CC165F249C262E9893604A570E4C6ED14DE57EEC8CCDB0478D40`, BUILD_ID
+  `HBhUW8yN6C9vwlThpUs_q`. Upgrades `next` 16.4.3 -> 16.5.0 (clears the security-advisory
+  build gate; `experimental.agentUpgrade: "security"` recorded). Adds the dashboard mobile
+  drawer fix: the panel is now portalled to `<body>` because the sticky header's
+  `backdrop-filter` makes it a containing block for `fixed` descendants, which collapsed the
+  `inset-0` drawer to the 64px header and left it under the page. Adds `.header-safe` so sticky
+  headers clear the notch/status bar (the app uses `viewportFit: "cover"`), and `shrink-0` on
+  hamburger triggers. Measurement integrity: traffic summaries and the site-view beacon share
+  one marketing-path filter (`src/lib/site/marketing-paths.ts`) so `/auth`, `/app`, `/api` no
+  longer inflate pageviews/visitors; signups without a `utm_source` attribute fall back to the
+  document referrer. Archive includes `public/sw.js` (Next standalone does not copy `public/`).
+  No migrations. DB unchanged: contacts=3, orders=0. App snapshot
+  `~/app-pre-20261205T181101.tar.gz`, env backup `~/env-backup-20261205T181101`, DB snapshot
+  `creatoros.db.snapshot-2026-12-05T18-11-26`. Live probes green: health ok, BUILD_ID baked,
+  `/pricing` canonical, `/auth/login` noindex, `/sw.js` 200 (correct MIME/no-cache), `/robots.txt`
+  blocks `/auth/`, homepage mobile menu opens with all four links.
