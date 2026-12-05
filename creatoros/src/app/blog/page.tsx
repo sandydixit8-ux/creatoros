@@ -16,7 +16,7 @@ export default function BlogIndexPage() {
 
   return (
     <div className="min-h-screen bg-night-950 text-ink">
-      <SiteHeader nav={[]} />
+      <SiteHeader />
 
       <main>
         <section className="relative overflow-hidden border-b border-white/10">

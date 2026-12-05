@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: Props) {
     {faqJsonLd && (
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     )}
-      <SiteHeader nav={[]} />
+      <SiteHeader />
 
       <main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
         <div className="flex items-center gap-3 text-xs font-medium text-ink-muted">
