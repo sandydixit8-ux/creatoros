@@ -40,7 +40,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-night-950/85 backdrop-blur">
+    <header className="header-safe sticky top-0 z-50 border-b border-white/10 bg-night-950/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 font-semibold text-ink" aria-label="CreatorOS home">
           <BrandMark />
@@ -68,7 +68,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 md:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="site-nav-mobile"

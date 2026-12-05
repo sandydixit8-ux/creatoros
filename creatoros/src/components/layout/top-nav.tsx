@@ -25,7 +25,7 @@ export function TopNav({
   }
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-navy-100 bg-white/80 px-4 backdrop-blur sm:px-6">
+    <header className="header-safe sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b border-navy-100 bg-white/80 px-4 backdrop-blur sm:px-6">
       <div className="flex min-w-0 items-center gap-3">
         <AppMobileNav orgName={orgName} plan={plan} isAdmin={isAdmin} />
         <div className="truncate text-sm font-medium text-navy-500">

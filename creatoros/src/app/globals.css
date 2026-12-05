@@ -94,6 +94,17 @@ body {
   padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Sticky headers must clear the notch and status bar. Because the app opts into
+   `viewportFit: "cover"`, the page paints into those insets — without this the
+   top-right menu button ends up behind the system clock and battery on notched
+   phones (and under the cutout in landscape). `env()` is 0 elsewhere, so normal
+   devices are unaffected. */
+.header-safe {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
