@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   output: "standalone",
   reactStrictMode: true,
   poweredByHeader: false,
+  experimental: {
+    // Recorded by the security upgrade workflow so later agent upgrades can
+    // tell this app was patched through the security path.
+    agentUpgrade: "security",
+  },
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "**" },
