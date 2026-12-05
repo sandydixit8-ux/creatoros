@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, ShieldCheck, X } from "lucide-react";
@@ -17,6 +18,14 @@ export function AppMobileNav({
   isAdmin: boolean;
 }) {
   const [open, setOpen] = useState(false);
+  // The drawer is portalled to <body>. It is `fixed inset-0`, but the dashboard
+  // header carries `backdrop-blur`, and `backdrop-filter` makes that header a
+  // containing block for fixed descendants — so a drawer left inside it
+  // collapsed to the 64px header and looked like it was stuck behind the page.
+  // The portal also lifts it out of the header's z-30 stacking context so it
+  // clears the bottom tab bar (z-40). Portals only exist on the client.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -84,12 +93,13 @@ export function AppMobileNav({
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="app-mobile-nav"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-navy-500 ring-1 ring-navy-200 transition-colors hover:bg-navy-50 hover:text-navy-900 lg:hidden"
+        className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-navy-500 ring-1 ring-navy-200 transition-colors hover:bg-navy-50 hover:text-navy-900 lg:hidden"
       >
         <Menu className="h-5 w-5" aria-hidden />
       </button>
 
-      {open && (
+      {open && mounted
+        ? createPortal(
         <div
           id="app-mobile-nav"
           className="fixed inset-0 z-50 lg:hidden"
@@ -147,8 +157,10 @@ export function AppMobileNav({
               </div>
             </div>
           </div>
-        </div>
-      )}
+        </div>,
+        document.body
+      )
+        : null}
     </>
   );
 }
