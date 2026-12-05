@@ -9,6 +9,7 @@ const DEFAULT_NAV = [
   { label: "Features", href: "/#features" },
   { label: "Product", href: "/#product" },
   { label: "Pricing", href: "/#pricing" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/#faq" },
 ];
 

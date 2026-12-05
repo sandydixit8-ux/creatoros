@@ -24,6 +24,12 @@ import { HeroProduct } from "@/components/marketing/hero-product";
 import { Faq } from "@/components/marketing/faq";
 import { PLAN_META, planPriceDisplay } from "@/lib/plans-meta";
 import { visitorCountry } from "@/lib/geo";
+import { sortedPosts } from "@/lib/blog";
+
+// Three most recent guides. Keeping this tied to the blog data means the home
+// page cannot advertise a post that no longer exists, and new content gets an
+// internal link from the highest-authority page on the site automatically.
+const LATEST_GUIDES = sortedPosts().slice(0, 3);
 
 export const metadata = {
   alternates: { canonical: "/" },
@@ -328,6 +334,37 @@ export default async function HomePage() {
             />
             <div className="mt-12">
               <Faq />
+            </div>
+          </div>
+        </section>
+
+        <section id="guides" className="border-t border-white/10 bg-night-900/60">
+          <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+            <SectionHeading
+              eyebrow="Guides"
+              title="Learn before you launch"
+              sub="Practical, no-fluff guides for creators, coaches and consultants selling in the US and UK."
+            />
+            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {LATEST_GUIDES.map((post) => (
+                <Link
+                  key={post.slug}
+                  href={`/blog/${post.slug}`}
+                  className="group flex flex-col rounded-2xl border border-white/10 bg-night-800/60 p-6 transition-colors hover:border-brand-500/40"
+                >
+                  <span className="text-xs font-medium text-brand-300">{post.tag}</span>
+                  <h3 className="mt-3 text-lg font-semibold text-ink group-hover:text-brand-300">{post.title}</h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-ink-secondary">{post.description}</p>
+                  <span className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-brand-300">
+                    Read the guide <ArrowRight className="h-4 w-4" aria-hidden />
+                  </span>
+                </Link>
+              ))}
+            </div>
+            <div className="mt-10 text-center">
+              <Link href="/blog" className="inline-flex items-center gap-2 text-sm font-medium text-brand-300 transition-colors hover:text-brand-200">
+                Browse all guides <ArrowRight className="h-4 w-4" aria-hidden />
+              </Link>
             </div>
           </div>
         </section>

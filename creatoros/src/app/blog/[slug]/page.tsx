@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
-import { getPost, BLOG_POSTS } from "@/lib/blog";
+import { getPost, BLOG_POSTS, sortedPosts } from "@/lib/blog";
 import { SITE_URL } from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -41,6 +41,15 @@ export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
+
+  // Cross-link every post to three others, preferring the same tag. This is the
+  // internal-link graph search engines and readers both use; without it the
+  // blog is a set of orphan pages that only the sitemap points at.
+  const allPosts = sortedPosts();
+  const relatedPosts = [
+    ...allPosts.filter((p) => p.slug !== post.slug && p.tag === post.tag),
+    ...allPosts.filter((p) => p.slug !== post.slug && p.tag !== post.tag),
+  ].slice(0, 3);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -172,6 +181,29 @@ export default async function BlogPostPage({ params }: Props) {
             </section>
           ))}
         </article>
+
+        {relatedPosts.length > 0 && (
+          <section aria-labelledby="related-reading" className="mt-14">
+            <h2 id="related-reading" className="text-xl font-semibold text-ink">
+              Related reading
+            </h2>
+            <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {relatedPosts.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className="group flex h-full flex-col rounded-xl border border-white/10 bg-white/5 p-5 transition-colors hover:border-brand-500/40"
+                  >
+                    <span className="text-xs font-medium text-brand-300">{p.tag}</span>
+                    <span className="mt-2 text-sm font-semibold text-ink group-hover:text-brand-300">
+                      {p.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-10 flex items-center gap-4 rounded-xl border border-white/10 bg-white/5 p-5">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500/20 text-lg font-bold text-brand-300">
