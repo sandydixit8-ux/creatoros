@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { ok, err, readJson, getClientIp, userAgentInfo, clientCountry, isLikelyBot } from "@/lib/http";
 import { rateLimit, rateKey } from "@/lib/security/rate-limit";
-import { recordSiteVisit } from "@/lib/site/traffic";
+import { normalizePath, recordSiteVisit } from "@/lib/site/traffic";
+import { isMarketingPath } from "@/lib/site/marketing-paths";
 
 /**
  * First-party page-view beacon for the product's OWN marketing pages.
@@ -18,17 +19,17 @@ const schema = z.object({
   utm_campaign: z.string().max(100).default(""),
 });
 
-// The app/creator surface, short links and internal endpoints are not marketing
-// traffic even if a beacon fires there (e.g. a client-side navigation into /app).
-const IGNORED_PREFIXES = ["/app", "/u", "/api", "/l"];
-
+// The app/creator surface, auth pages, tenant pages and internal endpoints are
+// not marketing traffic even if a beacon fires there (e.g. a client-side
+// navigation into /app). Normalize first so a path with a query cannot slip
+// through the prefix check.
 export async function POST(req: Request) {
   const body = await readJson(req);
   const parsed = schema.safeParse(body);
   if (!parsed.success) return err.validation(parsed.error.flatten().fieldErrors);
 
-  const path = parsed.data.path;
-  if (IGNORED_PREFIXES.some((p) => path === p || path.startsWith(`${p}/`))) {
+  const path = normalizePath(parsed.data.path);
+  if (!isMarketingPath(path)) {
     return ok({ tracked: false });
   }
 
@@ -42,7 +43,7 @@ export async function POST(req: Request) {
 
   const { device } = userAgentInfo(req);
   recordSiteVisit({
-    path: parsed.data.path,
+    path,
     ref: parsed.data.ref || req.headers.get("referer") || "",
     country: clientCountry(req),
     device,

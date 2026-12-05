@@ -4,10 +4,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { createViewGate } from "@/lib/site/view-gate";
 import { readUtmCookie } from "@/lib/utm";
-
-// Mirrors the server-side filter in /api/site-view: the app/creator surface,
-// short links and internal endpoints are not marketing traffic.
-const IGNORED_PREFIXES = ["/app", "/u", "/api", "/l"];
+import { isMarketingPath } from "@/lib/site/marketing-paths";
 
 // Anything that only a person does. A headless monitor loads the page and
 // leaves; it does not scroll, tap or press a key.
@@ -32,7 +29,7 @@ export function SiteViewBeacon() {
 
   useEffect(() => {
     if (!pathname) return;
-    if (IGNORED_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return;
+    if (!isMarketingPath(pathname)) return;
 
     const send = () => {
       const utm = readUtmCookie();
