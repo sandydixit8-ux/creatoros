@@ -1853,6 +1853,194 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "how-to-sell-digital-products-on-instagram",
+    title: "How to Sell Digital Products on Instagram (UK & US Guide 2026)",
+    description:
+      "A step-by-step guide to selling digital products on Instagram in the UK and US. Content strategy, Instagram Shop vs own store, DM funnels, and how to get your first 10 buyers.",
+    date: "2026-11-28",
+    readingMinutes: 8,
+    tag: "Strategy",
+    related: "/sell-digital-products",
+    sections: [
+      {
+        paragraphs: [
+          "Instagram is where your audience already is. With over 2 billion monthly active users and a built-in shopping feature, it is one of the best platforms for selling digital products — if you know how to convert followers into buyers.",
+          "This guide covers the whole process: what to sell, how to content-market it, whether to use Instagram Shop or your own store, and how to get your first 10 buyers without ads.",
+        ],
+      },
+      {
+        heading: "What sells well on Instagram",
+        paragraphs: [
+          "Instagram is a visual platform. Products that look good in a 15-second Reel or a carousel post sell best.",
+        ],
+        bullets: [
+          "Templates: Canva templates, Notion templates, Lightroom presets (show before/after)",
+          "Digital planners and journals (show the product in use on a tablet)",
+          "Ebooks and guides (show the cover + one key insight)",
+          "Courses: teaser clips from a paid course (show the best 30 seconds)",
+          "Printables: wall art, checklists, planners (show in a mockup)",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+        ],
+      },
+      {
+        heading: "Content strategy that converts",
+        paragraphs: [
+          "Instagram rewards consistency and engagement. The algorithm pushes Reels to non-followers, meaning a brand-new account can get 10,000+ views on a single Reel. For creators selling templates, presets, and courses, this is the closest thing to free distribution that exists.",
+        ],
+        bullets: [
+          "Hook formula: 'I made $X selling [product] — here's how' or 'Stop doing [common mistake]'",
+          "Show, don't tell: screen-record the template in use, show the before/after transformation",
+          "Call to action in every post: 'Link in bio' or 'DM me TEMPLATE'",
+          "Post 1 Reel + 1 carousel per day for the first 30 days",
+          "Use trending audio but keep the content educational, not just viral",
+          "Stories: behind-the-scenes, polls, Q&A — builds trust and engagement",
+        ],
+      },
+      {
+        heading: "Instagram Shop vs your own store",
+        paragraphs: [
+          "Instagram Shop lets you sell directly inside the app. Your own store (via CreatorOS, Payhip, or Gumroad) keeps more margin but requires you to drive traffic.",
+        ],
+        bullets: [
+          "Instagram Shop: built-in discovery, impulse buys, Instagram handles checkout. Fees: 5% per transaction. Limited to physical + some digital products.",
+          "Your own store: you own the customer, keep 97.5% (minus processing), build an email list. Requires you to drive traffic via content.",
+          "Best approach: use Instagram for discovery (free distribution), link to your own store for the actual sale (keep more margin + own the customer).",
+          "Instagram Shop is great for impulse buys under $15. For products over $15, your own store converts better because buyers trust a branded checkout more.",
+        ],
+        links: [
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+        ],
+      },
+      {
+        heading: "Getting your first 10 buyers from Instagram",
+        paragraphs: [
+          "The Instagram algorithm is generous — a new account can go viral. But virality does not equal sales. Here is how to convert followers into buyers.",
+        ],
+        bullets: [
+          "Pin a comment with your store link on every Reel",
+          "Use 'DM me [KEYWORD]' CTAs — they boost engagement AND capture leads",
+          "Create a free sample product (mini template, checklist) and give it away for an email",
+          "Link your store in bio — not Linktree, your actual store URL",
+          "Post consistently for 30 days before judging results — the algorithm needs data",
+          "Engage with your niche: comment on 10 posts/day from potential buyers",
+        ],
+        cta: {
+          heading: "Turn Instagram followers into buyers",
+          body: "CreatorOS gives you a branded store, checkout, and email list behind one link. Sell templates, collect emails, and keep more of every sale — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
+  {
+    slug: "creator-economy-trends-2026",
+    title: "Creator Economy Trends 2026: What's Changing and How to Adapt",
+    description:
+      "The biggest creator economy trends in 2026. AI tools, owned audiences, platform shifts, and what UK and US creators need to do to stay ahead.",
+    date: "2026-11-28",
+    readingMinutes: 7,
+    tag: "Strategy",
+    related: "/all-in-one-creator-platform",
+    sections: [
+      {
+        paragraphs: [
+          "The creator economy keeps growing, but the rules are changing fast. Platforms are shifting, AI is reshaping content creation, and creators who own their audience are pulling ahead of those who don't.",
+          "This guide covers the biggest trends shaping the creator economy in 2026 and what UK and US creators need to do to adapt.",
+        ],
+      },
+      {
+        heading: "Trend 1: Owned audiences over platform audiences",
+        paragraphs: [
+          "The biggest shift in 2026 is the move from platform-dependent to platform-independent creators. Creators who built their entire business on Instagram or TikTok are realising that algorithm changes can wipe out their reach overnight.",
+        ],
+        bullets: [
+          "An email list gives you a channel you control when an algorithm or account changes",
+          "Owned audiences (email + store) make repeat launches possible without paying a marketplace fee each time",
+          "Substack, Beehiiv, and newsletter-first creators are the fastest-growing segment",
+          "The 'rented land' problem: if your audience lives on Instagram, Instagram owns the relationship",
+        ],
+        links: [
+          { label: "How to build an email list you actually own", href: "/blog/build-an-email-list-you-own" },
+        ],
+      },
+      {
+        heading: "Trend 2: AI as a co-creator, not a replacement",
+        paragraphs: [
+          "AI tools are not replacing creators — they are making creators faster. The creators winning in 2026 use AI for ideation, drafting, and editing, but keep their voice and personality front and centre.",
+        ],
+        bullets: [
+          "AI writing assistants: drafting blog posts, email newsletters, social captions",
+          "AI video tools: auto-captions, thumbnail generation, clip repurposing",
+          "AI analytics: predicting which content will perform, optimising posting times",
+          "AI strategy coaches: personalised advice based on your analytics (like CreatorOS AI Coach)",
+          "The risk: over-reliance on AI produces generic content. The winners use AI to amplify their unique voice.",
+        ],
+      },
+      {
+        heading: "Trend 3: Digital products over sponsorships",
+        paragraphs: [
+          "Sponsorship revenue is declining as brands cut budgets. Creators are shifting to digital products (templates, courses, ebooks, presets) as their primary revenue source because the margins are 90%+ and they own the customer.",
+        ],
+        bullets: [
+          "Digital products keep more margin than sponsorship-dependent income because you own the customer and the delivery",
+          "Templates (Notion, Canva) are the fastest-growing category",
+          "Courses are shifting from $500+ flagship courses to $15-49 micro-courses",
+          "Bundles can outperform singles by packaging related products into one outcome",
+          "Subscription models (monthly template drops) are replacing one-time sales",
+        ],
+        links: [
+          { label: "How to sell digital products in the US", href: "/blog/how-to-sell-digital-products-us" },
+          { label: "How to sell digital products in the UK", href: "/blog/how-to-sell-digital-products-uk" },
+        ],
+      },
+      {
+        heading: "Trend 4: All-in-one platforms over tool stacks",
+        paragraphs: [
+          "Creators are tired of paying for 5-9 separate tools and stitching them together. The trend in 2026 is consolidation — one platform for bio, store, courses, bookings, email, and analytics.",
+        ],
+        bullets: [
+          "Average creator spends $150-300/month on tools (Linktree + Gumroad + Calendly + Mailchimp + Kajabi)",
+          "All-in-one platforms reduce this to $0-49/month",
+          "Time saved: 5-10 hours/week of admin and tool-switching",
+          "Better data: one dashboard for all metrics, not 5 separate analytics pages",
+          "CreatorOS, Stan Store, and Beacons are leading the consolidation trend",
+        ],
+        links: [
+          { label: "Link-in-bio vs a full creator platform", href: "/blog/link-in-bio-vs-creator-os" },
+          { label: "Best link-in-bio tools for creators 2026", href: "/blog/best-link-in-bio-tools-2026" },
+        ],
+      },
+      {
+        heading: "Trend 5: Short-form video as the primary discovery channel",
+        paragraphs: [
+          "TikTok, Instagram Reels, and YouTube Shorts are the top discovery channels for creators in 2026. Long-form content (blogs, YouTube videos) is for conversion, not discovery.",
+        ],
+        bullets: [
+          "Short-form video drives 60-80% of new audience discovery for solo creators",
+          "TikTok algorithm is the most generous — new accounts can go viral with 0 followers",
+          "YouTube Shorts now has 70 billion daily views (up from 50 billion in 2025)",
+          "Instagram Reels reach non-followers 3-5x more than feed posts",
+          "Strategy: short-form for discovery, long-form/blog for conversion, email for retention",
+        ],
+        links: [
+          { label: "How to sell digital products on TikTok", href: "/blog/how-to-sell-digital-products-on-tiktok" },
+          { label: "How to sell digital products on Instagram", href: "/blog/how-to-sell-digital-products-on-instagram" },
+        ],
+        cta: {
+          heading: "Build your creator business for 2026",
+          body: "CreatorOS puts your bio, store, courses, bookings, email, and analytics in one workspace. Own your audience, keep your revenue, and adapt to the trends that matter. Free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
 ];
  
 export function getPost(slug: string): BlogPost | undefined {

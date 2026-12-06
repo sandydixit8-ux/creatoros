@@ -53,6 +53,14 @@ export const metadata: Metadata = {
     title: "CreatorOS — Create. Grow. Sell. Automate.",
     description,
   },
+  alternates: {
+    canonical: "/",
+    languages: {
+      "en-GB": "/",
+      "en-US": "/",
+      "x-default": "/",
+    },
+  },
   robots: {
     index: true,
     follow: true,
