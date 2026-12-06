@@ -272,3 +272,16 @@ If a probe fails, do not leave the old build half-replaced — see `docs/ROLLBAC
   home guides section + Blog nav present, `/blog` and post pages 200 with nav and related links,
   `/pricing` canonical, `/auth/login` noindex, `/sw.js` 200, no `x-powered-by`, robots blocks
   `/auth/`, sitemap 32 URLs (21 posts + `/blog`).
+
+- **2 blog posts + home hreflang release (6 Dec 2026):** archive SHA256
+  C7C99F3648DCBC5E3886238C984A229209BCC47F20365DDEBBBA84B53468A28E, BUILD_ID
+  7VV-Qn1eQiu1I7PnS9R6l. Marketing-only, no migrations. Publishes two drafted US/UK guides:
+  /blog/how-to-sell-digital-products-on-instagram and /blog/creator-economy-trends-2026
+  (unsourced numeric claims removed; dates kept as drafted 2026-11-28). Adds en-GB/en-US/x-default
+  alternates on the home page metadata. Also adds the -budget earning/outreach plan and tracker
+  (marketing/outreach/earning-no-ads-week-2026-12-06.*) plus video prompt/production docs. The
+  owner's in-progress SEO files remain dirty in the working tree (src/app/blog/[slug]/page.tsx
+  hreflang/canonical tweak not included in this deploy). DB unchanged: contacts=3, orders=0.
+  Snapshots: ~/app-pre-20261206T083707.tar.gz, ~/env-backup-20261206T083707,
+  DB creatoros.db.snapshot-2026-12-06T08-37-07. Live probes green: health ok, BUILD_ID baked,
+  both new posts 200, sitemap contains both (23 blog URLs), home nav present.
