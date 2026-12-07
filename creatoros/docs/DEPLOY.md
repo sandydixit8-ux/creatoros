@@ -285,3 +285,17 @@ If a probe fails, do not leave the old build half-replaced — see `docs/ROLLBAC
   Snapshots: ~/app-pre-20261206T083707.tar.gz, ~/env-backup-20261206T083707,
   DB creatoros.db.snapshot-2026-12-06T08-37-07. Live probes green: health ok, BUILD_ID baked,
   both new posts 200, sitemap contains both (23 blog URLs), home nav present.
+
+- **GSC CTR/meta fix + blog hreflang deploy (7 Dec 2026):** archive SHA256
+  EFAA5F4B47B7172C55A2241AB8A6708347CEC9D00AE3D82AAF6650CDDCE46156, BUILD_ID
+  8hSrwrVLKUAmQ43gfR_6I. Marketing-only, no migrations. CTR fixes from GSC query report
+  (8 Nov–5 Dec): stripe-vs-paypal-for-creators retitled/described for "Stripe vs PayPal fees"
+  intent (real fee math kept); how-to-sell-notion-templates description front-loaded to exact query;
+  payhip-vs-gumroad-vs-beacons-vs-creatoros retitled for Beacons/Gumroad/Payhip pairings + fees/ownership.
+  Home metadata updated to factual "AI growth coach" wording (matches on-site AI Strategy Coach) for
+  brand+AI queries. Added en-GB/en-US/x-default hreflang alternates on blog post pages
+  (src/app/blog/[slug]/page.tsx; included after a first deploy missed this dirty file). DB unchanged:
+  contacts=3, orders=0. Pre-snapshots (from first deploy pass): ~/app-pre-20261207T051341.tar.gz,
+  ~/env-backup-20261207T051341, DB creatoros.db.snapshot-2026-12-07T05-13-41 / deploy snapshot
+  creatoros.db.snapshot-2026-12-07T05-18-16. Live probes green: health ok, new titles/meta live,
+  blog hreflang present.
