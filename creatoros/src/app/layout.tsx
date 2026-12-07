@@ -14,12 +14,12 @@ import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registra
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
 
 const description =
-  "The all-in-one creator & business monetization operating system: link-in-bio store, booking, courses, analytics, AI growth coach, email and more.";
+  "CreatorOS is the all-in-one creator platform with link-in-bio, digital product store, bookings, courses, analytics, and an AI growth coach. Built for UK and US creators.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "CreatorOS — Create. Grow. Sell. Automate. All in One Place.",
+    default: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
     template: "%s | CreatorOS",
   },
   description,
@@ -45,12 +45,12 @@ export const metadata: Metadata = {
     url: SITE_URL,
     siteName: "CreatorOS",
     locale: "en_US",
-    title: "CreatorOS — Create. Grow. Sell. Automate.",
+    title: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
     description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "CreatorOS — Create. Grow. Sell. Automate.",
+    title: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
     description,
   },
   alternates: {

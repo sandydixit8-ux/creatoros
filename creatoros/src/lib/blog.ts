@@ -450,9 +450,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "payhip-vs-gumroad-vs-beacons-vs-creatoros",
-    title: "Payhip vs Gumroad vs Beacons vs CreatorOS: Which is Best for UK Creators?",
+    title: "Beacons vs Gumroad vs Payhip vs CreatorOS (UK Fees & Features, 2026)",
     description:
-      "Direct comparison of Payhip, Gumroad, Beacons and CreatorOS for UK creators selling digital products. Fees, ownership, features, and which one wins.",
+      "Beacons vs Gumroad vs Payhip vs CreatorOS for UK creators: compare fees, what you keep, ownership, and features to pick the best platform to sell digital products.",
     date: "2026-10-23",
     readingMinutes: 7,
     tag: "Tools",
@@ -1198,7 +1198,7 @@ export const BLOG_POSTS: BlogPost[] = [
     slug: "how-to-sell-notion-templates",
     title: "How to Sell Notion Templates (UK & US Guide 2026)",
     description:
-      "A step-by-step guide to selling Notion templates in the UK and US. What to build, how to price, where to sell, and how to get your first 10 buyers without ads.",
+      "How to sell Notion templates in the UK and US: what to build, how to price them, where to sell, and how to get your first 10 buyers without ads.",
     date: "2026-11-20",
     readingMinutes: 8,
     tag: "Strategy",
@@ -1564,9 +1564,9 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     slug: "stripe-vs-paypal-for-creators",
-    title: "Stripe vs PayPal for Creators: Which Should You Use in 2026?",
+    title: "Stripe vs PayPal Fees for Creators (US & UK, 2026)",
     description:
-      "Stripe charges 2.9% + 30¢. PayPal charges 3.49% + 49¢. Here is what that means on a real $20 sale, and which one is better for US and UK creators selling digital products.",
+      "Stripe vs PayPal fees compared for creators: 2.9% + 30¢ vs 3.49% + 49¢ on a real $20 sale. See what you keep, payout differences, and which is better for US and UK digital products.",
     date: "2026-11-25",
     readingMinutes: 6,
     tag: "Tools",
