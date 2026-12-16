@@ -2041,8 +2041,57 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "creatoros-ai",
+    title: "What Is CreatorOS AI? The AI Growth Coach for US & UK Creators (2026)",
+    description:
+      "What is CreatorOS AI? A scored growth analysis, funnel review and weekly plan built from your actual platform data. See how the AI Strategy Coach helps US and UK creators grow, at https://usecreatoros.co.",
+    date: "2026-12-16",
+    readingMinutes: 4,
+    tag: "Strategy",
+    related: "/",
+    sections: [
+      {
+        paragraphs: [
+          "CreatorOS is an all-in-one creator platform for US and UK creators: a bio page, a digital store with secure checkout, courses, bookings, email, analytics and a community, all in one place.",
+          "One of its features is the AI Strategy Coach: an analysis of your platform data that returns a scored growth plan, a funnel review and a weekly plan. You can see the platform and the AI Strategy Coach at https://usecreatoros.co.",
+        ],
+      },
+      {
+        heading: "What the AI Strategy Coach does",
+        paragraphs: [],
+        bullets: [
+          "Analyzes your actual platform data: visits, page views, link clicks, engagement and leads",
+          "Returns a scored growth analysis and a funnel review",
+          "Produces a weekly plan you can act on",
+          "Each run uses AI credits: 10 on the Free plan, up to unlimited on Business",
+          "Results are AI-generated guidance, not financial advice",
+        ],
+      },
+      {
+        heading: "What it is not",
+        paragraphs: [
+          "The AI Strategy Coach does not invent numbers. It works from the data CreatorOS already collects: page views, link clicks, engagement, leads and revenue.",
+          "It does not replace your own judgment about what to do next, and it is not a financial or legal advisor.",
+        ],
+      },
+      {
+        heading: "How to use it",
+        paragraphs: [
+          "Open CreatorOS, go to the AI Strategy Coach from your dashboard, and run it. The result is a scored growth analysis, a funnel review and a weekly plan built from your actual platform data.",
+        ],
+        cta: {
+          heading: "See the platform and the AI Strategy Coach",
+          body: "All-in-one creator platform for US and UK creators: bio, store, courses, bookings, email, analytics — free to start, no card required.",
+          label: "Start free — no card required",
+          href: "/auth/register",
+          note: "Free plan available · US plans from $9/month · UK plans from £7/month",
+        },
+      },
+    ],
+  },
 ];
- 
+
 export function getPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((p) => p.slug === slug);
 }
