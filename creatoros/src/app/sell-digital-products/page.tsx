@@ -3,19 +3,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/sell-digital-products", {
   title: "How to Sell Digital Products as a Creator — Store, Checkout & Receipts",
   description:
     "Sell digital products without a developer. CreatorOS gives creators a hosted store, secure checkout, instant receipts and the analytics to see what sells — all connected to your bio page. Start free.",
-  alternates: { canonical: "/sell-digital-products" },
-  openGraph: {
-    title: "Sell Digital Products as a Creator — CreatorOS",
-    description:
-      "A hosted store for creators: upload a product, share one link, get paid. Secure checkout and instant receipts included.",
-    url: "/sell-digital-products",
-  },
-};
+  ogTitle: "Sell Digital Products as a Creator — CreatorOS",
+  ogDescription:
+    "A hosted store for creators: upload a product, share one link, get paid. Secure checkout and instant receipts included.",
+});
 
 const STEPS = [
   { title: "Create your free account", desc: "No card required. Your workspace and bio page are ready in minutes." },

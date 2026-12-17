@@ -1,79 +1,58 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { BLOG_POSTS } from "@/lib/blog";
+import { localizedPath } from "@/lib/i18n/seo";
+
+// Only these paths have real /es and /fr routes. Blog posts are English-only
+// in Phase 1, so no /es/blog or /fr/blog entries are emitted (they would not
+// resolve and would be broken URLs in the sitemap).
+const LOCALIZED_PATHS = [
+  "/",
+  "/pricing",
+  "/all-in-one-creator-platform",
+  "/linktree-alternative",
+  "/kajabi-alternative",
+  "/sell-digital-products",
+  "/creator-booking",
+  "/podcast-monetization",
+  "/coach-booking",
+  "/etsy-fee-calculator",
+] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  // Legal/contact pages are noindex drafts pending counsel review; they must
-  // not be advertised here.
   const posts: MetadataRoute.Sitemap = BLOG_POSTS.map((p) => ({
     url: `${SITE_URL}/blog/${p.slug}`,
     lastModified: new Date(p.date),
     changeFrequency: "monthly",
     priority: 0.6,
   }));
-  const base: MetadataRoute.Sitemap = [
+
+  const english: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
-    {
-      url: `${SITE_URL}/all-in-one-creator-platform`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/linktree-alternative`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/kajabi-alternative`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/sell-digital-products`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/creator-booking`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/podcast-monetization`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${SITE_URL}/coach-booking`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    // Free tool, deliberately above the blog: it is the page most likely to
-    // earn links, and it feeds the UK fee posts.
-    {
-      url: `${SITE_URL}/etsy-fee-calculator`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
+    { url: `${SITE_URL}/all-in-one-creator-platform`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/linktree-alternative`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/kajabi-alternative`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/sell-digital-products`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/creator-booking`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/podcast-monetization`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${SITE_URL}/coach-booking`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    // Free tool, deliberately above the blog: most likely to earn links.
+    { url: `${SITE_URL}/etsy-fee-calculator`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     ...posts,
   ];
 
-  // Mirror every English URL under the /es and /fr prefixes so localized
-  // pages are discoverable in each locale's sitemap.
-  return base.flatMap((entry) => [
-    entry,
-    { ...entry, url: entry.url.replace(SITE_URL, `${SITE_URL}/es`) },
-    { ...entry, url: entry.url.replace(SITE_URL, `${SITE_URL}/fr`) },
-  ]);
+  // Mirrors only for paths that actually have /es and /fr pages.
+  const localized = LOCALIZED_PATHS.flatMap((path) =>
+    (["es", "fr"] as const).map((locale) => ({
+      url: `${SITE_URL}${localizedPath(locale, path)}`,
+      lastModified: now,
+      changeFrequency: path === "/" ? ("weekly" as const) : ("monthly" as const),
+      priority: path === "/" ? 1 : 0.7,
+    }))
+  );
+
+  return [...english, ...localized];
 }

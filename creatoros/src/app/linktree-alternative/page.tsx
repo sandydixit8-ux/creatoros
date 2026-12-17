@@ -3,19 +3,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/linktree-alternative", {
   title: "Linktree Alternative for Creators — Sell, Book and Email in One Place",
   description:
     "Looking for a Linktree alternative? CreatorOS replaces your link-in-bio, store, courses, bookings, email and analytics with one all-in-one creator platform. Start free — no card required.",
-  alternates: { canonical: "/linktree-alternative" },
-  openGraph: {
-    title: "Linktree Alternative for Creators — CreatorOS",
-    description:
-      "One link for your bio, products, courses and bookings — plus the analytics to see what converts. Start free.",
-    url: "/linktree-alternative",
-  },
-};
+  ogTitle: "Linktree Alternative for Creators — CreatorOS",
+  ogDescription:
+    "One link for your bio, products, courses and bookings — plus the analytics to see what converts. Start free.",
+});
 
 const COMPARISON = [
   { feature: "Link-in-bio page", key: "cmp.linkInBio", linktree: "Yes", creatoros: "Yes" },

@@ -3,19 +3,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/podcast-monetization", {
   title: "Podcast Monetization for Creators — Memberships, Products & Bookings",
   description:
     "Turn podcast listeners into paying customers. CreatorOS gives podcasters memberships, a digital store, bookings, email and analytics in one branded page — free to start, no card required.",
-  alternates: { canonical: "/podcast-monetization" },
-  openGraph: {
-    title: "Podcast Monetization for Creators — CreatorOS",
-    description:
-      "Memberships, digital products, bookings, email and analytics for podcasters — in one platform.",
-    url: "/podcast-monetization",
-  },
-};
+  ogTitle: "Podcast Monetization for Creators — CreatorOS",
+  ogDescription:
+    "Memberships, digital products, bookings, email and analytics for podcasters — in one platform.",
+});
 
 const STREAMS = [
   { title: "Paid memberships", body: "Give superfans a bonus feed, early episodes or a private community for a recurring fee." },

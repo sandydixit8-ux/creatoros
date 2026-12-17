@@ -6,12 +6,12 @@ import { Faq } from "@/components/marketing/faq";
 import { PLAN_META, planPriceDisplay } from "@/lib/plans-meta";
 import { visitorCountry } from "@/lib/geo";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
-  title: "Pricing",
+export const metadata = localizedMetadata("en", "/pricing", {
+  title: "Pricing — CreatorOS",
   description: "Simple, transparent pricing for creators. Start free, upgrade when you grow. Cancel anytime.",
-  alternates: { canonical: "/pricing" },
-};
+});
 
 export default async function PricingPage() {
   const country = await visitorCountry();

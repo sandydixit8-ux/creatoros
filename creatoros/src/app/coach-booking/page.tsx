@@ -3,19 +3,15 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/coach-booking", {
   title: "Online Booking for Coaches & Consultants — CreatorOS",
   description:
     "Take paid bookings as a coach or consultant without juggling a scheduler and a payment link. CreatorOS shows your availability, takes payment at booking and sends reminders — free to start, no card required.",
-  alternates: { canonical: "/coach-booking" },
-  openGraph: {
-    title: "Online Booking for Coaches & Consultants — CreatorOS",
-    description:
-      "Availability, paid bookings, reminders and your store — in one branded page.",
-    url: "/coach-booking",
-  },
-};
+  ogTitle: "Online Booking for Coaches & Consultants — CreatorOS",
+  ogDescription: "Availability, paid bookings, reminders and your store — in one branded page.",
+});
 
 const FLOW = [
   { title: "Show real availability", body: "Publish your open slots and let clients pick a time in their own time zone." },

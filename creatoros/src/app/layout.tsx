@@ -56,16 +56,8 @@ export const metadata: Metadata = {
     title: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
     description,
   },
-  alternates: {
-    canonical: "/",
-    languages: {
-      "en-GB": "/",
-      "en-US": "/",
-      es: "/",
-      fr: "/",
-      "x-default": "/",
-    },
-  },
+  // Localized canonical/hreflang are set per page (see src/lib/i18n/seo.ts).
+  // Keeping them here would emit a second, conflicting set of <link> tags.
   robots: {
     index: true,
     follow: true,

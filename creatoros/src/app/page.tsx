@@ -26,15 +26,19 @@ import { PLAN_META, planPriceDisplay } from "@/lib/plans-meta";
 import { visitorCountry } from "@/lib/geo";
 import { sortedPosts } from "@/lib/blog";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
 // Three most recent guides. Keeping this tied to the blog data means the home
 // page cannot advertise a post that no longer exists, and new content gets an
 // internal link from the highest-authority page on the site automatically.
 const LATEST_GUIDES = sortedPosts().slice(0, 3);
 
-export const metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata = localizedMetadata("en", "/", {
+  title: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
+  description:
+    "CreatorOS is the all-in-one creator platform with link-in-bio, digital product store, bookings, courses, analytics, and an AI growth coach. Built for UK and US creators.",
+  ogTitle: "CreatorOS — Create. Grow. Sell. Automate.",
+});
 
 const TRUST = [
   { text: "9 modules in one workspace" },

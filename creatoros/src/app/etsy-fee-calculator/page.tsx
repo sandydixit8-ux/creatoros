@@ -6,19 +6,16 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import EtsyFeeCalculator from "@/components/tools/etsy-fee-calculator";
 import { SITE_URL } from "@/lib/constants";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = localizedMetadata("en", "/etsy-fee-calculator", {
   title: "Etsy Fee Calculator UK & US (2026) — What You Actually Keep",
   description:
     "Free Etsy fee calculator for UK and US sellers. See the listing fee, 6.5% transaction fee, payment processing, the UK Regulatory Operating Fee and Offsite Ads taken from any sale, plus what you keep per order and per month.",
-  alternates: { canonical: "/etsy-fee-calculator" },
-  openGraph: {
-    title: "Etsy Fee Calculator UK & US (2026)",
-    description:
-      "Work out exactly what Etsy takes from a sale: listing fee, transaction fee, processing and Offsite Ads — in pounds or dollars.",
-    url: "/etsy-fee-calculator",
-  },
-};
+  ogTitle: "Etsy Fee Calculator UK & US (2026)",
+  ogDescription:
+    "Work out exactly what Etsy takes from a sale: listing fee, transaction fee, processing and Offsite Ads — in pounds or dollars.",
+});
 
 const FAQ = [
   {

@@ -3,19 +3,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/kajabi-alternative", {
   title: "Kajabi Alternative for Creators — Courses, Store & Email in One Place",
   description:
     "A simpler, more affordable Kajabi alternative. CreatorOS gives creators courses, a digital store, bookings, email, community and analytics in one workspace — free to start, no card required.",
-  alternates: { canonical: "/kajabi-alternative" },
-  openGraph: {
-    title: "Kajabi Alternative for Creators — CreatorOS",
-    description:
-      "Courses, store, bookings, email and analytics in one platform. Start free and upgrade when you grow.",
-    url: "/kajabi-alternative",
-  },
-};
+  ogTitle: "Kajabi Alternative for Creators — CreatorOS",
+  ogDescription:
+    "Courses, store, bookings, email and analytics in one platform. Start free and upgrade when you grow.",
+});
 
 const COMPARISON = [
   { feature: "Online courses", key: "cmp.courses", kajabi: "Yes", creatoros: "Yes" },

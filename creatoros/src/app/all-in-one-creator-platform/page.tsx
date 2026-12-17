@@ -3,19 +3,16 @@ import { ArrowRight, BarChart3, CalendarCheck, GraduationCap, Link2, Mail, Messa
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/all-in-one-creator-platform", {
   title: "All-in-One Creator Platform — Bio, Store, Courses, Bookings & Email",
   description:
     "CreatorOS is the all-in-one creator platform: link-in-bio, digital store, courses, bookings, email, community and analytics in one workspace. Built for creators, coaches and consultants. Start free.",
-  alternates: { canonical: "/all-in-one-creator-platform" },
-  openGraph: {
-    title: "All-in-One Creator Platform — CreatorOS",
-    description:
-      "Everything a creator business needs in one workspace: bio page, store, courses, bookings, email and analytics. Start free.",
-    url: "/all-in-one-creator-platform",
-  },
-};
+  ogTitle: "All-in-One Creator Platform — CreatorOS",
+  ogDescription:
+    "Everything a creator business needs in one workspace: bio page, store, courses, bookings, email and analytics. Start free.",
+});
 
 const MODULES = [
   { icon: Link2, title: "Bio pages", desc: "A mobile-optimized link-in-bio store for links, products, courses, bookings and email capture." },

@@ -3,19 +3,16 @@ import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getT } from "@/lib/i18n/server";
+import { localizedMetadata } from "@/lib/i18n/seo";
 
-export const metadata = {
+export const metadata = localizedMetadata("en", "/creator-booking", {
   title: "Booking System for Creators & Coaches — Timezone-Aware Scheduling",
   description:
     "Take calls and sessions without paying for a separate scheduler. CreatorOS includes timezone-aware bookings, availability and request management — connected to your bio page, store and email. Start free.",
-  alternates: { canonical: "/creator-booking" },
-  openGraph: {
-    title: "Booking System for Creators & Coaches — CreatorOS",
-    description:
-      "Timezone-aware bookings built into your creator platform. Share one link, manage requests and get paid.",
-    url: "/creator-booking",
-  },
-};
+  ogTitle: "Booking System for Creators & Coaches — CreatorOS",
+  ogDescription:
+    "Timezone-aware bookings built into your creator platform. Share one link, manage requests and get paid.",
+});
 
 const FEATURES = [
   { title: "Timezone-aware availability", desc: "Clients see open slots in their own timezone, so no more back-and-forth messages." },
