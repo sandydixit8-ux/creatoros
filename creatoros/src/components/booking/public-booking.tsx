@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { SITE_URL } from "@/lib/constants";
 import { formatPrice } from "@/lib/money";
+import { useTranslation } from "@/lib/i18n/useTranslation";
+import { toolUi } from "@/lib/i18n/tools-ui";
 
 export interface PublicBookingService {
   id: string;
@@ -37,6 +39,8 @@ export function PublicBookingClient(props: {
   creatorName: string;
 }) {
   const { username, service } = props;
+  const { locale } = useTranslation();
+  const t = (key: string) => (toolUi[locale] as Record<string, string>)[key] ?? (toolUi.en as Record<string, string>)[key] ?? key;
   const requestorTz = useMemo(() => guessTimezone(), []);
   const [dates, setDates] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
@@ -141,17 +145,19 @@ export function PublicBookingClient(props: {
     <div className="min-h-dvh bg-navy-50/50 px-4 py-10">
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-navy-950">Book with {props.creatorName}</h1>
+          <h1 className="text-2xl font-bold text-navy-950">
+            {t("book.bookWith")} {props.creatorName}
+          </h1>
           <p className="mt-1 text-sm text-navy-600">
             {service.name} · {service.durationMin} min
-            {service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : " · Free"}
+            {service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : ` · ${t("book.free")}`}
           </p>
         </div>
 
         <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           {/* Calendar */}
           <div className="card p-4 sm:p-5">
-            <h2 className="mb-4 text-sm font-semibold text-navy-800">1. Pick a date</h2>
+            <h2 className="mb-4 text-sm font-semibold text-navy-800">{t("book.pickDate")}</h2>
             {loading ? (
               <div className="flex h-40 items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-brand-500" /></div>
             ) : (
@@ -180,13 +186,13 @@ export function PublicBookingClient(props: {
           {/* Slots + form */}
           <div className="space-y-4">
             <div className="card p-4 sm:p-5">
-              <h2 className="mb-3 text-sm font-semibold text-navy-800">2. Choose a time</h2>
+              <h2 className="mb-3 text-sm font-semibold text-navy-800">{t("book.chooseTime")}</h2>
               {!selectedDate ? (
-                <p className="py-6 text-center text-sm text-navy-600">Select a date first.</p>
+                <p className="py-6 text-center text-sm text-navy-600">{t("book.selectFirst")}</p>
               ) : loadingSlots ? (
                 <div className="flex h-24 items-center justify-center"><Loader2 className="h-5 w-5 animate-spin text-brand-500" /></div>
               ) : slots.length === 0 ? (
-                <p className="py-6 text-center text-sm text-navy-600">No open slots on this day.</p>
+                <p className="py-6 text-center text-sm text-navy-600">{t("book.noSlots")}</p>
               ) : (
                 <div className="grid grid-cols-2 gap-2">
                   {slots.map((s) => (
@@ -207,12 +213,12 @@ export function PublicBookingClient(props: {
 
             {activeSlot && (
               <form onSubmit={book} className="card p-4 sm:p-5" aria-busy={state === "loading"}>
-                <h2 className="mb-3 text-sm font-semibold text-navy-800">3. Your details</h2>
+                <h2 className="mb-3 text-sm font-semibold text-navy-800">{t("book.yourDetails")}</h2>
                 <div className="space-y-3">
                   <input
                     className="input"
-                    placeholder="Your name"
-                    aria-label="Your name"
+                    placeholder={t("book.yourName")}
+                    aria-label={t("book.yourName")}
                     autoComplete="name"
                     required
                     disabled={state === "loading"}
@@ -221,8 +227,8 @@ export function PublicBookingClient(props: {
                   />
                   <input
                     className="input"
-                    placeholder="Email for confirmation"
-                    aria-label="Email for confirmation"
+                    placeholder={t("book.emailConfirm")}
+                    aria-label={t("book.emailConfirm")}
                     type="email"
                     inputMode="email"
                     autoComplete="email"
@@ -233,8 +239,8 @@ export function PublicBookingClient(props: {
                   />
                   <textarea
                     className="input min-h-[64px]"
-                    placeholder="Anything to prep for the call? (optional)"
-                    aria-label="Notes for the call (optional)"
+                    placeholder={t("book.notes")}
+                    aria-label={t("book.notes")}
                     disabled={state === "loading"}
                     value={form.notes}
                     onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
@@ -246,7 +252,7 @@ export function PublicBookingClient(props: {
                   )}
                   <button type="submit" disabled={state === "loading"} className="btn-primary w-full py-2.5">
                     {state === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                    {state === "loading" ? "Booking…" : `Confirm booking${service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : ""}`}
+                    {state === "loading" ? t("book.booking") : `${t("book.confirm")}${service.priceCents > 0 ? ` · ${formatPrice(service.priceCents, service.currency)}` : ""}`}
                   </button>
                 </div>
               </form>
@@ -254,7 +260,7 @@ export function PublicBookingClient(props: {
           </div>
         </div>
         <p className="mt-6 text-center text-xs text-navy-600">
-          Shown in your timezone ({requestorTz}). You&apos;ll get a confirmation email.
+          {t("book.timezone")} ({requestorTz}). {t("book.confirmEmail")}
         </p>
       </div>
     </div>
