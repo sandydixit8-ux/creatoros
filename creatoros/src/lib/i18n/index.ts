@@ -4,13 +4,19 @@ import { LOCALES, type Locale } from "./locales";
 import { messages as enMessages } from "./messages/en";
 import { messages as esMessages } from "./messages/es";
 import { messages as frMessages } from "./messages/fr";
+import { landing as enLanding } from "./messages/landing-en";
+import { landing as esLanding } from "./messages/landing-es";
+import { landing as frLanding } from "./messages/landing-fr";
+import { comparison as enComparison } from "./messages/comparison-en";
+import { comparison as esComparison } from "./messages/comparison-es";
+import { comparison as frComparison } from "./messages/comparison-fr";
 
 type Dict = Record<string, string>;
 
 const DICTS: Record<Locale, Dict> = {
-  en: { ...enMessages },
-  es: { ...esMessages },
-  fr: { ...frMessages },
+  en: { ...enMessages, ...enLanding, ...enComparison },
+  es: { ...esMessages, ...esLanding, ...esComparison },
+  fr: { ...frMessages, ...frLanding, ...frComparison },
 };
 
 /** All locales (useful for tests). */

@@ -1,0 +1,15 @@
+export const comparison = {
+  "cmp.linkInBio": "Página de perfil",
+  "cmp.sellDigital": "Vender productos digitales",
+  "cmp.courses": "Cursos online",
+  "cmp.bookings": "Reservas y calendario",
+  "cmp.email": "Listas y campañas de email",
+  "cmp.leadsCrm": "CRM de leads",
+  "cmp.analytics": "Analíticas propias",
+  "cmp.community": "Comunidad",
+  "cmp.aiCoach": "Coach de crecimiento IA",
+  "cmp.freePlan": "Plan gratuito",
+  "cmp.digitalStore": "Tienda de productos digitales",
+  "cmp.creatorosCol": "CreatorOS",
+  "cmp.typicalCourse": "Plataforma de cursos típica",
+} as const;

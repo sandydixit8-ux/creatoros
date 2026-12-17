@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, BarChart3, CalendarCheck, GraduationCap, Link2, Mail, MessagesSquare, ShoppingBag, Sparkles, Users } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "All-in-One Creator Platform — Bio, Store, Courses, Bookings & Email",
@@ -28,7 +29,8 @@ const MODULES = [
   { icon: Sparkles, title: "AI growth coach", desc: "A scored growth plan built from your actual platform data." },
 ];
 
-export default function AllInOneCreatorPlatformPage() {
+export default async function AllInOneCreatorPlatformPage() {
+  const t = await getT();
   return (
     <div className="min-h-screen bg-night-950 text-ink">
       <SiteHeader nav={[]} />
@@ -40,24 +42,23 @@ export default function AllInOneCreatorPlatformPage() {
           </div>
           <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
             <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-ink-secondary">
-              All-in-one creator platform
+              {t("aio.eyebrow")}
             </p>
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              One platform for everything you create and sell
+              {t("aio.h1")}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-secondary">
-              CreatorOS brings your bio page, store, courses, bookings, email, community and analytics into a single
-              workspace — so you stop stitching tools together and start growing a real business.
+              {t("aio.sub")}
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
-                Start for Free <ArrowRight className="h-4 w-4" aria-hidden />
+                {t("cta.startFree")} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-base font-medium text-ink transition-colors hover:bg-white/10"
               >
-                See Pricing
+                {t("cta.seePricing")}
               </Link>
             </div>
           </div>
@@ -66,16 +67,16 @@ export default function AllInOneCreatorPlatformPage() {
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
-              Every module, one login, one dashboard
+              {t("aio.modulesH")}
             </h2>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {MODULES.map((m) => (
+              {MODULES.map((m, i) => (
                 <div key={m.title} className="rounded-2xl border border-white/10 bg-night-800/60 p-6">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/15 text-brand-300">
                     <m.icon className="h-5 w-5" aria-hidden />
                   </div>
-                  <h3 className="mt-4 font-semibold text-ink">{m.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{m.desc}</p>
+                  <h3 className="mt-4 font-semibold text-ink">{t(`aio.mod${i + 1}t`)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{t(`aio.mod${i + 1}d`)}</p>
                 </div>
               ))}
             </div>
@@ -84,12 +85,12 @@ export default function AllInOneCreatorPlatformPage() {
 
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Start free — no card required.</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("cta.finalStart")}</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-secondary">
-              Set up your workspace in minutes and publish your first creator page today.
+              {t("cta.finalSub")}
             </p>
             <Link href="/auth/register" className="btn-primary mt-8 px-8 py-3 text-base">
-              Create your free account <ArrowRight className="h-4 w-4" aria-hidden />
+              {t("cta.finalAction")} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </section>

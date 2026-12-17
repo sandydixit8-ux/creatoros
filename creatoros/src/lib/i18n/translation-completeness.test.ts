@@ -3,9 +3,20 @@
 // non-English locales for keys that were explicitly translated.
 
 import { describe, it, expect } from "vitest";
-import { messages as en } from "@/lib/i18n/messages/en";
-import { messages as es } from "@/lib/i18n/messages/es";
-import { messages as fr } from "@/lib/i18n/messages/fr";
+import { messages as baseEn } from "@/lib/i18n/messages/en";
+import { messages as baseEs } from "@/lib/i18n/messages/es";
+import { messages as baseFr } from "@/lib/i18n/messages/fr";
+import { landing as enLanding } from "@/lib/i18n/messages/landing-en";
+import { landing as esLanding } from "@/lib/i18n/messages/landing-es";
+import { landing as frLanding } from "@/lib/i18n/messages/landing-fr";
+import { comparison as enComparison } from "@/lib/i18n/messages/comparison-en";
+import { comparison as esComparison } from "@/lib/i18n/messages/comparison-es";
+import { comparison as frComparison } from "@/lib/i18n/messages/comparison-fr";
+
+// Merge all dictionary sources per locale.
+const en = { ...baseEn, ...enLanding, ...enComparison };
+const es = { ...baseEs, ...esLanding, ...esComparison };
+const fr = { ...baseFr, ...frLanding, ...frComparison };
 
 const enKeys = Object.keys(en).sort();
 const esKeys = Object.keys(es).sort();
@@ -26,7 +37,7 @@ describe("translation completeness gate", () => {
     // A key whose es/fr value is byte-identical to en is a placeholder,
     // except for brand names / technical terms that are intentionally shared.
     // Brand/loan words that are spelled the same in all three languages.
-    const allowedIdentical = new Set<string>(["nav.blog", "footer.contact"]);
+    const allowedIdentical = new Set<string>(["nav.blog", "footer.contact", "cmp.creatorosCol", "link.no"]);
     for (const key of enKeys) {
       if (allowedIdentical.has(key)) continue;
       expect((es as Record<string, string>)[key], `es.${key} is English placeholder`).not.toBe(

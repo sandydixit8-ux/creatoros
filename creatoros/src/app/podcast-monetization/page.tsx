@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "Podcast Monetization for Creators — Memberships, Products & Bookings",
@@ -32,7 +33,8 @@ const REASONS = [
   "Start free — no card required — and upgrade only when you grow.",
 ];
 
-export default function PodcastMonetizationPage() {
+export default async function PodcastMonetizationPage() {
+  const t = await getT();
   return (
     <div className="min-h-screen bg-night-950 text-ink">
       <SiteHeader nav={[]} />
@@ -44,14 +46,13 @@ export default function PodcastMonetizationPage() {
           </div>
           <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
             <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-ink-secondary">
-              Podcast monetization
+              {t("pod.eyebrow")}
             </p>
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Monetize your podcast without waiting for a sponsor
+              {t("pod.h1")}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-secondary">
-              CreatorOS turns listeners into customers with memberships, digital products, bookings and email — all on
-              one branded page. Start free, no card required.
+              {t("pod.sub")}
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
@@ -69,12 +70,12 @@ export default function PodcastMonetizationPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Income streams that do not need a sponsor</h2>
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{t("pod.streamsH")}</h2>
             <div className="mt-10 grid gap-5 sm:grid-cols-2">
-              {STREAMS.map((s) => (
+              {STREAMS.map((s, i) => (
                 <div key={s.title} className="rounded-2xl border border-white/10 bg-night-900/40 p-6">
-                  <h3 className="text-lg font-semibold">{s.title}</h3>
-                  <p className="mt-2 text-ink-secondary">{s.body}</p>
+                  <h3 className="text-lg font-semibold">{t(`pod.stream${i + 1}t`)}</h3>
+                  <p className="mt-2 text-ink-secondary">{t(`pod.stream${i + 1}d`)}</p>
                 </div>
               ))}
             </div>
@@ -83,12 +84,12 @@ export default function PodcastMonetizationPage() {
 
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Why podcasters switch to CreatorOS</h2>
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{t("pod.whyH")}</h2>
             <ul className="mx-auto mt-10 max-w-2xl space-y-4">
-              {REASONS.map((r) => (
+              {REASONS.map((r, i) => (
                 <li key={r} className="flex gap-3 text-ink-secondary">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
-                  <span>{r}</span>
+                  <span>{t(`pod.reason${i + 1}`)}</span>
                 </li>
               ))}
             </ul>
@@ -97,12 +98,12 @@ export default function PodcastMonetizationPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Give every episode a destination.</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("pod.finalH")}</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-secondary">
-              Build your podcast page today and start earning from the audience you already have.
+              {t("pod.finalSub")}
             </p>
             <Link href="/auth/register" className="btn-primary mt-8 px-8 py-3 text-base">
-              Create your free account <ArrowRight className="h-4 w-4" aria-hidden />
+              {t("cta.finalAction")} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </section>

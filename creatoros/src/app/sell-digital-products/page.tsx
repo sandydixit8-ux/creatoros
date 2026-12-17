@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "How to Sell Digital Products as a Creator — Store, Checkout & Receipts",
@@ -31,7 +32,8 @@ const WHY = [
   "Start free and upgrade only when your sales grow.",
 ];
 
-export default function SellDigitalProductsPage() {
+export default async function SellDigitalProductsPage() {
+  const t = await getT();
   return (
     <div className="min-h-screen bg-night-950 text-ink">
       <SiteHeader nav={[]} />
@@ -43,24 +45,23 @@ export default function SellDigitalProductsPage() {
           </div>
           <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24">
             <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-ink-secondary">
-              Sell digital products
+              {t("sell.eyebrow")}
             </p>
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Sell digital products as a creator — no developer required
+              {t("sell.h1")}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-secondary">
-              Upload a product, share one link and get paid. CreatorOS handles the store, secure checkout, receipts and
-              analytics so you can focus on creating.
+              {t("sell.sub")}
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
-                Start for Free <ArrowRight className="h-4 w-4" aria-hidden />
+                {t("cta.startFree")} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-base font-medium text-ink transition-colors hover:bg-white/10"
               >
-                See Pricing
+                {t("cta.seePricing")}
               </Link>
             </div>
           </div>
@@ -68,13 +69,13 @@ export default function SellDigitalProductsPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6">
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">From upload to paid in five steps</h2>
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{t("sell.stepsH")}</h2>
             <ol className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {STEPS.map((s, i) => (
                 <li key={s.title} className="rounded-2xl border border-white/10 bg-night-800/60 p-6">
                   <span className="text-sm font-semibold text-brand-300">{String(i + 1).padStart(2, "0")}</span>
-                  <h3 className="mt-2 font-semibold text-ink">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{s.desc}</p>
+                  <h3 className="mt-2 font-semibold text-ink">{t(`sell.step${i + 1}t`)}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{t(`sell.step${i + 1}d`)}</p>
                 </li>
               ))}
             </ol>
@@ -83,12 +84,12 @@ export default function SellDigitalProductsPage() {
 
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
-            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">Why creators sell on CreatorOS</h2>
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">{t("sell.whyH")}</h2>
             <ul className="mx-auto mt-10 max-w-2xl space-y-4">
-              {WHY.map((w) => (
+              {WHY.map((w, i) => (
                 <li key={w} className="flex gap-3 text-ink-secondary">
                   <Check className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" aria-hidden />
-                  <span>{w}</span>
+                  <span>{t(`sell.why${i + 1}`)}</span>
                 </li>
               ))}
             </ul>
@@ -97,12 +98,12 @@ export default function SellDigitalProductsPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Start free — no card required.</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("cta.finalStart")}</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-secondary">
-              List your first digital product today and share it with your audience.
+              {t("sell.finalSub")}
             </p>
             <Link href="/auth/register" className="btn-primary mt-8 px-8 py-3 text-base">
-              Create your free account <ArrowRight className="h-4 w-4" aria-hidden />
+              {t("cta.finalAction")} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </section>

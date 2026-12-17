@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import EtsyFeeCalculator from "@/components/tools/etsy-fee-calculator";
 import { SITE_URL } from "@/lib/constants";
+import { getT } from "@/lib/i18n/server";
 
 export const metadata: Metadata = {
   title: "Etsy Fee Calculator UK & US (2026) — What You Actually Keep",
@@ -50,7 +51,8 @@ const FAQ = [
   },
 ];
 
-export default function EtsyFeeCalculatorPage() {
+export default async function EtsyFeeCalculatorPage() {
+  const t = await getT();
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -86,14 +88,13 @@ export default function EtsyFeeCalculatorPage() {
           </div>
           <div className="relative mx-auto max-w-3xl px-4 pt-16 text-center sm:px-6 sm:pt-20">
             <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm font-medium text-ink-secondary">
-              Free tool · UK &amp; US
+              {t("etsy.eyebrow")}
             </p>
             <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Etsy fee calculator
+              {t("etsy.h1")}
             </h1>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-ink-secondary">
-              Etsy never charges one fee. Enter a price to see the listing fee, the 6.5% transaction fee, payment
-              processing, the UK Regulatory Operating Fee and Offsite Ads — and what actually lands in your account.
+              {t("etsy.sub")}
             </p>
           </div>
         </section>
@@ -104,7 +105,7 @@ export default function EtsyFeeCalculatorPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">How Etsy&apos;s fees stack up</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("etsy.howH")}</h2>
             <div className="mt-6 space-y-4 text-ink-secondary">
               <p className="leading-relaxed">
                 A UK order pays four separate charges. The listing fee is flat and charged every time a listing is
@@ -128,7 +129,7 @@ export default function EtsyFeeCalculatorPage() {
             </div>
 
             <div className="mt-10 rounded-2xl border border-white/10 bg-night-800/60 p-6 sm:p-7">
-              <h2 className="text-lg font-semibold text-ink">Run the numbers for your own shop</h2>
+              <h2 className="text-lg font-semibold text-ink">{t("etsy.runH")}</h2>
               <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 The full UK breakdown, including which fees you can avoid, is in our guide. If you are weighing a move,
                 the fee comparison against Payhip and Gumroad uses the same maths as this calculator.
@@ -157,12 +158,12 @@ export default function EtsyFeeCalculatorPage() {
 
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">Etsy fee questions</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink sm:text-3xl">{t("etsy.faqH")}</h2>
             <dl className="mt-8 space-y-8">
-              {FAQ.map((item) => (
+              {FAQ.map((item, i) => (
                 <div key={item.q}>
-                  <dt className="text-base font-semibold text-ink">{item.q}</dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{item.a}</dd>
+                  <dt className="text-base font-semibold text-ink">{t(`etsy.q${i + 1}`)}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-ink-secondary">{t(`etsy.a${i + 1}`)}</dd>
                 </div>
               ))}
             </dl>
@@ -171,10 +172,9 @@ export default function EtsyFeeCalculatorPage() {
 
         <section className="border-t border-white/10 bg-night-900/60">
           <div className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-            <h2 className="text-2xl font-bold tracking-tight text-ink">Keep more of every sale</h2>
+            <h2 className="text-2xl font-bold tracking-tight text-ink">{t("etsy.finalH")}</h2>
             <p className="mx-auto mt-3 max-w-xl text-ink-secondary">
-              CreatorOS gives you a store, checkout, email list and analytics on your own link — free to start, no card
-              required.
+              {t("etsy.finalSub")}
             </p>
             <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
