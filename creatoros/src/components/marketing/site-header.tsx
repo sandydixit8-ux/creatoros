@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
+import { LanguageSwitcher } from "@/components/language/LanguageSwitcher";
 
 const DEFAULT_NAV = [
   { label: "Features", href: "/#features" },
@@ -59,6 +60,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
+          <LanguageSwitcher />
           <Link href="/auth/login" className="text-sm font-medium text-ink-secondary transition-colors hover:text-ink">
             Sign in
           </Link>
@@ -97,6 +99,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
               </Link>
             ))}
             <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-4">
+              <LanguageSwitcher />
               <Link
                 href="/auth/login"
                 onClick={() => setOpen(false)}

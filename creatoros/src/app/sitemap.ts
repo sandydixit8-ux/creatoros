@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly",
     priority: 0.6,
   }));
-  return [
+  const base: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/pricing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     {
@@ -57,20 +57,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    // Free tool, deliberately above the blog: it is the page most likely to
+    // earn links, and it feeds the UK fee posts.
     {
-      // Free tool, deliberately above the blog: it is the page most likely to
-      // earn links, and it feeds the UK fee posts.
       url: `${SITE_URL}/etsy-fee-calculator`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
     },
-    {
-      url: `${SITE_URL}/blog`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.6,
-    },
+    { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     ...posts,
   ];
+
+  // Mirror every English URL under the /es and /fr prefixes so localized
+  // pages are discoverable in each locale's sitemap.
+  return base.flatMap((entry) => [
+    entry,
+    { ...entry, url: entry.url.replace(SITE_URL, `${SITE_URL}/es`) },
+    { ...entry, url: entry.url.replace(SITE_URL, `${SITE_URL}/fr`) },
+  ]);
 }

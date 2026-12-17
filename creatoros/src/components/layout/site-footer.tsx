@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Facebook, Youtube, Linkedin, Instagram } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
+import { LanguageSwitcher } from "@/components/language/LanguageSwitcher";
 
 export const SOCIALS = [
   { href: "https://www.facebook.com/1299369053270317", label: "Facebook", icon: Facebook },
@@ -53,6 +54,9 @@ export function SiteFooter() {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
               Create. Grow. Sell. Automate. The all-in-one operating system for creator-led businesses.
             </p>
+            <div className="mt-4">
+              <LanguageSwitcher />
+            </div>
             <p className="mt-6 text-xs text-ink-muted">Technology Partner: Ridhyansh Tech Infra Private Limited</p>
 
             <ul className="mt-5 flex items-center gap-3">

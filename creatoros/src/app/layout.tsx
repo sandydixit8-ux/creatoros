@@ -10,6 +10,7 @@ import { SiteViewBeacon } from "@/components/site/site-view-beacon";
 import { UtmCapture } from "@/components/site/utm-capture";
 import { ThirdPartyTags } from "@/components/analytics/third-party-tags";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
+import { LocaleHtmlSync } from "@/components/language/LocaleHtmlSync";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
 
@@ -58,6 +59,8 @@ export const metadata: Metadata = {
     languages: {
       "en-GB": "/",
       "en-US": "/",
+      es: "/",
+      fr: "/",
       "x-default": "/",
     },
   },
@@ -128,6 +131,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className={`${inter.variable} font-sans`}>
+        {/* First-visit locale detection: remember the browser language if the
+            visitor has not chosen one (cookie creatoros_locale). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var l=navigator.language||'en-US';var c=l.slice(0,2).toLowerCase();if(c!=='en'&&c!=='es'&&c!=='fr'){c='en';}document.cookie='creatoros_locale='+c+';path=/;max-age=31536000;samesite=lax';}catch(e){}})();`,
+          }}
+        />
+        <LocaleHtmlSync />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
