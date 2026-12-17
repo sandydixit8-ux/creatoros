@@ -1,16 +1,18 @@
 import { Suspense } from "react";
+import { headers } from "next/headers";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import { SITE_URL } from "@/lib/constants";
 import { PLAN_META } from "@/lib/plans-meta";
-import { SOCIALS } from "@/components/layout/site-footer";
+import { SOCIALS } from "@/components/layout/socials";
 import { ConsentBanner } from "@/components/consent/consent-banner";
 import { SiteViewBeacon } from "@/components/site/site-view-beacon";
 import { UtmCapture } from "@/components/site/utm-capture";
 import { ThirdPartyTags } from "@/components/analytics/third-party-tags";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 import { LocaleHtmlSync } from "@/components/language/LocaleHtmlSync";
+import { isLocale } from "@/lib/i18n/locales";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
 
@@ -127,9 +129,18 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  // Set <html lang> on the server so localized pages are correct in the
+  // initial HTML (proxy.ts sets x-cr-locale from the /es or /fr URL prefix).
+  let htmlLang = "en";
+  try {
+    const headerLang = (await headers()).get("x-cr-locale");
+    if (headerLang && isLocale(headerLang)) htmlLang = headerLang;
+  } catch {
+    // Static generation without a request: English.
+  }
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang={htmlLang} data-scroll-behavior="smooth">
       <body className={`${inter.variable} font-sans`}>
         {/* First-visit locale detection: remember the browser language if the
             visitor has not chosen one (cookie creatoros_locale). */}

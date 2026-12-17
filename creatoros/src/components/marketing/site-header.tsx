@@ -5,16 +5,18 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { LanguageSwitcher } from "@/components/language/LanguageSwitcher";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 const DEFAULT_NAV = [
-  { label: "Features", href: "/#features" },
-  { label: "Product", href: "/#product" },
-  { label: "Pricing", href: "/#pricing" },
-  { label: "Blog", href: "/blog" },
-  { label: "FAQ", href: "/#faq" },
+  { key: "nav.features", href: "/#features" },
+  { key: "nav.product", href: "/#product" },
+  { key: "nav.pricing", href: "/#pricing" },
+  { key: "nav.blog", href: "/blog" },
+  { key: "nav.faq", href: "/#faq" },
 ];
 
-export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string; href: string }> }) {
+export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ key: string; href: string }> }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -53,8 +55,8 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
 
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
           {nav.map((item) => (
-            <Link key={item.label} href={item.href} className="text-sm font-medium text-ink-secondary transition-colors hover:text-ink">
-              {item.label}
+            <Link key={item.href} href={item.href} className="text-sm font-medium text-ink-secondary transition-colors hover:text-ink">
+              {t(item.key)}
             </Link>
           ))}
         </nav>
@@ -62,10 +64,10 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
         <div className="hidden items-center gap-4 md:flex">
           <LanguageSwitcher />
           <Link href="/auth/login" className="text-sm font-medium text-ink-secondary transition-colors hover:text-ink">
-            Sign in
+            {t("cta.signIn")}
           </Link>
           <Link href="/auth/register" className="btn-primary">
-            Start for Free
+            {t("cta.startFree")}
           </Link>
         </div>
 
@@ -90,12 +92,12 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
           <nav aria-label="Mobile" className="flex flex-col gap-1">
             {nav.map((item) => (
               <Link
-                key={item.label}
+                key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
                 className="flex min-h-11 items-center rounded-xl px-3 py-3 text-base font-medium text-ink-secondary transition-colors hover:bg-white/5 hover:text-ink"
               >
-                {item.label}
+                {t(item.key)}
               </Link>
             ))}
             <div className="mt-3 flex flex-col gap-3 border-t border-white/10 pt-4">
@@ -105,10 +107,10 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ label: string;
                 onClick={() => setOpen(false)}
                 className="btn-secondary justify-center"
               >
-                Sign in
+                {t("cta.signIn")}
               </Link>
               <Link href="/auth/register" onClick={() => setOpen(false)} className="btn-primary justify-center">
-                Start for Free
+                {t("cta.startFree")}
               </Link>
             </div>
           </nav>

@@ -2,6 +2,27 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
+
+// Keys for the default FAQ items (q/a pairs).
+const FAQ_KEYS = [
+  "faq1q",
+  "faq1a",
+  "faq2q",
+  "faq2a",
+  "faq3q",
+  "faq3a",
+  "faq4q",
+  "faq4a",
+  "faq5q",
+  "faq5a",
+  "faq6q",
+  "faq6a",
+  "faq7q",
+  "faq7a",
+  "faq8q",
+  "faq8a",
+] as const;
 
 export const DEFAULT_FAQ = [
   {
@@ -39,6 +60,7 @@ export const DEFAULT_FAQ = [
 ] as const;
 
 export function Faq({ items = DEFAULT_FAQ }: { items?: ReadonlyArray<{ q: string; a: string }> }) {
+  const { t } = useTranslation();
   const [open, setOpen] = useState<Set<number>>(() => new Set([0]));
 
   function toggle(i: number) {
@@ -70,7 +92,7 @@ export function Faq({ items = DEFAULT_FAQ }: { items?: ReadonlyArray<{ q: string
                 onClick={() => toggle(i)}
                 className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left text-base font-semibold text-ink transition-colors hover:text-brand-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400"
               >
-                {item.q}
+                {t(FAQ_KEYS[i * 2])}
                 <ChevronDown
                   className={`h-5 w-5 shrink-0 text-ink-muted transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
                   aria-hidden
@@ -79,7 +101,7 @@ export function Faq({ items = DEFAULT_FAQ }: { items?: ReadonlyArray<{ q: string
             </h3>
             {isOpen && (
               <div id={panelId} role="region" aria-labelledby={buttonId} className="px-6 pb-6">
-                <p className="text-sm leading-relaxed text-ink-secondary">{item.a}</p>
+                <p className="text-sm leading-relaxed text-ink-secondary">{t(FAQ_KEYS[i * 2 + 1])}</p>
               </div>
             )}
           </div>

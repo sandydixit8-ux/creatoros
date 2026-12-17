@@ -3,12 +3,14 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Loader2, CheckCircle2 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 /**
  * Requests a reset link. The API always reports success so this form cannot be
  * used to discover which emails have accounts.
  */
 export function ForgotPasswordForm() {
+  const { t } = useTranslation();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
@@ -44,10 +46,10 @@ export function ForgotPasswordForm() {
       <div className="space-y-4 text-center">
         <CheckCircle2 className="mx-auto h-10 w-10 text-green-600" />
         <p className="text-sm text-navy-700">
-          If that email has a CreatorOS account, a reset link is on its way. It expires in 60 minutes.
+          {t("auth.forgotSuccess")}
         </p>
         <Link href="/auth/login" className="btn-primary block w-full py-2.5">
-          Back to log in
+          {t("auth.loginForgot")}
         </Link>
       </div>
     );
@@ -56,15 +58,15 @@ export function ForgotPasswordForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="label" htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required autoComplete="email" className="input" placeholder="you@example.com" />
+        <label className="label" htmlFor="email">{t("auth.regEmail")}</label>
+        <input id="email" name="email" type="email" required autoComplete="email" className="input" placeholder={t("auth.regEmailPh")} />
       </div>
       {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Send reset link"}
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("auth.forgotSend")}
       </button>
       <p className="text-center text-xs text-navy-500">
-        <Link href="/auth/login" className="font-medium text-brand-600 hover:text-brand-700">Back to log in</Link>
+        <Link href="/auth/login" className="font-medium text-brand-600 hover:text-brand-700">{t("auth.loginForgot")}</Link>
       </p>
     </form>
   );

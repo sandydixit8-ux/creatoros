@@ -25,6 +25,7 @@ import { Faq } from "@/components/marketing/faq";
 import { PLAN_META, planPriceDisplay } from "@/lib/plans-meta";
 import { visitorCountry } from "@/lib/geo";
 import { sortedPosts } from "@/lib/blog";
+import { getT } from "@/lib/i18n/server";
 
 // Three most recent guides. Keeping this tied to the blog data means the home
 // page cannot advertise a post that no longer exists, and new content gets an
@@ -116,6 +117,7 @@ function SectionHeading({ eyebrow, title, sub }: { eyebrow?: string; title: stri
 
 export default async function HomePage() {
   const country = await visitorCountry();
+  const t = await getT();
 
   return (
     <div className="min-h-screen bg-night-950 text-ink">
@@ -135,25 +137,25 @@ export default async function HomePage() {
             </p>
 
             <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl sm:leading-[1.05]">
-              Your Creator Business.
+              {t("home.heroH1")}
               <span className="block bg-gradient-to-r from-brand-400 via-brand-300 to-cyan-300 bg-clip-text text-transparent">
-                One Powerful Workspace.
+                {t("home.heroH1Sub")}
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-lg text-ink-secondary sm:text-xl">
-              Plan content, grow your audience, manage partnerships, and understand your business from one connected platform.
+              {t("home.heroSub")}
             </p>
 
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
-                Start for Free <ArrowRight className="h-4 w-4" aria-hidden />
+                {t("cta.startFree")} <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
               <Link
                 href="/pricing"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-base font-medium text-ink transition-colors hover:bg-white/10"
               >
-                See Pricing
+                {t("cta.seePricing")}
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
@@ -168,10 +170,10 @@ export default async function HomePage() {
 
           <div className="relative mx-auto max-w-5xl px-4 pb-20 sm:px-6">
             <ul className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 sm:grid-cols-2 lg:grid-cols-4">
-              {TRUST.map((t) => (
-                <li key={t.text} className="flex items-start gap-3 text-sm text-ink-secondary">
+              {TRUST.map((item, i) => (
+                <li key={item.text} className="flex items-start gap-3 text-sm text-ink-secondary">
                   <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
-                  {t.text}
+                  {t(`home.trust${i + 1}`)}
                 </li>
               ))}
             </ul>
@@ -186,12 +188,12 @@ export default async function HomePage() {
               sub="Freelancers, coaches, consultants and creators end up juggling a separate tool for everything."
             />
             <div className="mt-12 grid gap-5 md:grid-cols-3">
-              {PROBLEMS.map((p) => (
+              {PROBLEMS.map((p, i) => (
                 <div key={p.title} className="rounded-2xl border border-white/10 bg-night-800/60 p-6">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-rose-500/15 text-rose-300">
                     <X className="h-5 w-5" aria-hidden />
                   </div>
-                  <h3 className="mt-4 font-semibold text-ink">{p.title}</h3>
+                  <h3 className="mt-4 font-semibold text-ink">{t(`home.why${i + 1}`)}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-ink-secondary">{p.desc}</p>
                 </div>
               ))}
@@ -255,7 +257,7 @@ export default async function HomePage() {
                         <ChevronRight className="hidden h-4 w-4 text-ink-muted md:block" aria-hidden />
                       )}
                     </div>
-                    <h3 className="mt-2 font-semibold text-ink">{w.title}</h3>
+                    <h3 className="mt-2 font-semibold text-ink">{t(`home.workflow${i + 1}`)}</h3>
                     <p className="mt-2 max-w-[200px] text-sm leading-relaxed text-ink-secondary">{w.desc}</p>
                   </div>
                 </li>
@@ -268,8 +270,8 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <SectionHeading
               eyebrow="Pricing"
-              title="Simple, transparent pricing"
-              sub="Start free. Upgrade when you grow. Cancel anytime."
+              title={t("pricing.h1")}
+              sub={t("pricing.sub")}
             />
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
               {PLAN_META.map((p) => {
@@ -318,9 +320,7 @@ export default async function HomePage() {
               })}
             </div>
             <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-ink-muted">
-              Plan prices are billed monthly and include applicable taxes, so the amount shown at checkout is the
-              amount charged. US prices are $9–$99, UK prices £7–£79 and India ₹749–₹7,499 per month. The 14-day
-              refund window is described in the Refund Policy.
+              {t("pricing.note")}
             </p>
           </div>
         </section>
@@ -342,7 +342,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
             <SectionHeading
               eyebrow="Guides"
-              title="Learn before you launch"
+              title={t("home.guidesIntro")}
               sub="Practical, no-fluff guides for creators, coaches and consultants selling in the US and UK."
             />
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -371,12 +371,12 @@ export default async function HomePage() {
 
         <section className="border-t border-white/10">
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">Start free — no card required.</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">{t("cta.finalStart")}</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-secondary">
-              Set up your workspace in minutes and publish your first creator page today.
+              {t("cta.finalSub")}
             </p>
             <Link href="/auth/register" className="btn-primary mt-8 px-8 py-3 text-base">
-              Create your free account <ArrowRight className="h-4 w-4" aria-hidden />
+              {t("cta.finalAction")} <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </div>
         </section>

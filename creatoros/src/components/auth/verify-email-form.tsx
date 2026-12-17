@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 function VerifyEmailInner() {
+  const { t } = useTranslation();
   const params = useSearchParams();
   const token = params.get("token") || "";
   const [state, setState] = useState<"working" | "done" | "error">("working");
@@ -62,7 +64,7 @@ function VerifyEmailInner() {
   if (state === "done") {
     return (
       <div className="space-y-4 text-center">
-        <p className="text-sm text-navy-700">Your email is verified. You can continue to your dashboard.</p>
+        <p className="text-sm text-navy-700">{t("auth.verifyVerified")}</p>
         <Link href="/app" className="btn-primary block w-full py-2.5">Go to dashboard</Link>
       </div>
     );

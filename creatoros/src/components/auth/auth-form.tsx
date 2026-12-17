@@ -6,8 +6,10 @@ import { trackSignupConversion } from "@/lib/ads/pixels";
 import { readUtmCookie } from "@/lib/utm";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 export function AuthForm({ mode }: { mode: "login" | "register" }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -118,7 +120,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     <form onSubmit={onSubmit} className="space-y-4">
       {mode === "register" && (
         <div>
-          <label className="label" htmlFor="name">Name</label>
+          <label className="label" htmlFor="name">{t("auth.regName")}</label>
           <input
             id="name"
             name="name"
@@ -127,21 +129,21 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
             maxLength={100}
             autoComplete="name"
             className="input"
-            placeholder="Your name or brand"
+            placeholder={t("auth.regNamePh")}
           />
         </div>
       )}
       <div>
-        <label className="label" htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" spellCheck={false} className="input" placeholder="you@example.com" />
+        <label className="label" htmlFor="email">{t("auth.regEmail")}</label>
+        <input id="email" name="email" type="email" required autoComplete="email" inputMode="email" spellCheck={false} className="input" placeholder={t("auth.regEmailPh")} />
       </div>
       <div>
-        <label className="label" htmlFor="password">Password</label>
-        <input id="password" name="password" type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} className="input" placeholder="At least 8 characters" />
+        <label className="label" htmlFor="password">{t("auth.regPassword")}</label>
+        <input id="password" name="password" type="password" required minLength={8} autoComplete={mode === "login" ? "current-password" : "new-password"} className="input" placeholder={t("auth.regPasswordPh")} />
       </div>
       {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : mode === "login" ? "Log in" : "Create account"}
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : mode === "login" ? t("cta.signIn") : t("auth.regCreate")}
       </button>
       {mode === "register" && (
         <div className="space-y-3">
@@ -155,14 +157,11 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               className="mt-0.5"
             />
             <span>
-              I agree to the{" "}
-              <Link href="/terms" target="_blank" className="font-medium text-brand-600 hover:text-brand-700">Terms of Service</Link>
-              {" "}and{" "}
-              <Link href="/privacy" target="_blank" className="font-medium text-brand-600 hover:text-brand-700">Privacy Policy</Link>.
+              {t("auth.regConsent")}
             </span>
           </label>
           <p className="text-xs text-navy-500">
-            We keep your data secure and request consent before storing any contact information.
+            {t("auth.regHelper")}
           </p>
         </div>
       )}

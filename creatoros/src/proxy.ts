@@ -81,6 +81,15 @@ export function proxy(request: NextRequest) {
   if (/^[A-Z]{2}$/.test(country)) {
     requestHeaders.set("x-cr-country", country);
   }
+  // Locale from the URL prefix: server components read this header so /es and
+  // /fr render their language on the very first response (no cookie needed).
+  if (pathname === "/es" || pathname.startsWith("/es/")) {
+    requestHeaders.set("x-cr-locale", "es");
+  } else if (pathname === "/fr" || pathname.startsWith("/fr/")) {
+    requestHeaders.set("x-cr-locale", "fr");
+  } else {
+    requestHeaders.set("x-cr-locale", "en");
+  }
 
   const response = NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set("Content-Security-Policy", CSP);

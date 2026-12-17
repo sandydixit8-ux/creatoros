@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { Loader2 } from "lucide-react";
+import { useTranslation } from "@/lib/i18n/useTranslation";
 
 function ResetPasswordInner() {
+  const { t } = useTranslation();
   const router = useRouter();
   const params = useSearchParams();
   const token = params.get("token") || "";
@@ -59,16 +61,16 @@ function ResetPasswordInner() {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       <div>
-        <label className="label" htmlFor="password">New password</label>
+        <label className="label" htmlFor="password">{t("auth.resetNewPassword")}</label>
         <input id="password" name="password" type="password" required minLength={10} autoComplete="new-password" className="input" placeholder="At least 10 characters" />
       </div>
       <div>
-        <label className="label" htmlFor="confirm">Confirm new password</label>
+        <label className="label" htmlFor="confirm">{t("auth.resetConfirm")}</label>
         <input id="confirm" name="confirm" type="password" required minLength={10} autoComplete="new-password" className="input" placeholder="Type it again" />
       </div>
       {error && <div className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</div>}
       <button type="submit" disabled={loading} className="btn-primary w-full py-2.5">
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Set new password"}
+        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : t("auth.resetSet")}
       </button>
       <p className="text-center text-xs text-navy-500">
         This also signs you out everywhere else.

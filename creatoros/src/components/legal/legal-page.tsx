@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LEGAL_INFO } from "./legal-info";
+import { getT } from "@/lib/i18n/server";
 
 /**
  * Shared shell for legal documents. The wording is a working draft prepared
@@ -14,14 +15,15 @@ export function legalMetadata(title: string, description: string): Metadata {
   };
 }
 
-export function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+export async function LegalPage({ title, children }: { title: string; children: React.ReactNode }) {
+  const t = await getT();
   return (
     <article className="mx-auto max-w-3xl">
       <h1 className="text-3xl font-bold tracking-tight text-navy-950">{title}</h1>
-      <p className="mt-2 text-sm text-navy-500">Last updated: {LEGAL_INFO.effectiveDate}</p>
+      <p className="mt-2 text-sm text-navy-500">{t("legal.lastUpdated").replace("{date}", LEGAL_INFO.effectiveDate)}</p>
 
       <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-        <p className="font-semibold">Draft pending legal review.</p>
+        <p className="font-semibold">{t("legal.draft")}</p>
         <p className="mt-1 leading-relaxed">
           This is a working draft prepared for review by qualified counsel. It is not yet the
           published, binding version and its contents may change. Values shown in

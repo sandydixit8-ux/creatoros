@@ -1,45 +1,44 @@
+"use client";
+
 import Link from "next/link";
-import { Facebook, Youtube, Linkedin, Instagram } from "lucide-react";
 import { BrandMark } from "@/components/brand/brand-mark";
 import { LanguageSwitcher } from "@/components/language/LanguageSwitcher";
+import { useTranslation } from "@/lib/i18n/useTranslation";
+import { SOCIALS } from "./socials";
 
-export const SOCIALS = [
-  { href: "https://www.facebook.com/1299369053270317", label: "Facebook", icon: Facebook },
-  { href: "https://www.youtube.com/channel/UCmOSwrdJWBbO3ILEZU0Jj1Q", label: "YouTube", icon: Youtube },
-  { href: "https://www.linkedin.com/company/creatoros-os", label: "LinkedIn", icon: Linkedin },
-  { href: "https://www.instagram.com/creatoros005/", label: "Instagram", icon: Instagram },
-];
+export { SOCIALS } from "./socials";
 
 export const LEGAL_LINKS = [
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/refund-policy", label: "Refund Policy" },
-  { href: "/cookie-policy", label: "Cookie Policy" },
-  { href: "/contact", label: "Contact" },
+  { href: "/terms", key: "footer.terms", label: "Terms" },
+  { href: "/privacy", key: "footer.privacy", label: "Privacy" },
+  { href: "/refund-policy", key: "footer.refundPolicy", label: "Refund Policy" },
+  { href: "/cookie-policy", key: "footer.cookiePolicy", label: "Cookie Policy" },
+  { href: "/contact", key: "footer.contact", label: "Contact" },
 ];
 
 const PRODUCT_LINKS = [
-  { href: "/#features", label: "Features" },
-  { href: "/#product", label: "Product" },
-  { href: "/pricing", label: "Pricing" },
-  { href: "/all-in-one-creator-platform", label: "All-in-one platform" },
-  { href: "/linktree-alternative", label: "Linktree alternative" },
-  { href: "/kajabi-alternative", label: "Kajabi alternative" },
-  { href: "/sell-digital-products", label: "Sell digital products" },
-  { href: "/creator-booking", label: "Bookings" },
-  { href: "/podcast-monetization", label: "Podcast monetization" },
-  { href: "/coach-booking", label: "Coach booking" },
-  { href: "/blog", label: "Blog" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#features", key: "nav.features", label: "Features" },
+  { href: "/#product", key: "nav.product", label: "Product" },
+  { href: "/pricing", key: "nav.pricing", label: "Pricing" },
+  { href: "/all-in-one-creator-platform", key: "footer.allInOne", label: "All-in-one platform" },
+  { href: "/linktree-alternative", key: "footer.linktree", label: "Linktree alternative" },
+  { href: "/kajabi-alternative", key: "footer.kajabi", label: "Kajabi alternative" },
+  { href: "/sell-digital-products", key: "footer.sellDigital", label: "Sell digital products" },
+  { href: "/creator-booking", key: "footer.bookings", label: "Bookings" },
+  { href: "/podcast-monetization", key: "footer.podcast", label: "Podcast monetization" },
+  { href: "/coach-booking", key: "footer.coachBooking", label: "Coach booking" },
+  { href: "/blog", key: "nav.blog", label: "Blog" },
+  { href: "/#faq", key: "nav.faq", label: "FAQ" },
 ];
 
 const PLATFORM_LINKS = [
-  { href: "/auth/register", label: "Start for Free" },
-  { href: "/auth/login", label: "Sign in" },
-  { href: "/u/democreator", label: "Sample creator page" },
+  { href: "/auth/register", key: "cta.startFree", label: "Start for Free" },
+  { href: "/auth/login", key: "cta.signIn", label: "Sign in" },
+  { href: "/u/democreator", key: "footer.sampleCreator", label: "Sample creator page" },
 ];
 
 export function SiteFooter() {
+  const { t } = useTranslation();
   return (
     <footer className="border-t border-white/10 bg-night-950 text-sm text-ink-secondary">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -82,7 +81,7 @@ export function SiteFooter() {
               {PRODUCT_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-sm text-ink-secondary transition-colors hover:text-ink">
-                    {l.label}
+                    {t(l.key)}
                   </Link>
                 </li>
               ))}
@@ -95,7 +94,7 @@ export function SiteFooter() {
               {PLATFORM_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-sm text-ink-secondary transition-colors hover:text-ink">
-                    {l.label}
+                    {t(l.key)}
                   </Link>
                 </li>
               ))}
@@ -108,7 +107,7 @@ export function SiteFooter() {
               {LEGAL_LINKS.map((l) => (
                 <li key={l.label}>
                   <Link href={l.href} className="text-sm text-ink-secondary transition-colors hover:text-ink">
-                    {l.label}
+                    {t(l.key)}
                   </Link>
                 </li>
               ))}

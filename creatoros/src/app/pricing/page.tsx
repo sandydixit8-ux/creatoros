@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/marketing/site-header";
 import { Faq } from "@/components/marketing/faq";
 import { PLAN_META, planPriceDisplay } from "@/lib/plans-meta";
 import { visitorCountry } from "@/lib/geo";
+import { getT } from "@/lib/i18n/server";
 
 export const metadata = {
   title: "Pricing",
@@ -14,6 +15,7 @@ export const metadata = {
 
 export default async function PricingPage() {
   const country = await visitorCountry();
+  const t = await getT();
 
   return (
     <div className="min-h-screen bg-night-950 text-ink">
@@ -26,10 +28,10 @@ export default async function PricingPage() {
           </div>
           <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:px-6 sm:py-24">
             <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Simple, transparent pricing
+              {t("pricing.h1")}
             </h1>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-secondary">
-              Start free. Upgrade when you grow. Cancel anytime.
+              {t("pricing.sub")}
             </p>
           </div>
         </section>
