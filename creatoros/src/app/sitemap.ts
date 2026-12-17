@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { BLOG_POSTS } from "@/lib/blog";
 import { localizedPath } from "@/lib/i18n/seo";
+import { isTranslationComplete } from "@/lib/blog-i18n";
 
 // Only these paths have real /es and /fr routes. Blog posts are English-only
 // in Phase 1, so no /es/blog or /fr/blog entries are emitted (they would not
@@ -54,5 +55,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...english, ...localized];
+  // Localized blog posts: only when the translation is complete and the
+  // corresponding /es or /fr route resolves.
+  const localizedBlog: MetadataRoute.Sitemap = (["es", "fr"] as const).flatMap((locale) =>
+    BLOG_POSTS.filter((p) => isTranslationComplete(p.slug, locale)).map((p) => ({
+      url: `${SITE_URL}${localizedPath(locale, `/blog/${p.slug}`)}`,
+      lastModified: new Date(p.date),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    }))
+  );
+
+  return [...english, ...localized, ...localizedBlog];
 }

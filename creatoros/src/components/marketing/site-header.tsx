@@ -16,9 +16,13 @@ const DEFAULT_NAV = [
 ];
 
 export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ key: string; href: string }> }) {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
+  // On localized pages, point "Blog" at the localized index.
+  const localizedNav = nav.map((item) =>
+    item.key === "nav.blog" && locale !== "en" ? { ...item, href: `/${locale}/blog` } : item
+  );
 
   // The mobile menu covers the page, so the page must not scroll behind it.
   useEffect(() => {
@@ -54,7 +58,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ key: string; h
         </Link>
 
         <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
-          {nav.map((item) => (
+          {localizedNav.map((item) => (
             <Link key={item.href} href={item.href} className="text-sm font-medium text-ink-secondary transition-colors hover:text-ink">
               {t(item.key)}
             </Link>
@@ -90,7 +94,7 @@ export function SiteHeader({ nav = DEFAULT_NAV }: { nav?: Array<{ key: string; h
           className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-night-900 px-4 pb-6 pt-3 md:hidden"
         >
           <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {nav.map((item) => (
+            {localizedNav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

@@ -38,7 +38,7 @@ const PLATFORM_LINKS = [
 ];
 
 export function SiteFooter() {
-  const { t } = useTranslation();
+  const { t, locale } = useTranslation();
   return (
     <footer className="border-t border-white/10 bg-night-950 text-sm text-ink-secondary">
       <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -78,13 +78,16 @@ export function SiteFooter() {
           <nav aria-label="Product">
             <h2 className="text-sm font-semibold text-ink">Product</h2>
             <ul className="mt-4 space-y-3">
-              {PRODUCT_LINKS.map((l) => (
-                <li key={l.label}>
-                  <Link href={l.href} className="text-sm text-ink-secondary transition-colors hover:text-ink">
-                    {t(l.key)}
-                  </Link>
-                </li>
-              ))}
+              {PRODUCT_LINKS.map((l) => {
+                const href = l.key === "nav.blog" && locale !== "en" ? `/${locale}/blog` : l.href;
+                return (
+                  <li key={l.label}>
+                    <Link href={href} className="text-sm text-ink-secondary transition-colors hover:text-ink">
+                      {t(l.key)}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 

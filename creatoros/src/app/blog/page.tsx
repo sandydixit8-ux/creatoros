@@ -3,13 +3,18 @@ import { ArrowRight } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { sortedPosts } from "@/lib/blog";
+import { isTranslationComplete } from "@/lib/blog-i18n";
+import { blogIndexMetadata } from "@/lib/i18n/blog-seo";
 
-export const metadata = {
-  title: "Blog — Grow and Sell as a Creator",
-  description:
-    "Practical guides for creators, coaches and consultants: how to grow an audience, sell digital products, take bookings and choose the right tools in 2026.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = blogIndexMetadata(
+  "en",
+  {
+    title: "Blog — Grow and Sell as a Creator",
+    description:
+      "Practical guides for creators, coaches and consultants: how to grow an audience, sell digital products, take bookings and choose the right tools in 2026.",
+  },
+  sortedPosts().filter((p) => isTranslationComplete(p.slug, "es")).map((p) => p.slug)
+);
 
 export default function BlogIndexPage() {
   const posts = sortedPosts();

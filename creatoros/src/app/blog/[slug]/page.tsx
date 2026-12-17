@@ -5,6 +5,8 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { getPost, BLOG_POSTS, sortedPosts } from "@/lib/blog";
+import { isTranslationComplete } from "@/lib/blog-i18n";
+import { blogPostMetadata } from "@/lib/i18n/blog-seo";
 import { SITE_URL } from "@/lib/constants";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -17,31 +19,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) return { title: "Not found" };
-  const url = `${SITE_URL}/blog/${post.slug}`;
-  return {
-    title: post.title,
-    description: post.description,
-    alternates: {
-      canonical: `/blog/${post.slug}`,
-      languages: {
-        "en-GB": `/blog/${post.slug}`,
-        "en-US": `/blog/${post.slug}`,
-        "x-default": `/blog/${post.slug}`,
-      },
-    },
-    openGraph: {
-      type: "article",
-      url,
-      title: post.title,
-      description: post.description,
-      publishedTime: post.date,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.description,
-    },
-  };
+  const available = (["en", "es", "fr"] as const).filter((l) => isTranslationComplete(post.slug, l));
+  return blogPostMetadata(
+    "en",
+    post.slug,
+    { title: post.title, description: post.description, date: post.date },
+    available
+  );
 }
 
 export default async function BlogPostPage({ params }: Props) {

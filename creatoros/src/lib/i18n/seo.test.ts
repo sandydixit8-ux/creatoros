@@ -77,8 +77,9 @@ describe("per-locale SEO validation", () => {
       expect(urls).toContain(`${SITE_URL}${localizedPath("es", page)}`);
       expect(urls).toContain(`${SITE_URL}${localizedPath("fr", page)}`);
     }
-    expect(urls.some((u) => u.includes("/es/blog"))).toBe(false);
-    expect(urls.some((u) => u.includes("/fr/blog"))).toBe(false);
+    // Localized blog URLs are now present (only for complete translations).
+    expect(urls.some((u) => u.includes(`${SITE_URL}/es/blog/`))).toBe(true);
+    expect(urls.some((u) => u.includes(`${SITE_URL}/fr/blog/`))).toBe(true);
     expect(new Set(urls).size).toBe(urls.length); // no duplicate URLs
   });
 });
