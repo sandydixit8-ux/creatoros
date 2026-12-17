@@ -1,0 +1,18 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" width="860" height="260" role="img" aria-label="CreatorOS">
+  <title>CreatorOS</title>
+  <defs>
+    <linearGradient id="badgeGrad" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="osGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a78bfa"/>
+      <stop offset="1" stop-color="#67e8f9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="30" width="200" height="200" rx="54" fill="url(#badgeGrad)"/>
+  <text x="100" y="130" fill="#ffffff" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="116" font-weight="800" text-anchor="middle" dominant-baseline="central">C</text>
+  <text x="240" y="130" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif"
+        font-size="132" font-weight="600" dominant-baseline="central" style="letter-spacing:-0.02em"><tspan fill="#f8fafc">Creator</tspan><tspan fill="url(#osGrad)">OS</tspan></text>
+</svg>

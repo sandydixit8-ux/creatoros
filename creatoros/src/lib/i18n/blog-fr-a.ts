@@ -748,7 +748,7 @@ export const blogFrA: BlogCatalog = {
   "payhip-vs-gumroad-fees-uk": {
     title: "Frais Payhip vs Gumroad : ce que les créateurs britanniques gardent réellement en 2026",
     description:
-      "Payhip prélève 5% sur son offre gratuite, Gumroad prélève 10% + 50¢ par vente. Voici ce que cela représente sur une vraie vente à £20, et quand un abonnement mensuel rentabilise son coût.",
+      "Payhip prélève 5% sur son offre gratuite, Gumroad prélève 10% + 50¢ par vente. Voici ce que cela représente sur une vraie vente à £20, et quand un abonnement mensuel devient rentable.",
     tag: "Outils",
     sections: [
       {
@@ -772,7 +772,7 @@ export const blogFrA: BlogCatalog = {
       {
         heading: "Les frais de Gumroad en 2026",
         paragraphs: [
-          "Gumroad n'a pas de frais mensuels. Il prélève plutôt une part fixe sur chaque vente, et une part bien plus importante quand l'acheteur arrive via Gumroad Discover.",
+          "Gumroad n'a pas de frais mensuels. Il prélève plutôt un pourcentage fixe sur chaque vente, et une part bien plus importante quand l'acheteur arrive via Gumroad Discover.",
         ],
         bullets: [
           "Ventes directes : 10% + 50¢ par vente.",
@@ -793,7 +793,7 @@ export const blogFrA: BlogCatalog = {
         ],
       },
       {
-        heading: "Quand les frais mensuels rentabilisent leur coût",
+        heading: "Quand l'abonnement mensuel devient rentable",
         paragraphs: [
           "Les offres mensuelles ne prennent tout leur sens qu'au-delà d'un certain niveau de revenus. Le calcul est simple : divisez l'abonnement par le pourcentage que vous économisez.",
         ],
@@ -837,15 +837,15 @@ export const blogFrA: BlogCatalog = {
         heading: "Deux points qui ressortent",
         paragraphs: [
           "Gumroad est l'option la plus chère à chaque niveau de revenu dès que vous vendez régulièrement, car un pourcentage fixe ne récompense jamais le volume.",
-          "Payhip Plus ne bat l'offre gratuite qu'au-delà d'environ £967 de ventes par mois, ce qui correspond exactement au seuil de rentabilité calculé plus haut dans ce guide. En dessous, payer un abonnement pour économiser un pourcentage est une mauvaise affaire — et les créateurs le font sans cesse parce que le mot Pro semble plus rapide.",
+          "Payhip Plus ne bat l'offre gratuite qu'au-delà d'environ £967 de ventes par mois, ce qui correspond exactement au seuil de rentabilité calculé plus haut dans ce guide. En dessous, payer un abonnement pour économiser un pourcentage est une mauvaise affaire — et les créateurs le font sans cesse parce que le mot « Pro » paraît plus performant.",
         ],
       },
       {
         heading: "Ce qu'aucun des deux frais n'inclut",
         paragraphs: [
-          "Les deux plateformes vous vendent un paiement. Aucune ne vous vend une activité.",
+          "Les deux plateformes vous vendent une page de paiement. Aucune ne vous vend une activité.",
           "Une page biographie, une plateforme de cours, un calendrier de réservation et un outil d'e-mailing sont autant d'abonnements séparés dès que vous en avez besoin — typiquement $30 à $100 de plus par mois, et quatre identifiants supplémentaires à synchroniser. Ce coût dépasse généralement de loin la différence entre 5% et 10%.",
-          "CreatorOS réunit ces éléments derrière une seule page personnalisée et un seul identifiant, gratuit pour commencer, afin qu'une seule vente n'ait pas à payer pour cinq outils.",
+          "CreatorOS réunit ces éléments derrière une seule page à votre marque et un seul identifiant, gratuit pour commencer, afin qu'une seule vente n'ait pas à payer pour cinq outils.",
         ],
         links: [
           {
@@ -867,7 +867,7 @@ export const blogFrA: BlogCatalog = {
         ],
         cta: {
           heading: "Une seule plateforme au lieu de cinq abonnements",
-          body: "CreatorOS réunit la boutique, la page biographie, les cours, les réservations et les e-mails derrière une seule page personnalisée et un seul identifiant. Gratuit pour commencer, sans carte requise, pour que vous voyiez ce que vous gardez avant de payer un autre outil.",
+          body: "CreatorOS réunit la boutique, la page biographie, les cours, les réservations et les e-mails derrière une seule page à votre marque et un seul identifiant. Gratuit pour commencer, sans carte requise, pour que vous voyiez ce que vous gardez avant de payer un autre outil.",
           label: "Comparer les offres",
           href: "/pricing",
           note: "Offre gratuite · Starter £7/mois · Prix en GBP affichés aux visiteurs britanniques, taxes incluses",
@@ -877,7 +877,7 @@ export const blogFrA: BlogCatalog = {
         heading: "Verdict",
         paragraphs: [
           "En dessous d'environ $1,000 de ventes par mois, Payhip Free bat Gumroad sur les frais et Gumroad bat Payhip sur la simplicité. Au-delà, Payhip Plus ou Pro est nettement moins cher, et les 10% de Gumroad commencent à paraître élevés.",
-          "Si vous prévoyez de vendre plus que des téléchargements — cours, réservations, une liste d'e-mails — les frais de la plateforme sont le moindre des choix. Choisissez la pile d'outils que vous n'aurez pas à reconstruire dans six mois.",
+          "Si vous prévoyez de vendre plus que des téléchargements — cours, réservations, une liste d'e-mails — les frais de la plateforme sont un choix secondaire. Choisissez la pile d'outils que vous n'aurez pas à reconstruire dans six mois.",
         ],
       },
     ],

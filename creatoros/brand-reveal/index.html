@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreatorOS - Brand Reveal (Full / 30s / 15s cuts)</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:#05070f;color:#f8fafc;
+    font-family:ui-sans-serif,system-ui,"Segoe UI",Inter,Roboto,Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:100vh;gap:16px;padding:20px;
+  }
+
+  .frame{
+    position:relative;width:min(96vw,1600px);aspect-ratio:16/9;overflow:hidden;
+    border-radius:18px;background:#0b1020;
+    box-shadow:0 30px 90px -20px rgba(109,40,217,.55),0 0 0 1px rgba(255,255,255,.06);
+  }
+  .frame.portrait{width:min(92vw,520px);aspect-ratio:9/16}
+  .stage{position:absolute;inset:0;overflow:hidden;isolation:isolate}
+
+  .bg{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 42%,#171e35 0%,#0b1020 52%,#05070f 100%)}
+  .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen}
+  .blob.v{width:46%;height:60%;left:8%;top:6%;background:radial-gradient(circle,#8b5cf6,transparent 70%)}
+  .blob.c{width:40%;height:54%;right:6%;bottom:2%;background:radial-gradient(circle,#67e8f9,transparent 70%);opacity:.35}
+  .blob.v,.blob.c{animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(2%,-3%,0) scale(1.12)}}
+
+  .trails{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
+  .trails path{fill:none;stroke-linecap:round;stroke-dasharray:220 1700;animation:dash 7s linear infinite}
+  .trails path:nth-child(2){animation-duration:9s;animation-delay:-2s;opacity:.8}
+  .trails path:nth-child(3){animation-duration:11s;animation-delay:-4s;opacity:.6}
+  @keyframes dash{from{stroke-dashoffset:1900}to{stroke-dashoffset:-260}}
+
+  .particles{position:absolute;inset:0}
+  .particles i{position:absolute;width:3px;height:3px;border-radius:50%;background:#a78bfa;
+    box-shadow:0 0 8px #a78bfa;opacity:.5;animation:float 9s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(-18px);opacity:.8}}
+
+  .camera{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:scale(1.10)}
+  .lockup{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.4vw,20px);text-align:center;padding:0 6%}
+
+  .badge{
+    width:clamp(74px,8.4vw,132px);aspect-ratio:1;border-radius:26%;
+    background:linear-gradient(145deg,#8b5cf6,#6d28d9);display:grid;place-items:center;
+    color:#fff;font-weight:800;font-size:clamp(34px,4.1vw,66px);line-height:1;
+    box-shadow:0 18px 60px -12px rgba(139,92,246,.9),inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .badge .ch{display:block}
+
+  .word{font-weight:600;letter-spacing:-.02em;font-size:clamp(40px,7.4vw,116px);line-height:1;display:flex}
+  .word .creator{display:inline-flex;color:#f8fafc}
+  .word .ch{display:inline-block;will-change:transform,opacity}
+  .word .os{display:inline-block;background:linear-gradient(90deg,#a78bfa,#67e8f9);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .underline{height:2px;width:clamp(160px,26vw,420px);border-radius:2px;transform-origin:50% 50%;
+    background:linear-gradient(90deg,transparent,#a78bfa,#67e8f9,transparent);
+    box-shadow:0 0 18px rgba(103,232,249,.7)}
+
+  .tag{font-size:clamp(15px,2vw,30px);color:#f8fafc;font-weight:500}
+  .tag2{font-size:clamp(13px,1.7vw,24px);color:#a8b3c7}
+  .cta{margin-top:clamp(6px,.8vw,14px);font-size:clamp(13px,1.6vw,22px);font-weight:600;color:#f8fafc}
+  .url{font-size:clamp(12px,1.5vw,20px);color:#a78bfa;text-decoration:none}
+
+  .glow{position:absolute;left:50%;top:44%;width:60%;height:52%;transform:translate(-50%,-50%);
+    border-radius:50%;pointer-events:none;filter:blur(50px);opacity:0;
+    background:radial-gradient(circle,rgba(139,92,246,.75),rgba(103,232,249,.18) 55%,transparent 72%)}
+
+  .veil{position:absolute;inset:0;background:#05070f;opacity:0;pointer-events:none;z-index:5}
+
+  .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .controls button{
+    background:rgba(255,255,255,.06);color:#f8fafc;border:1px solid rgba(255,255,255,.14);
+    padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;
+  }
+  .controls button:hover{background:rgba(255,255,255,.12)}
+  .controls button.active{background:rgba(139,92,246,.28);border-color:rgba(167,139,250,.65)}
+  .hint{font-size:12px;color:#7f8aa3}
+  @media (prefers-reduced-motion: reduce){ .blob,.trails path,.particles i{animation:none} }
+</style>
+</head>
+<body>
+
+  <div class="frame" id="frame">
+    <div class="stage">
+      <div class="bg"></div>
+      <div class="blob v"></div>
+      <div class="blob c"></div>
+
+      <svg class="trails" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#67e8f9"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <g filter="url(#glow)" stroke="url(#g1)" stroke-width="2.4">
+          <path d="M-60,250 C 300,150 500,500 850,420 S 1300,250 1660,360"/>
+          <path d="M-60,650 C 300,760 520,400 860,520 S 1320,720 1660,600"/>
+          <path d="M-60,450 C 400,300 700,650 1000,480 S 1400,380 1660,470"/>
+        </g>
+      </svg>
+
+      <div class="particles" id="particles"></div>
+      <div class="glow" id="glow"></div>
+
+      <div class="camera">
+        <div class="lockup">
+          <div class="badge"><span class="ch">C</span></div>
+
+          <div class="word">
+            <span class="creator">
+              <span class="ch">C</span><span class="ch">r</span><span class="ch">e</span><span class="ch">a</span><span class="ch">t</span><span class="ch">o</span><span class="ch">r</span>
+            </span><span class="os" id="os">OS</span>
+          </div>
+
+          <div class="underline" id="underline"></div>
+          <div class="tag" id="tag">Create. Grow. Sell. Automate.</div>
+          <div class="tag2" id="tag2">All in One Place.</div>
+          <div class="cta" id="cta">Explore CreatorOS</div>
+          <a class="url" id="url" href="https://usecreatoros.co/" target="_blank" rel="noreferrer">https://usecreatoros.co/</a>
+        </div>
+      </div>
+      <div class="veil" id="veil"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="replay">Replay</button>
+    <button class="cut active" data-cut="full">Full (~10s)</button>
+    <button class="cut" data-cut="30">30s cut</button>
+    <button class="cut" data-cut="15">15s cut</button>
+    <button id="ratio">9:16</button>
+    <span class="hint">Screen-record the dark frame only. Add <code>?cut=30</code> / <code>?cut=15</code> in the URL.</span>
+  </div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  const frame = $('#frame'), veil = $('#veil');
+
+  // scattered dust
+  const pc = $('.particles');
+  for (let i = 0; i < 26; i++) {
+    const d = document.createElement('i');
+    d.style.left = (Math.random() * 100).toFixed(2) + '%';
+    d.style.top = (Math.random() * 100).toFixed(2) + '%';
+    d.style.animationDelay = (-Math.random() * 9).toFixed(2) + 's';
+    d.style.animationDuration = (7 + Math.random() * 6).toFixed(2) + 's';
+    pc.appendChild(d);
+  }
+
+  // timing presets: delays in ms, scale shrinks each element's own duration
+  const CUTS = {
+    full: { cam: 10000, hold: 6200, scale: 1,    badge: 1000, c: 1250, letter: 1950, step: 70, os: 2440, glow: 900, underline: 3050, tag: 3480, tag2: 4080, cta: 4780, url: 5300 },
+    "30": { cam: 5500,  hold: 1600, scale: 0.62, badge: 500,  c: 640,  letter: 1000, step: 45, os: 1360, glow: 450, underline: 1800, tag: 2100, tag2: 2500, cta: 2900, url: 3200 },
+    "15": { cam: 3200,  hold: 950,  scale: 0.42, badge: 250,  c: 340,  letter: 600,  step: 28, os: 830,  glow: 220, underline: 1150, tag: 1350, tag2: 1620, cta: 1880, url: 2100 }
+  };
+
+  const param = new URLSearchParams(location.search).get('cut');
+  let cut = param === '30' ? '30' : param === '15' ? '15' : 'full';
+  $$('.cut').forEach((b) => b.classList.toggle('active', b.dataset.cut === cut));
+
+  const EASE = 'cubic-bezier(.2,.8,.2,1)';
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const D = (c, base) => Math.max(220, Math.round(base * c.scale));
+
+  let anims = [], token = 0;
+  const anim = (el, kf, opt) => { if (!el) return null; const a = el.animate(kf, opt); anims.push(a); return a; };
+  const clear = () => { anims.forEach((a) => { try { a.cancel(); } catch (e) {} }); anims = []; };
+
+  function runOnce() {
+    const c = CUTS[cut];
+    clear();
+    veil.style.opacity = 0;
+
+    anim($('.camera'), [{ transform: 'scale(1.10)' }, { transform: 'scale(1.0)' }],
+      { duration: c.cam, easing: 'cubic-bezier(.16,.7,.2,1)', fill: 'both' });
+
+    if (reduce) {
+      $('#glow').style.opacity = '.5';
+      $$('.ch').forEach((el) => anim(el, [{ opacity: 1, transform: 'none' }], { duration: 1, fill: 'both' }));
+      ['#os', '#underline', '#tag', '#tag2', '#cta', '#url'].forEach((s) =>
+        anim($(s), [{ opacity: 1, transform: 'none' }], { duration: 1, fill: 'both' }));
+      return;
+    }
+
+    anim($('#glow'), [{ opacity: 0, transform: 'scale(.85)' }, { opacity: .85, transform: 'scale(1.05)' }, { opacity: .55, transform: 'scale(1)' }],
+      { duration: D(c, 1800), delay: c.glow, easing: 'ease-out', fill: 'both' });
+
+    anim($('.badge'), [{ opacity: 0, transform: 'scale(.55)' }, { opacity: 1, transform: 'scale(1.05)' }, { opacity: 1, transform: 'scale(1)' }],
+      { duration: D(c, 900), delay: c.badge, easing: EASE, fill: 'both' });
+    anim($('.badge .ch'), [{ opacity: 0 }, { opacity: 1 }],
+      { duration: D(c, 500), delay: c.c, fill: 'both' });
+
+    $$('.word .ch').forEach((ch, i) => {
+      anim(ch, [{ opacity: 0, transform: 'translateY(.3em)', filter: 'blur(8px)' },
+                { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+        { duration: D(c, 620), delay: c.letter + i * c.step, easing: EASE, fill: 'both' });
+    });
+
+    anim($('#os'), [{ opacity: 0, transform: 'translateY(.28em)', filter: 'blur(8px)' },
+                    { opacity: 1, transform: 'none', filter: 'blur(0)' }],
+      { duration: D(c, 700), delay: c.os, easing: EASE, fill: 'both' });
+
+    anim($('#underline'), [{ transform: 'scaleX(0)', opacity: 0 }, { transform: 'scaleX(1)', opacity: 1 }],
+      { duration: D(c, 720), delay: c.underline, easing: EASE, fill: 'both' });
+
+    anim($('#tag'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: D(c, 600), delay: c.tag, easing: 'ease-out', fill: 'both' });
+    anim($('#tag2'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: D(c, 600), delay: c.tag2, easing: 'ease-out', fill: 'both' });
+    anim($('#cta'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: D(c, 600), delay: c.cta, easing: 'ease-out', fill: 'both' });
+    anim($('#url'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: D(c, 600), delay: c.url, easing: 'ease-out', fill: 'both' });
+  }
+
+  async function loop() {
+    const my = ++token;
+    while (my === token) {
+      const c = CUTS[cut];
+      runOnce();
+      await wait(c.cam + c.hold); if (my !== token) break;
+      const out = veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease-in', fill: 'both' });
+      await out.finished; out.cancel(); veil.style.opacity = 1;
+      if (my !== token) break;
+      await wait(450); if (my !== token) break;
+      const back = veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out', fill: 'both' });
+      await back.finished; back.cancel(); veil.style.opacity = 0;
+      if (my !== token) break;
+    }
+  }
+
+  function restart() { token++; veil.style.opacity = 0; loop(); }
+
+  $('#replay').addEventListener('click', restart);
+  addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); restart(); } });
+  $$('.cut').forEach((b) => b.addEventListener('click', () => {
+    cut = b.dataset.cut;
+    $$('.cut').forEach((x) => x.classList.toggle('active', x === b));
+    token++; veil.style.opacity = 0; loop();
+  }));
+  $('#ratio').addEventListener('click', (e) => {
+    frame.classList.toggle('portrait');
+    e.target.textContent = frame.classList.contains('portrait') ? '16:9' : '9:16';
+  });
+
+  loop();
+})();
+</script>
+</body>
+</html>

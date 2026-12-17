@@ -141,6 +141,10 @@ const MIGRATIONS: Array<{ id: number; up: (db: DatabaseSync) => void }> = [
     },
   },
   {
+    id: 15,
+    up: (db) => addColumn(db, "analytics_events", "locale", "TEXT NOT NULL DEFAULT 'en'),
+  },
+  {
     // D-11. webhook_events recorded `processed_at` at INSERT time, so an event
     // was on file as finished before the work had run. Combined with the route
     // returning 200 on failure, a delivery that failed once was dropped as a

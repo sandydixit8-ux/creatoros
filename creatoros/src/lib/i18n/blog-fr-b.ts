@@ -1108,7 +1108,7 @@ export const blogFrB: BlogCatalog = {
       {
         heading: "Tendance 2 : l'IA comme co-créatrice, pas comme remplaçante",
         paragraphs: [
-          "Les outils d'IA ne remplacent pas les créateurs — ils les rendent plus rapides. Les créateurs qui gagnent en 2026 utilisent l'IA pour la recherche d'idées, la rédaction et la modification, mais gardent leur voix et leur personnalité au premier plan.",
+          "Les outils d'IA ne remplacent pas les créateurs — ils les rendent plus rapides. Les créateurs qui s'imposent en 2026 utilisent l'IA pour la recherche d'idées, la rédaction et la modification, mais gardent leur voix et leur personnalité au premier plan.",
         ],
         bullets: [
           "Assistants d'écriture IA : rédaction d'articles de blog, de newsletters e-mail, de légendes pour les réseaux sociaux",
@@ -1213,7 +1213,7 @@ export const blogFrB: BlogCatalog = {
         heading: "Ce que fait le coach stratégie IA",
         paragraphs: [],
         bullets: [
-          "Analyse vos données réelles de plateforme : visites, vues de page, clics sur les liens, engagement et prospects",
+          "Analyse vos données réelles de plateforme : visites, pages vues, clics sur les liens, engagement et prospects",
           "Renvoie une analyse de croissance notée et une revue du tunnel de vente",
           "Produit un plan hebdomadaire que vous pouvez mettre en œuvre",
           "Chaque exécution consomme des crédits IA : 10 sur l'offre gratuite, jusqu'à un nombre illimité sur l'offre Business",
@@ -1223,7 +1223,7 @@ export const blogFrB: BlogCatalog = {
       {
         heading: "Ce qu'il n'est pas",
         paragraphs: [
-          "Le coach stratégie IA n'invente pas de chiffres. Il travaille à partir des données que CreatorOS collecte déjà : vues de page, clics sur les liens, engagement, prospects et chiffre d'affaires.",
+          "Le coach stratégie IA n'invente pas de chiffres. Il travaille à partir des données que CreatorOS collecte déjà : pages vues, clics sur les liens, engagement, prospects et chiffre d'affaires.",
           "Il ne remplace pas votre propre jugement sur la suite à donner, et il n'est pas un conseiller financier ou juridique.",
         ],
       },

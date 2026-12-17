@@ -287,6 +287,7 @@ CREATE TABLE IF NOT EXISTS analytics_events (
   utm_campaign TEXT NOT NULL DEFAULT '',
   device       TEXT NOT NULL DEFAULT '',
   country      TEXT NOT NULL DEFAULT '',
+  locale       TEXT NOT NULL DEFAULT 'en',   -- language locale for locale-aware analytics
   engagement_ms INTEGER NOT NULL DEFAULT 0,  -- active time on page (page_view events)
   properties   TEXT NOT NULL DEFAULT '{}',   -- allow-listed JSON metadata
   created_at   TEXT NOT NULL

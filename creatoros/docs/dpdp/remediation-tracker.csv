@@ -1,0 +1,13 @@
+﻿id,priority,area,action,acceptance_criteria,status,owner,notes
+R-01,P0,Legal,Confirm official DPDP Act/Rules text and commencement from MeitY/Gazette/India Code,"Audit docs cite official source URLs/PDFs and dates verified","Open","Legal","Web fetch to MeitY was blocked in-session (403); verify manually"
+R-02,P0,Product,Decide age policy (recommended 18+ only initially),"Signup/lead/support flows enforce age gate or parental consent flow; policy aligned","Open","Product/Legal","DPDP child-data obligations are high risk"
+R-03,P0,Notice,Add DPDP just-in-time notices at collection points,"Signup, lead capture, support, checkout show purpose, data categories, rights/grievance link, consent where needed","Open","Engineering","No deceptive consent"
+R-04,P0,Policy,Rewrite privacy/cookie/terms/contact for DPDP draft,"Policies identify entity, purposes, rights, retention, grievance, processors, transfers, children; marked draft pending counsel review","Open","Legal/Eng","Current docs UK GDPR/CCPA framed"
+R-05,P0,Logs,Remove raw email from forgot-password audit metadata,"Audit meta stores user id/request ref only; no raw email/token/link","Open","Engineering","Quick win"
+R-06,P1,Consent,Implement versioned consent records,"DB/table stores principal identifier/context, purpose, notice version, timestamp, source, status, withdrawal timestamp","Open","Engineering","Current receipt is analytics-only cookie"
+R-07,P1,Rights,Build rights request workflow,"Authenticated and public request intake, identity verification, SLA tracking, correction/erasure/export/nomination statuses","Open","Engineering/Ops","Account export/delete alone insufficient"
+R-08,P1,Retention,Implement retention jobs,"Configurable retention for site_visits, audit_logs, funnel_events, reset tokens, unsubscribes, support tickets; documented schedule","Open","Engineering","Analytics retention exists only"
+R-09,P1,Email,Add List-Unsubscribe headers + one-click,"Marketing emails include List-Unsubscribe and List-Unsubscribe-Post; POST handler unsubscribes idempotently","Open","Engineering","Current unsubscribe is GET signed link only"
+R-10,P1,Governance,Create processor/DPA register,"All processors listed with purpose, data, region, DPA/SCC/transfer basis, retention","Blocked","Legal/Ops","Requires contracts/vendor input"
+R-11,P0,Incident,Create breach response runbook,"Runbook covers detection, containment, assessment, DPDP/Board notification decision, data principal notice, evidence","Open","Security/Legal","No runbook in repo"
+R-12,P2,Consent Manager,Assess Rule 4 Consent Manager applicability,"Documented assessment before 13 Nov 2026","Open","Legal","Depends on business role/scale"

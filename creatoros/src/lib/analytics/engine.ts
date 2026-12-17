@@ -26,6 +26,7 @@ export interface TrackEventInput {
   utmCampaign?: string;
   device?: string;
   country?: string;
+  locale?: string;
   engagementMs?: number;
   properties?: Record<string, unknown>;
 }
@@ -46,7 +47,7 @@ function serializeProperties(properties?: Record<string, unknown>): string {
 
 export function trackEvent(input: TrackEventInput): void {
   run(
-    "INSERT INTO analytics_events (id, tenant_id, page_id, event_type, event_name, visitor_id, session_id, ref, utm_source, utm_campaign, device, country, engagement_ms, properties, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+    "INSERT INTO analytics_events (id, tenant_id, page_id, event_type, event_name, visitor_id, session_id, ref, utm_source, utm_campaign, device, country, locale, engagement_ms, properties, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
     newId("evt"),
     input.tenantId,
     input.pageId ?? null,
@@ -59,6 +60,7 @@ export function trackEvent(input: TrackEventInput): void {
     input.utmCampaign ?? "",
     input.device ?? "",
     input.country ?? "",
+    input.locale ?? "en",
     Number.isFinite(input.engagementMs) ? Math.max(0, Math.trunc(input.engagementMs as number)) : 0,
     serializeProperties(input.properties),
     nowIso()

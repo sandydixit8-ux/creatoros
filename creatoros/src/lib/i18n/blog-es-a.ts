@@ -9,8 +9,8 @@ export const blogEsA: BlogCatalog = {
     sections: [
       {
         paragraphs: [
-          "La mayoría de los creadores empiezan con un link-in-bio porque es la forma más rápida de dirigir a su audiencia a algún lugar. Funciona, hasta que necesitas que esa audiencia haga algo más que tocar un enlace.",
-          "En el momento en que vendes un producto, diriges un curso, aceptas reservas o creas una lista de correo, una herramienta link-in-bio se convierte en un cuello de botella. Terminas uniendo tres o cuatro servicios y pierdes de vista lo que realmente convierte.",
+          "La mayoría de los creadores empiezan con un link-in-bio porque es la forma más rápida de dirigir a una audiencia a algún lugar. Funciona, hasta que necesitas que esa audiencia haga algo más que tocar un enlace.",
+          "En el momento en que vendes un producto, impartes un curso, aceptas reservas o creas una lista de correo, una herramienta link-in-bio se convierte en un cuello de botella. Terminas uniendo tres o cuatro servicios y pierdes de vista lo que realmente convierte.",
         ],
       },
       {
@@ -35,7 +35,7 @@ export const blogEsA: BlogCatalog = {
       {
         heading: "Qué buscar en su lugar",
         paragraphs: [
-          "Si estás ganando dinero, o planeas hacerlo, busca una plataforma donde la página de biografía, la tienda, los cursos, las reservas, el correo y las analíticas sean el mismo producto con el mismo inicio de sesión. Esa es la diferencia entre un concentrador de enlaces y un negocio.",
+          "Si estás ganando dinero, o planeas hacerlo, busca una plataforma donde la página de biografía, la tienda, los cursos, las reservas, el correo y las analíticas sean el mismo producto con el mismo inicio de sesión. Esa es la diferencia entre un centro de enlaces y un negocio.",
           "No deberías tener que pagar cinco suscripciones para dirigir un negocio de creador, y mucho menos renunciar a la propiedad de tu audiencia para lograrlo.",
         ],
       },
@@ -435,7 +435,7 @@ export const blogEsA: BlogCatalog = {
           "CreatorOS: sé dueño de tu audiencia, crea tu lista de correo y captura contactos desde la bio, la tienda y las reservas, todo en un solo lugar.",
           "Payhip: puedes recopilar correos, pero no está tan integrada en un sistema de negocio completo.",
           "Gumroad: los clientes están en la plataforma; crear una lista unificada de todo puede ser más complicado.",
-          "Beacons: es principalmente un concentrador de enlaces; la propiedad de la audiencia es limitada en comparación con una plataforma completa.",
+          "Beacons: es principalmente un centro de enlaces; la propiedad de la audiencia es limitada en comparación con una plataforma completa.",
         ],
       },
       {
@@ -575,7 +575,7 @@ export const blogEsA: BlogCatalog = {
           body: "CreatorOS te da una tienda con tu marca, un proceso de pago y una lista de correo que es tuya, sin comisiones por publicación, transacción ni marketplace. Empieza en el plan gratuito, conecta tu cuenta de pagos y conserva la relación con el cliente que Etsy no puede darte.",
           label: "Empieza gratis, sin tarjeta",
           href: "/auth/register",
-          note: "Plan gratuito disponible · planes en el Reino Unido desde £7/month, precios con impuestos incluidos",
+          note: "Plan gratuito disponible · planes en el Reino Unido desde £7/mes, precios con impuestos incluidos",
         },
       },
       {
@@ -859,7 +859,7 @@ export const blogEsA: BlogCatalog = {
           body: "CreatorOS reúne la tienda, la página de biografía, los cursos, las reservas y el correo detrás de una sola página con tu marca y un solo inicio de sesión. Gratis para empezar, sin tarjeta, para que veas lo que te quedas antes de pagar otra herramienta.",
           label: "Comparar planes",
           href: "/pricing",
-          note: "Plan gratuito · Starter £7/month · precios en GBP para visitantes del Reino Unido, impuestos incluidos",
+          note: "Plan gratuito · Starter £7/mes · precios en GBP para visitantes del Reino Unido, impuestos incluidos",
         },
       },
       {
