@@ -1,20 +1,16 @@
 "use client";
 
 // React hook exposing the current locale and a t() function.
-// The locale is derived from the current path (/es, /fr) with an effect
-// so server-rendered markup can hydrate with the correct locale.
+// The locale is derived from the current route (/es, /fr) on both server and
+// client, so server-rendered markup hydrates with the correct locale directly.
 
-import { useEffect, useState } from "react";
-import { getLocaleFromPath, type Locale } from "./locales";
+import { usePathname } from "next/navigation";
+import { getLocaleFromPath } from "./locales";
 import { t } from "./index";
 
 export function useTranslation() {
-  const [locale, setLocale] = useState<Locale>("en");
-
-  useEffect(() => {
-    const { locale } = getLocaleFromPath(window.location.pathname);
-    setLocale(locale);
-  }, []);
+  const pathname = usePathname();
+  const { locale } = getLocaleFromPath(pathname ?? "/");
 
   return {
     locale,

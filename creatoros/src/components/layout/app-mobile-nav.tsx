@@ -23,9 +23,8 @@ export function AppMobileNav({
   // containing block for fixed descendants — so a drawer left inside it
   // collapsed to the 64px header and looked like it was stuck behind the page.
   // The portal also lifts it out of the header's z-30 stacking context so it
-  // clears the bottom tab bar (z-40). Portals only exist on the client.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  // clears the bottom tab bar (z-40). `open` starts false and can only be set
+  // by a click, so the portal is never rendered during SSR or hydration.
   const pathname = usePathname();
   const panelRef = useRef<HTMLDivElement | null>(null);
 
@@ -98,7 +97,7 @@ export function AppMobileNav({
         <Menu className="h-5 w-5" aria-hidden />
       </button>
 
-      {open && mounted
+      {open
         ? createPortal(
         <div
           id="app-mobile-nav"

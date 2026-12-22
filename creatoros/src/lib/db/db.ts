@@ -141,10 +141,6 @@ const MIGRATIONS: Array<{ id: number; up: (db: DatabaseSync) => void }> = [
     },
   },
   {
-    id: 15,
-    up: (db) => addColumn(db, "analytics_events", "locale", "TEXT NOT NULL DEFAULT 'en'),
-  },
-  {
     // D-11. webhook_events recorded `processed_at` at INSERT time, so an event
     // was on file as finished before the work had run. Combined with the route
     // returning 200 on failure, a delivery that failed once was dropped as a
@@ -498,6 +494,10 @@ const MIGRATIONS: Array<{ id: number; up: (db: DatabaseSync) => void }> = [
       addColumn(db, "site_visits", "utm_campaign", "TEXT NOT NULL DEFAULT ''");
       db.exec("CREATE INDEX IF NOT EXISTS idx_site_visits_utm ON site_visits(utm_source, created_at)");
     },
+  },
+  {
+    id: 26,
+    up: (db) => addColumn(db, "analytics_events", "locale", "TEXT NOT NULL DEFAULT 'en'"),
   },
 ];
 

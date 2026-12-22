@@ -10,6 +10,7 @@ import { ConsentBanner } from "@/components/consent/consent-banner";
 import { SiteViewBeacon } from "@/components/site/site-view-beacon";
 import { UtmCapture } from "@/components/site/utm-capture";
 import { ThirdPartyTags } from "@/components/analytics/third-party-tags";
+import { ChatzyWidget } from "@/components/chat/chatzy-widget";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 import { LocaleHtmlSync } from "@/components/language/LocaleHtmlSync";
 import { isLocale } from "@/lib/i18n/locales";
@@ -162,6 +163,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Consent-gated ad tags (Google Ads / Meta pixel). No-ops until the
             visitor opts in to analytics and the IDs are configured. */}
         <ThirdPartyTags />
+        {/* Consent-gated Chatzy support chat ("Sam from CreatorOS"). */}
+        <ChatzyWidget />
         {/* Offline-only service worker: caches the static /offline page, never app data. */}
         <ServiceWorkerRegistrar />
         {children}

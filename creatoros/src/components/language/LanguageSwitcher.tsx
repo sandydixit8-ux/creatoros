@@ -5,7 +5,7 @@
 // and navigates to the same path under the new locale prefix
 // (en has no prefix; /es and /fr do).
 
-import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { LOCALES, type Locale } from "@/lib/i18n/locales";
 import { getLocaleFromPath } from "@/lib/i18n/locales";
 
@@ -23,12 +23,10 @@ function withLocale(locale: Locale, pathname: string): string {
 }
 
 export function LanguageSwitcher() {
-  const [current, setCurrent] = useState<Locale>("en");
-
-  useEffect(() => {
-    const { locale } = getLocaleFromPath(window.location.pathname);
-    setCurrent(locale);
-  }, []);
+  // Derived from the route on both server and client, so hydration agrees
+  // without an effect that re-renders after mount.
+  const pathname = usePathname();
+  const { locale: current } = getLocaleFromPath(pathname ?? "/");
 
   const switchTo = (locale: Locale) => {
     if (locale === current) return;
