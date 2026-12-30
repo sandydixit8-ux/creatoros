@@ -12,7 +12,8 @@ Last updated: 30 Dec 2026. Refer to this file in future sessions before touching
 
 ## Deployed state (live usecreatoros.co)
 - Commit: `9a96508` ("5-day traffic sprint..."), pushed to `github-new main`
-- Production `BUILD_ID`: `dXvURy80tIq9V7SajN5Mi`
+- Production `BUILD_ID`: `2MxkCZ8jD07UMhL0TmL5a` (SEO audit fixes commit `4e2fbb0`; previous sprint build `dXvURy80tIq9V7SajN5Mi`)
+- SEO audit fixes live: central `seoTitle`/`seoDescription` trimming (105/105 URLs ≤60-title/≤155-desc, 0 duplicate brand titles), localized `/es|fr/pricing` note, contextual internal links to `/link-in-bio-for-coaches` and `/free-creator-checklist`, homepage H1 whitespace
 - Deploy method: **manual tar to VPS 130.210.7.48**, NOT auto-deploy from GitHub (`scp -O` + `sudo /home/ubuntu/deploy.sh /home/ubuntu/<archive>.tar.gz`, key `~/.ssh/oracle_vm`)
 - Production DB: `/home/ubuntu/data/creatoros.db`; latest migration **27** (`lead_magnet_leads`); snapshot before deploy: `creatoros.db.snapshot-2026-12-30T06-57-24`
 - Build MUST set `NEXT_PUBLIC_SITE_URL=https://usecreatoros.co`

@@ -34,7 +34,7 @@ import { localizedMetadata } from "@/lib/i18n/seo";
 const LATEST_GUIDES = sortedPosts().slice(0, 3);
 
 export const metadata = localizedMetadata("en", "/", {
-  title: "CreatorOS — All-in-One Creator Platform with AI Growth Coach",
+  title: "CreatorOS — All-in-One Creator Platform",
   description:
     "CreatorOS is the all-in-one creator platform with link-in-bio, digital product store, bookings, courses, analytics, and an AI growth coach. Built for UK and US creators.",
   ogTitle: "CreatorOS — Create. Grow. Sell. Automate.",
