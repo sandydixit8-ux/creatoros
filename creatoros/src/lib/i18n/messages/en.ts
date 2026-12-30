@@ -19,6 +19,8 @@ export const messages = {
   "footer.bookings": "Bookings",
   "footer.podcast": "Podcast monetization",
   "footer.coachBooking": "Coach booking",
+  "footer.linkBioCoaches": "Link in bio for coaches",
+  "footer.freeChecklist": "Free creator checklist",
   "footer.terms": "Terms",
   "footer.privacy": "Privacy",
   "footer.refundPolicy": "Refund Policy",
@@ -28,7 +30,7 @@ export const messages = {
   // homepage hero
   "home.heroH1": "Your Creator Business.",
   "home.heroH1Sub": "One Powerful Workspace.",
-  "home.heroSub": "Plan content, grow your audience, manage partnerships, and understand your business from one connected platform.",
+  "home.heroSub": "Built for coaches, course creators, freelancers and digital-product sellers: plan content, capture leads, take bookings and sell — all in one connected workspace.",
   // pricing page
   "pricing.h1": "Simple, transparent pricing",
   "pricing.sub": "Start free. Upgrade when you grow. Cancel anytime.",

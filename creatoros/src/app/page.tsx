@@ -151,16 +151,10 @@ export default async function HomePage() {
               {t("home.heroSub")}
             </p>
 
-            <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            {/* One primary CTA above the fold. Pricing stays reachable in the nav. */}
+            <div className="mt-9 flex justify-center">
               <Link href="/auth/register" className="btn-primary px-7 py-3 text-base">
                 {t("cta.startFree")} <ArrowRight className="h-4 w-4" aria-hidden />
-              </Link>
-              <Link
-                href="/pricing"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 py-3 text-base font-medium text-ink transition-colors hover:bg-white/10"
-              >
-                {t("cta.seePricing")}
-                <ArrowRight className="h-4 w-4" aria-hidden />
               </Link>
             </div>
           </div>

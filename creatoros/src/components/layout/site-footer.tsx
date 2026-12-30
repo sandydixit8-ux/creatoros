@@ -27,6 +27,8 @@ const PRODUCT_LINKS = [
   { href: "/creator-booking", key: "footer.bookings", label: "Bookings" },
   { href: "/podcast-monetization", key: "footer.podcast", label: "Podcast monetization" },
   { href: "/coach-booking", key: "footer.coachBooking", label: "Coach booking" },
+  { href: "/link-in-bio-for-coaches", key: "footer.linkBioCoaches", label: "Link in bio for coaches" },
+  { href: "/free-creator-checklist", key: "footer.freeChecklist", label: "Free creator checklist" },
   { href: "/blog", key: "nav.blog", label: "Blog" },
   { href: "/#faq", key: "nav.faq", label: "FAQ" },
 ];

@@ -499,6 +499,27 @@ const MIGRATIONS: Array<{ id: number; up: (db: DatabaseSync) => void }> = [
     id: 26,
     up: (db) => addColumn(db, "analytics_events", "locale", "TEXT NOT NULL DEFAULT 'en'"),
   },
+  {
+    // Consent-based capture for the free Creator Bio Launch Checklist.
+    // Marketing-site leads are not tied to a creator tenant, so they live in
+    // their own table rather than being folded into tenant-scoped `contacts`.
+    id: 27,
+    up: (db) => {
+      db.exec(`
+        CREATE TABLE IF NOT EXISTS lead_magnet_leads (
+          id            TEXT PRIMARY KEY,
+          email         TEXT NOT NULL UNIQUE,
+          name          TEXT NOT NULL DEFAULT '',
+          consent       INTEGER NOT NULL,
+          consent_at    TEXT NOT NULL,
+          utm_source    TEXT NOT NULL DEFAULT '',
+          utm_campaign  TEXT NOT NULL DEFAULT '',
+          created_at    TEXT NOT NULL
+        )
+      `);
+      db.exec("CREATE INDEX IF NOT EXISTS idx_lead_magnet_created ON lead_magnet_leads(created_at)");
+    },
+  },
 ];
 
 function addColumn(db: DatabaseSync, table: string, column: string, ddl: string) {
