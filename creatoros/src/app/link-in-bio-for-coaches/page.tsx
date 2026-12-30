@@ -3,11 +3,13 @@ import Link from "next/link";
 import { ArrowRight, CalendarCheck, Check, Link2, Mail } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
+import { seoDescription, seoTitle } from "@/lib/i18n/seo-trim";
 
 export const metadata: Metadata = {
-  title: "Link in Bio for Coaches — Book Calls, Sell Courses & Capture Leads",
-  description:
-    "A link in bio built for coaches: booking page, digital products, courses, lead capture and first-party analytics in one workspace. Free forever plan, no card required.",
+  title: seoTitle("Link in Bio for Coaches — Book Calls, Sell Courses & Capture Leads"),
+  description: seoDescription(
+    "A link in bio built for coaches: booking page, digital products, courses, lead capture and first-party analytics in one workspace. Free forever plan, no card required."
+  ),
   alternates: { canonical: "/link-in-bio-for-coaches" },
   openGraph: {
     type: "website",

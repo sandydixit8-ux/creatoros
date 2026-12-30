@@ -141,7 +141,7 @@ export default async function HomePage() {
             </p>
 
             <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-tight sm:text-6xl sm:leading-[1.05]">
-              {t("home.heroH1")}
+              {t("home.heroH1")}{" "}
               <span className="block bg-gradient-to-r from-brand-400 via-brand-300 to-cyan-300 bg-clip-text text-transparent">
                 {t("home.heroH1Sub")}
               </span>

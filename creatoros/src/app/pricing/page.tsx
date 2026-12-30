@@ -9,7 +9,7 @@ import { getT } from "@/lib/i18n/server";
 import { localizedMetadata } from "@/lib/i18n/seo";
 
 export const metadata = localizedMetadata("en", "/pricing", {
-  title: "Pricing — CreatorOS",
+  title: "Pricing & Plans",
   description: "Simple, transparent pricing for creators. Start free, upgrade when you grow. Cancel anytime.",
 });
 
@@ -83,9 +83,10 @@ export default async function PricingPage() {
           </div>
 
           <p className="mx-auto mt-10 max-w-2xl text-center text-xs leading-relaxed text-ink-muted">
-            Plan prices are billed monthly and include applicable taxes, so the amount shown at checkout is the
-            amount charged. US prices are $9–$99, UK prices £7–£79 and India ₹749–₹7,499 per month. The 14-day
-            refund window is described in the <Link href="/refund-policy" className="underline hover:text-ink">Refund Policy</Link>.
+            {t("pricing.note")}{" "}
+            <Link href="/refund-policy" className="underline hover:text-ink">
+              {t("footer.refundPolicy")}
+            </Link>
           </p>
         </section>
 

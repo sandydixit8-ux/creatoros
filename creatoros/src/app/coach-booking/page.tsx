@@ -6,7 +6,7 @@ import { getT } from "@/lib/i18n/server";
 import { localizedMetadata } from "@/lib/i18n/seo";
 
 export const metadata = localizedMetadata("en", "/coach-booking", {
-  title: "Online Booking for Coaches & Consultants — CreatorOS",
+  title: "Online Booking for Coaches",
   description:
     "Take paid bookings as a coach or consultant without juggling a scheduler and a payment link. CreatorOS shows your availability, takes payment at booking and sends reminders — free to start, no card required.",
   ogTitle: "Online Booking for Coaches & Consultants — CreatorOS",
@@ -87,6 +87,16 @@ export default async function CoachBookingPage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-8 text-center text-sm text-ink-secondary">
+              Want the full setup for your bio, store and email? See{" "}
+              <Link
+                href="/link-in-bio-for-coaches"
+                className="font-medium text-brand-300 underline underline-offset-4 hover:text-brand-200"
+              >
+                Link in Bio for Coaches
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

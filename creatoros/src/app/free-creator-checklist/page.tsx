@@ -3,11 +3,13 @@ import { Check } from "lucide-react";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/marketing/site-header";
 import { ChecklistForm } from "@/components/marketing/checklist-form";
+import { seoDescription, seoTitle } from "@/lib/i18n/seo-trim";
 
 export const metadata: Metadata = {
-  title: "Free Creator Bio Launch Checklist — CreatorOS",
-  description:
-    "Get a free, printable 30-minute checklist to set up your link-in-bio page, offers, lead capture and analytics. Built for coaches and digital creators.",
+  title: seoTitle("Free Creator Bio Launch Checklist"),
+  description: seoDescription(
+    "Get a free, printable 30-minute checklist to set up your link-in-bio page, offers, lead capture and analytics. Built for coaches and digital creators."
+  ),
   alternates: { canonical: "/free-creator-checklist" },
   openGraph: {
     type: "website",

@@ -82,6 +82,16 @@ export default async function LinktreeAlternativePage() {
                 </li>
               ))}
             </ul>
+            <p className="mt-8 text-center text-sm text-ink-secondary">
+              Not ready to set up yet? Grab the free{" "}
+              <Link
+                href="/free-creator-checklist"
+                className="font-medium text-brand-300 underline underline-offset-4 hover:text-brand-200"
+              >
+                Creator Bio Launch Checklist
+              </Link>
+              .
+            </p>
           </div>
         </section>
 

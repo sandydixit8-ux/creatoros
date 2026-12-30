@@ -4,6 +4,7 @@
 import type { Metadata } from "next";
 import type { Locale } from "./locales";
 import { localizedPath } from "./seo";
+import { seoDescription, seoTitle } from "./seo-trim";
 
 const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
@@ -27,8 +28,8 @@ export function blogPostMetadata(
   languages["x-default"] = path; // English original is always the default
 
   return {
-    title: input.title,
-    description: input.description,
+    title: seoTitle(input.title),
+    description: seoDescription(input.description),
     alternates: { canonical: localizedPath(locale, path), languages },
     openGraph: {
       type: "article",
@@ -62,8 +63,8 @@ export function blogIndexMetadata(
     "x-default": "/blog",
   };
   return {
-    title: input.title,
-    description: input.description,
+    title: seoTitle(input.title),
+    description: seoDescription(input.description),
     alternates: { canonical: localizedPath(locale, "/blog"), languages },
     openGraph: {
       type: "website",

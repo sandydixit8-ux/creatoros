@@ -8,6 +8,7 @@
 
 import type { Metadata } from "next";
 import type { Locale } from "./locales";
+import { seoDescription, seoTitle } from "./seo-trim";
 
 const OG_LOCALE: Record<Locale, string> = {
   en: "en_US",
@@ -40,8 +41,8 @@ export function localizedMetadata(
   const ogTitle = input.ogTitle ?? input.title;
   const ogDescription = input.ogDescription ?? input.description;
   return {
-    title: input.title,
-    description: input.description,
+    title: seoTitle(input.title),
+    description: seoDescription(input.description),
     alternates: {
       canonical,
       languages: {
