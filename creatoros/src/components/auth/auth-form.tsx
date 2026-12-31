@@ -157,7 +157,15 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
               className="mt-0.5"
             />
             <span>
-              {t("auth.regConsent")}
+              I agree to the{" "}
+              <Link href="/terms" className="underline underline-offset-2 hover:text-navy-900">
+                Terms of Service
+              </Link>{" "}
+              and{" "}
+              <Link href="/privacy" className="underline underline-offset-2 hover:text-navy-900">
+                Privacy Policy
+              </Link>
+              .
             </span>
           </label>
           <p className="text-xs text-navy-500">
