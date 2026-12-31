@@ -33,8 +33,6 @@ export function NewYearBanner() {
 
   if (!visible) return null;
 
-  const year = new Date().getFullYear();
-
   return (
     <section
       aria-label="New Year banner"
@@ -42,7 +40,7 @@ export function NewYearBanner() {
       className="w-full border-b border-navy-100 bg-night-900 text-white"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-3 px-4 py-2.5 text-sm sm:px-6">
-        <span>🎉 Happy New Year {year}!</span>
+        <span>🎉 Happy New Year 2027!</span>
         <button
           type="button"
           aria-label="Dismiss New Year banner"
