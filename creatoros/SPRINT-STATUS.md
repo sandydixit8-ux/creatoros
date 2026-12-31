@@ -1,6 +1,6 @@
 # CreatorOS — Sprint Memory / Status
 
-Last updated: 30 Dec 2026. Refer to this file in future sessions before touching the sprint.
+Last updated: 31 Dec 2026. Refer to this file in future sessions before touching the sprint.
 
 ## Source plans
 - Original 5-Day Traffic Action Plan (verbatim): `creatoros/5-day-traffic-action-plan.md`
@@ -19,6 +19,7 @@ Last updated: 30 Dec 2026. Refer to this file in future sessions before touching
 - Build MUST set `NEXT_PUBLIC_SITE_URL=https://usecreatoros.co`
 - Chatzy support widget ("Sam from CreatorOS") consent-gated, CSP allows `cdn.chatzy.ai` + `api.chatzy.ai`, mic blocked
 - Live checks passed: `/link-in-bio-for-coaches`, `/free-creator-checklist`, checklist download, sitemap, `POST /api/lead-magnet` with `consent=false` → 400
+- Happy New Year 2027 email enqueued (31 Dec 2026): 15 jobs in `email_jobs` (template `happy_new_year_2027`, subject "Happy New Year 2027"), `next_attempt_at=2026-12-31T18:29:00.000Z` (23:59 IST); the per-minute cron `/api/cron/email` sends them at that time (Brevo)
 
 ## Traffic baseline (19 Oct – 28 Dec 2026, consented visits only)
 - 2,539 visits · 1,800 unique · 77.5% mobile · India 86.7%, US 7.5%
