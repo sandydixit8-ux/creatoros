@@ -13,6 +13,7 @@ import { ThirdPartyTags } from "@/components/analytics/third-party-tags";
 import { ChatzyWidget } from "@/components/chat/chatzy-widget";
 import { ServiceWorkerRegistrar } from "@/components/pwa/service-worker-registrar";
 import { LocaleHtmlSync } from "@/components/language/LocaleHtmlSync";
+import { NewYearBanner } from "@/components/layout/new-year-banner";
 import { isLocale } from "@/lib/i18n/locales";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "optional" });
@@ -143,6 +144,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           }}
         />
         <LocaleHtmlSync />
+        {/* Site-wide New Year banner (Happy New Year 2027), dismissible. */}
+        <NewYearBanner />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
